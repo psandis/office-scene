@@ -90,7 +90,7 @@ export function planDay(person, graph, cycle) {
       const approach = pointOf(graph, seat.node);
       const at = [seat.at[0], approach[1], seat.at[1]];
       legs.push({
-        kind: "sit", from: approach, at, heading: seat.heading, hip: seat.hip, seconds: errand.sit, chair: seat.chair, pull: MEETING_CHAIR.pull, seatId: seat.id,
+        kind: "sit", from: approach, at, heading: seat.heading, hip: seat.hip, seconds: errand.sit, chair: seat.chair, pull: MEETING_CHAIR.pull, seatId: seat.id, hands: seat.hands, stand: seat.stand ? [seat.stand[0], approach[1], seat.stand[1]] : undefined,
         events: [...note(notes.arrive, person.id, prep), ...says, ...note(notes.leave, person.id, errand.sit - prep)],
       });
     } else {

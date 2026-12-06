@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { clone as cloneSkeleton } from "three/examples/jsm/utils/SkeletonUtils.js";
 import useStore from "../../store";
+import { createArms } from "../../world/armPose";
 import { createSitter } from "../../world/sitPose";
 import { stateAt } from "../brain/itinerary";
 import { chairOut, positions } from "../brain/registry";
@@ -12,6 +13,12 @@ import peopleConfig from "../config/people.json";
 import { crowd } from "./People";
 import "./Bubble.css";
 
+// Where the hands rest in front of the person, by what they sit at, measured from the feet.
+const HANDS = {
+  desk: { height: 0.8, reach: 0.5, spread: 0.19, tilt: 0.3, type: true },
+  table: { height: 0.78, reach: 0.5, spread: 0.24, tilt: 0.08, type: false },
+  lap: { height: 0.62, reach: 0.3, spread: 0.2, tilt: 0, type: false },
+};
 const STEP_PACE = 1.25;
 const TURN_RATE = 5;
 
@@ -50,6 +57,8 @@ function Walker({ person }) {
     return clone;
   }, [person.accent, scene]);
   const sitter = useMemo(() => createSitter(model), [model]);
+  const arms = useMemo(() => createArms(model), [model]);
+  const hands = useMemo(() => ({ L: new THREE.Vector3(), R: new THREE.Vector3() }), []);
   const mixer = useMemo(() => new THREE.AnimationMixer(model), [model]);
   const actions = useMemo(() => {
     const find = (name) => animations.find((clip) => clip.name.toLowerCase().includes(name));
@@ -87,6 +96,7 @@ function Walker({ person }) {
       usedSeat.current = null;
     }
 
+    arms.restore();
     sitter.restore();
     body.position.set(...state.position);
     if (!placed.current) { heading.current = state.heading; placed.current = true; }
@@ -108,6 +118,19 @@ function Walker({ person }) {
       const forward = new THREE.Vector3(Math.sin(heading.current), 0, Math.cos(heading.current));
       const ground = body.getWorldPosition(new THREE.Vector3()).y;
       sitter.apply(state.sit, ground + state.leg.hip, forward);
+      // The hands go where hands go in that seat: typing on a desk, resting on a table, in the lap on a sofa.
+      const rest = HANDS[state.leg.hands] ?? HANDS.lap;
+      const right = new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0, 1, 0)).normalize();
+      const t = clock.elapsedTime;
+      const burst = rest.type ? Math.max(0, Math.sin(t * 0.9 + person.delay) + 0.35) / 1.35 : 0;
+      for (const [side, sign] of [["L", -1], ["R", 1]]) {
+        const tap = rest.type ? Math.abs(Math.sin(t * (side === "L" ? 11 : 9.3))) * 0.02 * burst : 0;
+        hands[side].set(body.position.x, 0, body.position.z);
+        hands[side].copy(body.getWorldPosition(new THREE.Vector3()));
+        hands[side].addScaledVector(forward, rest.reach).addScaledVector(right, sign * rest.spread);
+        hands[side].y = ground + rest.height - tap;
+      }
+      arms.apply(state.sit, hands, forward, rest.tilt);
     }
     const world = body.getWorldPosition(new THREE.Vector3());
     positions.set(person.id, { x: world.x, y: world.y, z: world.z, sitting: state.sit > 0.5 });

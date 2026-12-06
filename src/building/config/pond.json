@@ -1,0 +1,36 @@
+{
+  "surface": { "deep": "#123c40", "shallow": "#2f6e66", "sky": "#a9d0ee", "mirror": 0.72 },
+  "waves": [
+    { "angle": 25, "length": 3.4, "height": 0.035, "speed": 1.5 },
+    { "angle": 118, "length": 2.1, "height": 0.022, "speed": 1.9 },
+    { "angle": 250, "length": 1.25, "height": 0.012, "speed": 2.6 }
+  ],
+  "rings": { "count": 6, "seconds": 3.6, "reach": 2.6, "strength": 0.32 },
+  "pads": {
+    "clusters": 9,
+    "perCluster": 7,
+    "spread": 1.5,
+    "from": 0.52,
+    "to": 0.84,
+    "size": 0.46,
+    "colors": ["#4f8a34", "#5f9a3a", "#3f7a31", "#7a9a3c"],
+    "flowerShare": 0.22,
+    "flowerColors": ["#fbf7ee", "#f6b8cc", "#fdf0a8"]
+  },
+  "reeds": {
+    "clumps": 26,
+    "perClump": 9,
+    "from": 0.9,
+    "to": 1.0,
+    "openFrom": 55,
+    "openTo": 115,
+    "sway": 0.09,
+    "colors": ["#6f8f3a", "#8a9c45", "#5d7f35"]
+  },
+  "ducks": [
+    { "orbit": 0.34, "seconds": 55, "start": 0.0, "body": "#8a6a4a", "head": "#1f6b45" },
+    { "orbit": 0.29, "seconds": 55, "start": 0.07, "body": "#a98c66", "head": "#6e5238" },
+    { "orbit": 0.18, "seconds": -40, "start": 0.55, "body": "#efeae0", "head": "#efeae0" }
+  ],
+  "seed": 77
+}

@@ -10,8 +10,9 @@ export const SIT_RISE = 1.1;
 // On a chair the person first pulls it out, sits, and rolls in with it to the table; it all happens again, reversed,
 // when standing up.
 export const CHAIR_PULL = 0.6;
+export const CHAIR_STEP = 1;
 export const CHAIR_ROLL = 0.9;
-export const CHAIR_PREP = CHAIR_PULL + SIT_RISE + CHAIR_ROLL;
+export const CHAIR_PREP = CHAIR_PULL + CHAIR_STEP + SIT_RISE + CHAIR_ROLL;
 export const sitPrep = (leg) => (leg.chair ? CHAIR_PREP : SIT_RISE);
 const smooth = (t) => t * t * (3 - 2 * t);
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -57,24 +58,27 @@ function sitState(leg, local) {
   const hold = leg.seconds - local;
   // The same sequence forward from the start and backward from the end.
   const t = Math.min(local, hold);
-  const forward = local <= hold;
-  let amount;
-  let roll = 0;
-  let pull = 0;
-  if (leg.chair) {
-    pull = smooth(Math.min(1, t / CHAIR_PULL));
-    amount = smooth(Math.max(0, Math.min(1, (t - CHAIR_PULL) / SIT_RISE)));
-    roll = smooth(Math.max(0, Math.min(1, (t - CHAIR_PULL - SIT_RISE) / CHAIR_ROLL)));
-  } else {
-    amount = smooth(Math.min(1, t / SIT_RISE));
-    roll = 1;
+  if (!leg.chair) {
+    const amount = smooth(Math.min(1, t / SIT_RISE));
+    return { position: leg.from.map((v, i) => lerp(v, leg.at[i], amount)), heading: leg.heading, mode: amount > 0.02 ? "sit" : "idle", sit: amount, chairOut: 0, hidden: false, leg };
   }
-  const pulledAt = leg.chair ? [leg.at[0] - Math.sin(leg.heading) * leg.pull, leg.at[1], leg.at[2] - Math.cos(leg.heading) * leg.pull] : leg.at;
-  const seated = pulledAt.map((v, i) => lerp(v, leg.at[i], roll));
-  const position = leg.from.map((v, i) => lerp(v, seated[i], amount));
-  // The chair is out while the person is on it away from the table; pushed in once they are rolled in.
-  const out = leg.chair ? (roll < 1 ? pull * (1 - roll) : 0) : 0;
-  return { position, heading: leg.heading, mode: amount > 0.02 ? "sit" : "idle", sit: amount, chairOut: out, hidden: false, leg, forward };
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const pull = smooth(clamp01(t / CHAIR_PULL));
+  const step = smooth(clamp01((t - CHAIR_PULL) / CHAIR_STEP));
+  const amount = smooth(clamp01((t - CHAIR_PULL - CHAIR_STEP) / SIT_RISE));
+  const roll = smooth(clamp01((t - CHAIR_PULL - CHAIR_STEP - SIT_RISE) / CHAIR_ROLL));
+  const stand = leg.stand;
+  const pulledAt = [leg.at[0] - Math.sin(leg.heading) * leg.pull, leg.at[1], leg.at[2] - Math.cos(leg.heading) * leg.pull];
+  // Beside the chair, into its place at the table, back onto the pulled-out chair, and rolled in with it.
+  const afterStep = leg.from.map((v, i) => lerp(v, stand[i], step));
+  const afterLower = afterStep.map((v, i) => lerp(v, pulledAt[i], amount));
+  const position = afterLower.map((v, i) => lerp(v, leg.at[i], roll));
+  // While stepping sideways the person looks where they walk; otherwise toward the table.
+  const sideways = Math.atan2(stand[0] - leg.from[0], stand[2] - leg.from[2]);
+  const stepping = t > CHAIR_PULL && t < CHAIR_PULL + CHAIR_STEP;
+  const heading = stepping ? sideways : leg.heading;
+  const out = roll < 1 ? pull * (1 - roll) : 0;
+  return { position, heading, mode: stepping ? "walk" : amount > 0.02 ? "sit" : "idle", sit: amount, chairOut: out, hidden: false, leg };
 }
 
 export function stateAt(timeline, time) {

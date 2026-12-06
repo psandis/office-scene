@@ -6,12 +6,22 @@ import useStore from '../store'
 import Building from './Building'
 import { FLOOR_HEIGHT } from './buildingData'
 import { positions } from './brain/registry'
+import surroundings from './config/surroundings.json'
 import building from './config/building.json'
 
 const { camera: view, palette } = building
 
 // From where the camera looks at a followed person: above and to the side, outside the walls of the floor.
 const FOLLOW_VIEW = new Vector3(0.5, 0.85, -0.7).normalize().multiplyScalar(11)
+
+// The camera stays above the ground, however the visitor turns it.
+function KeepAboveGround() {
+  const camera = useThree((s) => s.camera)
+  useFrame(() => {
+    if (camera.position.y < surroundings.cameraFloor) camera.position.y = surroundings.cameraFloor
+  })
+  return null
+}
 
 // Follows one person: the point the camera looks at moves with them and the camera keeps its way of looking, after
 // first settling at a comfortable distance. The visitor may still turn and zoom around them.
@@ -99,6 +109,7 @@ export default function BuildingScene() {
         <ContactShadows position={[0, -0.02, 0]} scale={58} opacity={0.32} blur={3.2} far={28} color="#334044" />
       </Suspense>
       <PersonCamera />
+      <KeepAboveGround />
       <OrbitControls makeDefault target={[0, targetY, 0]} minDistance={view.minDistance} maxDistance={view.maxDistance} maxPolarAngle={Math.PI / 2.02} enableDamping autoRotate={stage !== 'explore'} autoRotateSpeed={0.7} />
     </>
   )

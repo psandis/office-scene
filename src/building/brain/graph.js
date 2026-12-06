@@ -34,54 +34,41 @@ function climb(side, level) {
   ];
 }
 
+// The chairs of a room that a person can reach: the ones with free space at the side toward the aisle, that is,
+// the chairs at the east end of a row and the end chairs; in a work room every chair.
 function addSeats(room, chairs, nodes, edges, seats, kind) {
   const entrance = [room.doorX, room.side * (dimensions.corridorWidth / 2 + 0.65), room.floor];
   const door = `${room.id}.door`;
   nodes[door] = entrance;
   edges.push({ a: room.enterFrom, b: door });
-  const aisleX = room.doorX + 0.6;
-  const rows = new Map();
-  const ends = [];
-
+  const isEnd = (c) => Math.abs(Math.abs(c.rotation) - Math.PI / 2) < 0.01;
+  const eastMost = Math.max(...chairs.filter((c) => !isEnd(c)).map((c) => c.x));
+  const reachable = [];
   chairs.forEach((chair, index) => {
+    if (kind === "meeting" && !isEnd(chair) && Math.abs(chair.x - eastMost) > 0.01) return;
+    if (kind === "meeting" && chair.x < 0) return;
     const seat = seatOnChair(chair);
     const id = `${room.id}.${index}`;
     const node = `${id}.approach`;
-    const from = [room.cx + seat.from.x, seat.from.z];
-    nodes[node] = [...from, room.floor];
-    seats[id] = { id, node, floor: room.floor, chair: true, heading: seat.heading, at: [room.cx + seat.at.x, seat.at.z], hip: nav.sitHip };
-    if (Math.abs(Math.abs(chair.rotation) - Math.PI / 2) < 0.01) ends.push({ node, chair });
-    else {
-      const key = from[1].toFixed(2);
-      rows.set(key, [...(rows.get(key) ?? []), { node, x: from[0] }]);
-    }
+    nodes[node] = [room.cx + seat.from.x, seat.from.z, room.floor];
+    seats[id] = {
+      id, node, floor: room.floor, chair: true, hands: kind === "work" ? "desk" : "table", heading: seat.heading, hip: nav.sitHip,
+      stand: [room.cx + seat.stand.x, seat.stand.z], at: [room.cx + seat.at.x, seat.at.z],
+    };
+    reachable.push({ node, z: seat.from.z });
   });
 
-  const zs = [...rows.keys()].map((k) => Math.abs(+k));
-  const nearZ = Math.min(...zs);
-  const farZ = Math.max(...zs);
+  // Two aisle points by the east wall, one at each depth of the seats; every seat is reached along the row.
+  const aisleX = room.doorX + 0.6;
+  const near = reachable.reduce((p, q) => (Math.abs(q.z) < Math.abs(p.z) ? q : p));
+  const far = reachable.reduce((p, q) => (Math.abs(q.z) > Math.abs(p.z) ? q : p));
   const aisleNear = `${room.id}.aisleNear`;
   const aisleFar = `${room.id}.aisleFar`;
-  nodes[aisleNear] = [aisleX, room.side * Math.max(nearZ - 0.1, dimensions.corridorWidth / 2 + 0.7), room.floor];
-  nodes[aisleFar] = [aisleX, room.side * farZ, room.floor];
+  nodes[aisleNear] = [aisleX, near.z, room.floor];
+  nodes[aisleFar] = [aisleX, far.z, room.floor];
   edges.push({ a: door, b: aisleNear });
-  if (farZ !== nearZ) edges.push({ a: aisleNear, b: aisleFar });
-
-  for (const [key, row] of rows) {
-    const near = Math.abs(+key) === nearZ;
-    row.sort((p, q) => q.x - p.x);
-    edges.push({ a: near ? door : aisleFar, b: row[0].node });
-    row.slice(1).forEach((item, i) => edges.push({ a: row[i].node, b: item.node }));
-    if (near && kind === "meeting") {
-      const corner = `${room.id}.westCorner`;
-      nodes[corner] = [room.cx + Math.min(...chairs.map((c) => c.x)) - 0.62, +key, room.floor];
-      edges.push({ a: row.at(-1).node, b: corner });
-    }
-  }
-  for (const end of ends) {
-    if (end.chair.x < 0) edges.push({ a: `${room.id}.westCorner`, b: end.node });
-    else edges.push({ a: aisleNear, b: end.node }, { a: end.node, b: aisleFar });
-  }
+  if (far !== near) edges.push({ a: aisleNear, b: aisleFar });
+  for (const seat of reachable) edges.push({ a: Math.abs(Math.abs(seat.z) - Math.abs(near.z)) <= Math.abs(Math.abs(seat.z) - Math.abs(far.z)) ? aisleNear : aisleFar, b: seat.node });
 }
 
 export function buildGraph() {
@@ -105,7 +92,7 @@ export function buildGraph() {
       const approach = [at[0], at[1] + forward.z * (SOFA.depth * SOFA.scale / 2 + 0.55)];
       const id = `${lobby.id}.${i}`;
       nodes[`${id}.approach`] = [...approach, 0];
-      seats[id] = { id, node: `${id}.approach`, floor: 0, heading: Math.atan2(forward.x, forward.z), at, hip: nav.sofaHip };
+      seats[id] = { id, node: `${id}.approach`, floor: 0, hands: "lap", heading: Math.atan2(forward.x, forward.z), at, hip: nav.sofaHip };
       edges.push({ a: lobby.side < 0 ? (cx < 0 ? "lobbyW" : "lobbyE") : "lobbyN", b: `${id}.approach` });
     });
   }
@@ -120,7 +107,7 @@ export function buildGraph() {
     const at = [room.cx - 0.55, sofaZ - forwardZ * 0.07];
     const approach = [at[0], at[1] + forwardZ * ((SOFA.depth / SOFA.scale * 1.12) / 2 + 0.55)];
     nodes[`${room.id}.0.approach`] = [...approach, room.floor];
-    seats[`${room.id}.0`] = { id: `${room.id}.0`, node: `${room.id}.0.approach`, floor: room.floor, heading: Math.atan2(0, forwardZ), at, hip: nav.sofaHip };
+    seats[`${room.id}.0`] = { id: `${room.id}.0`, node: `${room.id}.0.approach`, floor: room.floor, hands: "lap", heading: Math.atan2(0, forwardZ), at, hip: nav.sofaHip };
     edges.push({ a: door, b: `${room.id}.0.approach` });
   }
 

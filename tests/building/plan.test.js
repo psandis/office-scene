@@ -132,14 +132,14 @@ describe("chairs", () => {
       for (const leg of day.legs.filter((l) => l.kind === "sit" && l.chair)) {
         expect(stateAt(day, leg.start + 0.001).chairOut).toBeLessThan(0.01);
         expect(stateAt(day, leg.start + 0.6).chairOut).toBeGreaterThan(0.95);
-        expect(stateAt(day, leg.start + 0.6 + 1.1).chairOut).toBeGreaterThan(0.95);
+        expect(stateAt(day, leg.start + 0.6 + 1.5).chairOut).toBeGreaterThan(0.95);
         expect(stateAt(day, leg.start + leg.seconds / 2).chairOut).toBe(0);
         expect(stateAt(day, leg.start + leg.seconds - 0.001).chairOut).toBeLessThan(0.01);
         // The person never goes through the chair: the person and the pulled chair move together.
         let last = stateAt(day, leg.start).position;
         for (let t = 0.05; t < leg.seconds; t += 0.05) {
           const now = stateAt(day, leg.start + t).position;
-          expect(Math.hypot(now[0] - last[0], now[2] - last[2]) / 0.05).toBeLessThan(0.9);
+          expect(Math.hypot(now[0] - last[0], now[2] - last[2]) / 0.05).toBeLessThan(1.6);
           last = now;
         }
         pulled += 1;
