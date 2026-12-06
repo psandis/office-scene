@@ -1,0 +1,29 @@
+{
+  "dayMinutes": 6,
+  "startHour": 9,
+  "speeds": [1, 4, 12],
+  "sun": { "rise": 6.2, "set": 19.8 },
+  "path": { "reach": 4.2, "peak": 4.4, "behind": -4.2, "minHeight": 1.0 },
+  "moon": { "color": "#a9c1ff" },
+  "keys": [
+    { "hour": 0, "sunColor": "#ffffff", "skyTop": "#070d24", "skyBottom": "#18244a", "sun": 0, "moon": 0.5, "env": 0.2, "ambient": 0.34, "lights": 0, "glass": 0.45, "stars": 1, "dark": 1 },
+    { "hour": 5.5, "sunColor": "#ffffff", "skyTop": "#0d1738", "skyBottom": "#2a3a68", "sun": 0, "moon": 0.45, "env": 0.24, "ambient": 0.38, "lights": 0, "glass": 0.45, "stars": 0.85, "dark": 0.95 },
+    { "hour": 6.6, "sunColor": "#ffb27a", "skyTop": "#5b7bb8", "skyBottom": "#f3a67a", "sun": 0.9, "moon": 0.15, "env": 0.65, "ambient": 0.9, "lights": 0, "glass": 0.7, "stars": 0.1, "dark": 0.35 },
+    { "hour": 7.2, "sunColor": "#ffd2a0", "skyTop": "#4f88cf", "skyBottom": "#d8e4ee", "sun": 1.4, "moon": 0, "env": 0.85, "ambient": 1.15, "lights": 0, "glass": 0.7, "stars": 0, "dark": 0.1 },
+    { "hour": 7.8, "sunColor": "#ffe2bf", "skyTop": "#4c8fd8", "skyBottom": "#cfe6f5", "sun": 1.7, "moon": 0, "env": 0.95, "ambient": 1.35, "lights": 1, "glass": 0.7, "stars": 0, "dark": 0 },
+    { "hour": 13, "sunColor": "#fff1dc", "skyTop": "#3f86d8", "skyBottom": "#cfe6f5", "sun": 2, "moon": 0, "env": 1, "ambient": 1.57, "lights": 1, "glass": 0.7, "stars": 0, "dark": 0 },
+    { "hour": 18.2, "sunColor": "#ffd9a8", "skyTop": "#4a7fc4", "skyBottom": "#e6d3bd", "sun": 1.5, "moon": 0, "env": 0.9, "ambient": 1.25, "lights": 1, "glass": 0.7, "stars": 0, "dark": 0.1 },
+    { "hour": 19, "sunColor": "#ff9150", "skyTop": "#35508f", "skyBottom": "#ff9d5c", "sun": 1, "moon": 0.1, "env": 0.6, "ambient": 0.85, "lights": 0, "glass": 0.7, "stars": 0.05, "dark": 0.25 },
+    { "hour": 20.4, "sunColor": "#ff7a45", "skyTop": "#1c2b5e", "skyBottom": "#7a5a8a", "sun": 0.1, "moon": 0.4, "env": 0.36, "ambient": 0.55, "lights": 0, "glass": 0.55, "stars": 0.6, "dark": 0.7 },
+    { "hour": 22, "sunColor": "#ffffff", "skyTop": "#080f26", "skyBottom": "#1a2849", "sun": 0, "moon": 0.5, "env": 0.22, "ambient": 0.36, "lights": 0, "glass": 0.45, "stars": 1, "dark": 1 },
+    { "hour": 24, "sunColor": "#ffffff", "skyTop": "#070d24", "skyBottom": "#18244a", "sun": 0, "moon": 0.5, "env": 0.2, "ambient": 0.34, "lights": 0, "glass": 0.45, "stars": 1, "dark": 1 }
+  ],
+  "phases": [
+    { "from": 5, "name": "Morning" },
+    { "from": 11, "name": "Day" },
+    { "from": 17, "name": "Evening" },
+    { "from": 21, "name": "Night" },
+    { "from": 24, "name": "Night" }
+  ],
+  "words": { "pause": "Pause", "play": "Play", "title": "Time of day" }
+}

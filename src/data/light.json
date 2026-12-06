@@ -1,12 +1,9 @@
 {
   "sun": {
-    "position": [-2.8, 3.4, -3.6],
-    "color": "#fff0da",
-    "intensity": 1.6,
     "mapSize": 2048,
     "reach": 3.6,
     "near": 0.5,
-    "far": 12,
+    "far": 14,
     "bias": -0.0004,
     "normalBias": 0.02,
     "radius": 4
@@ -17,5 +14,13 @@
     "depth": 7,
     "core": 0.22,
     "opacity": 0.55
+  },
+  "window": {
+    "width": 1.2,
+    "height": 1.4,
+    "behind": 0.03,
+    "sky": { "width": 64, "height": 128, "stars": 36, "redrawEvery": 0.04 },
+    "lightDay": 0.8,
+    "lightNight": 0.12
   }
 }

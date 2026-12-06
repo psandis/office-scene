@@ -4,6 +4,15 @@ Times are the author's local time (Central European Time).
 
 ## 2026-12-06
 
+### 14:35 Time of day, a wall clock and a living window
+
+- A clock runs a whole day in six minutes. The time shows at the top, and a **Time** button opens a panel that pauses the day, runs it 4 or 12 times faster, or jumps to any hour
+- The sun crosses the sky behind the window and casts moving shadows; at night the moon takes over with a cool light
+- The sky outside the window follows the clock: blue by day, red at sunset, dark with stars at night
+- The ceiling lights come on at 07:30 and go off after 18:00
+- A round clock on the wall shows the time; its hands were checked against known times
+- Tests check that the sun and moon never jump anywhere round the clock, that the lights follow the working day, and that the clock hands turn like a real clock
+
 ### 14:16 Shadows
 
 - Low sunlight through the window makes the desk, chair, character, puppy, shelf and everything else cast and catch soft shadows; until now the room had none and looked flat

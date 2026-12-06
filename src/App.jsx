@@ -5,6 +5,7 @@ import Experience from './Experience'
 import IntroOverlay from './IntroOverlay'
 import AudioManager from './AudioManager'
 import Dock from './Dock'
+import Clock from './Clock'
 import useStore from './store'
 import ui from './data/ui.json'
 
@@ -30,6 +31,7 @@ export default function App() {
       <IntroOverlay />
       <AudioManager />
       <Dock />
+      <Clock />
     </>
   )
 }

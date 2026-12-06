@@ -1,36 +1,51 @@
 import { describe, expect, it } from 'vitest'
 import light from '../src/data/light.json'
+import time from '../src/data/time.json'
+import { sunPosition, moonPosition } from '../src/world/timeOfDay'
 
 const { sun, ground } = light
 
 // The room: 4 m wide, 3 m deep and 2.7 m tall, with its middle at the origin.
 const room = { halfWidth: 2, halfDepth: 1.5, height: 2.7 }
+const hours = Array.from({ length: 96 }, (_, i) => i * 0.25)
 
-describe('sunlight through the window', () => {
-  it('comes from outside the room, behind the window wall, and from above', () => {
-    const [x, y, z] = sun.position
-    expect(z).toBeLessThan(-room.halfDepth)
-    expect(y).toBeGreaterThan(1)
-    expect(Math.abs(x)).toBeLessThan(6)
+describe('light through the window', () => {
+  it('always comes from outside the room, behind the window wall', () => {
+    for (const hour of hours) {
+      expect(sunPosition(hour).z).toBeLessThan(-room.halfDepth)
+      expect(moonPosition(hour).z).toBeLessThan(-room.halfDepth)
+    }
   })
 
-  it('shines at the middle of the room, steeply enough to land on the floor', () => {
-    const [x, y, z] = sun.position
-    const horizontal = Math.hypot(x, z)
-    const elevation = (Math.atan2(y, horizontal) * 180) / Math.PI
-    expect(elevation).toBeGreaterThan(25)
-    expect(elevation).toBeLessThan(65)
+  it('has the sun above the floor by day and the moon above it by night', () => {
+    expect(sunPosition(13).y).toBeGreaterThan(2)
+    expect(sunPosition(1).y).toBeLessThan(-1)
+    expect(moonPosition(1).y).toBeGreaterThan(0)
+    expect(moonPosition(13).y).toBeLessThan(0)
   })
 
-  it('has a shadow map that covers the whole room and its furniture', () => {
+  it('has a shadow map that covers the whole room and its furniture from wherever the light comes', () => {
     const diagonal = Math.hypot(room.halfWidth * 2, room.halfDepth * 2, room.height)
     expect(sun.reach * 2).toBeGreaterThan(Math.hypot(room.halfWidth * 2, room.halfDepth * 2))
-    expect(sun.far).toBeGreaterThan(Math.hypot(...sun.position) + diagonal / 2)
-    expect(sun.near).toBeLessThan(Math.hypot(...sun.position))
+    for (const hour of hours) {
+      const at = sunPosition(hour)
+      at.y = Math.max(at.y, time.path.minHeight)
+      expect(sun.far).toBeGreaterThan(at.length() + diagonal / 2)
+      expect(sun.near).toBeLessThan(at.length())
+    }
   })
 
-  it('leaves the walls and ceiling to catch light, not to block it', () => {
-    expect(sun.intensity).toBeGreaterThan(0)
+  it('shines into the room steeply enough to land on the floor, never skimming it', () => {
+    for (const hour of hours) {
+      const at = sunPosition(hour)
+      if (at.y <= 0) continue
+      const lifted = Math.max(at.y, time.path.minHeight)
+      const elevation = (Math.atan2(lifted, Math.hypot(at.x, at.z)) * 180) / Math.PI
+      expect(elevation).toBeGreaterThan(7)
+    }
+  })
+
+  it('has a bias that keeps the shadows from speckling', () => {
     expect(sun.bias).toBeLessThan(0)
   })
 })

@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import useStore from './store'
+import TimePanel from './TimePanel'
 import { resetCamera } from './systems/CameraRig'
 import ui from './data/ui.json'
 import './Dock.css'
@@ -20,6 +22,7 @@ export default function Dock() {
   const muted = useStore((s) => s.muted)
   const toggleMuted = useStore((s) => s.toggleMuted)
   const clearFocusedObject = useStore((s) => s.clearFocusedObject)
+  const [timeOpen, setTimeOpen] = useState(false)
 
   if (!introComplete) return null
 
@@ -29,9 +32,13 @@ export default function Dock() {
   }
 
   return (
-    <nav className="dock">
-      <DockButton icon={muted ? ui.icons.soundOff : ui.icons.soundOn} label={muted ? ui.words.soundOff : ui.words.soundOn} active={!muted} onClick={toggleMuted} />
-      <DockButton icon={ui.icons.reset} label={ui.words.reset} onClick={back} />
-    </nav>
+    <>
+      {timeOpen && <TimePanel />}
+      <nav className="dock">
+        <DockButton icon={ui.icons.time} label={ui.words.time} active={timeOpen} onClick={() => setTimeOpen(!timeOpen)} />
+        <DockButton icon={muted ? ui.icons.soundOff : ui.icons.soundOn} label={muted ? ui.words.soundOff : ui.words.soundOn} active={!muted} onClick={toggleMuted} />
+        <DockButton icon={ui.icons.reset} label={ui.words.reset} onClick={back} />
+      </nav>
+    </>
   )
 }

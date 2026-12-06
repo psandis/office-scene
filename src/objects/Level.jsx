@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { CanvasTexture, RepeatWrapping, SRGBColorSpace } from 'three'
+import { WindowSky, WindowLight } from './WindowSky'
 
 const wallColor = '#e8e0d4'
 
@@ -109,6 +110,8 @@ export default function Level() {
 
       {/* Window on back wall */}
       <group position={[-0.8, H * 0.55, -D / 2 + 0.01]}>
+        {/* The sky outside, following the clock */}
+        <WindowSky />
         {/* Window glass */}
         <mesh>
           <planeGeometry args={[1.2, 1.4]} />
@@ -159,7 +162,7 @@ export default function Level() {
       </group>
 
       {/* Window light casting into room */}
-      <pointLight position={[-0.8, H * 0.55, -D / 2 + 0.3]} intensity={0.8} color="#b4d7e8" distance={4} />
+      <WindowLight position={[-0.8, H * 0.55, -D / 2 + 0.3]} />
 
       {/* Baseboards */}
       <mesh position={[0, 0.05, -D / 2 + 0.01]}>

@@ -14,6 +14,8 @@ import AndroidBot from './objects/AndroidBot'
 import Radio from './objects/Radio'
 import Puppy from './objects/Puppy'
 import DogBowl from './objects/DogBowl'
+import TimeKeeper from './world/TimeKeeper'
+import WallClock from './objects/WallClock'
 import CameraRig from './systems/CameraRig'
 import IntroCamera from './systems/IntroCamera'
 import PostProcessing from './systems/PostProcessing'
@@ -130,6 +132,7 @@ export default function Experience() {
 
   return (
     <>
+      <TimeKeeper />
       <CameraRig />
       <IntroCamera />
       <PostProcessing />
@@ -147,6 +150,7 @@ export default function Experience() {
       <AndroidBot position={[androidBot.x, androidBot.y, androidBot.z]} scale={androidBot.scale} rotation={[0, androidBot.rotY, 0]} draggable introDelay={1000} />
       <Radio position={[radio.x, radio.y, radio.z]} scale={radio.scale} rotation={[0, radio.rotY, 0]} introDelay={750} />
       <WallPoster position={[poster.x, poster.y, poster.z]} rotation={[0, poster.rotY, 0]} introDelay={1050} />
+      <WallClock position={[1.7, 2.1, -1.47]} />
       <Guy position={[guy.x, guy.y, guy.z]} scale={guy.scale} rotation={[0, guy.rotY, 0]} animation={guy.animation} iris={iris} introDelay={1200} />
       <Puppy position={[puppy.x, puppy.y, puppy.z]} scale={puppy.scale} rotation={[0, puppy.rotY, 0]} introDelay={1300} />
       <DogBowl position={[dogBowl.x, dogBowl.y, dogBowl.z]} scale={dogBowl.scale} rotation={[0, dogBowl.rotY, 0]} introDelay={1350} />

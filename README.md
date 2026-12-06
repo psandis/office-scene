@@ -19,7 +19,9 @@ An interactive 3D office scene rendered in the browser. A developer character si
 - **Interactive Wall Poster** - Default Linus Torvalds quote. Change it from the laptop terminal: `poster <text>`, `poster video`, `poster reset`
 - **Cinematic Opening** - The room sways slowly behind the title while it is built, with a loading bar. Entering starts a calm flight past the window, the shelf, the puppy and the desk, with titles, and it can be skipped. Objects pop in one after another as the room is ready
 - **Post-Processing** - Bloom with luminance threshold, vignette
-- **Soft Shadows** - Low sunlight through the window makes everything in the room cast and catch shadows, and a soft patch under the room lets it rest on its backdrop
+- **Time of Day** - A clock drives a whole day in six minutes: the sun crosses the sky behind the window, casting moving shadows, the moon and stars take over at night, and the ceiling lights come on for the working day. The time panel pauses, speeds up or jumps to any hour
+- **Wall Clock and Window** - A round clock on the wall shows the time, and the sky outside the window follows it, with stars after dark
+- **Soft Shadows** - Sunlight through the window makes everything in the room cast and catch shadows, and a soft patch under the room lets it rest on its backdrop
 - **Hover Glow** - Emissive glow shader on interactive objects with smooth lerp transitions
 - **Sound Design** - Typing, lamp click, robot beep, dog bark, bowl clink, and background music
 - **Office Environment** - 4m x 3m x 2.7m room with procedural carpet texture, window with glass transmission, ceiling lights, baseboards
@@ -72,7 +74,9 @@ office-scene/
 │   ├── App.jsx                       Canvas, Leva (debug only), intro overlay, dock
 │   ├── Experience.jsx                Scene composition with Leva controls
 │   ├── AudioManager.jsx              Background music manager
-│   ├── Dock.jsx, Dock.css            Sound switch and camera reset at the bottom
+│   ├── Dock.jsx, Dock.css            Time, sound switch and camera reset at the bottom
+│   ├── Clock.jsx, TimePanel.jsx      The time of day on screen, and its controls
+│   ├── data/time.json                Day length, sun and moon paths, light by the hour
 │   ├── sound.js                      Every sound effect, with one master mute
 │   ├── data/ui.json                  Camera view and limits, button texts and icons
 │   ├── IntroOverlay.jsx              Welcome screen with loading bar, and the flight titles
@@ -104,11 +108,18 @@ office-scene/
 │   │   ├── IntroCamera.jsx          Moves the camera until the visitor takes over
 │   │   └── PostProcessing.jsx       Bloom + vignette
 │   └── world/
-│       ├── Atmosphere.jsx           Studio lighting from light panels, and the sun
+│       ├── Atmosphere.jsx           Studio lighting from light panels
+│       ├── DayLight.jsx             Sun, moon and ambient light by the clock
+│       ├── timeOfDay.js             Light, sun and moon paths and clock hands by the hour
+│       ├── timeStore.js             The clock itself
+│       ├── TimeKeeper.jsx           Lets the day pass
+│       ├── skyState.js              What the light tells the window and lamps each frame
 │       ├── GroundShadow.jsx         Soft shadow under the room
-│   ├── data/light.json              Sun, its shadow and the shadow under the room
+│   ├── data/light.json              Shadow settings, the shadow under the room, the window
+│   ├── objects/WindowSky.jsx        The sky outside the window, with stars
+│   ├── objects/WallClock.jsx        The wall clock
 │       └── Particles.jsx            Floating particles
-├── tests/                            Camera view, sound switch and the opening flight
+├── tests/                            Camera view, sound, opening flight, light and time
 ├── CHANGELOG.md                      What changed, with dates and times
 ├── package.json
 └── vite.config.js
@@ -137,7 +148,7 @@ npm test
 
 ## Configuration
 
-The camera's opening view and limits, and the texts of the dock, are in `src/data/ui.json`. The welcome texts, the flight path and its titles are in `src/data/intro.json`. The sun and the shadows are in `src/data/light.json`. Colours and bloom are in `src/theme.js`.
+The camera's opening view and limits, and the texts of the dock, are in `src/data/ui.json`. The welcome texts, the flight path and its titles are in `src/data/intro.json`. The shadows and the window are in `src/data/light.json`. The length of the day, the sun's and moon's paths and the light at each hour are in `src/data/time.json`. Colours and bloom are in `src/theme.js`.
 
 ## Storage
 
