@@ -28,7 +28,7 @@ export default function Site() {
       <Box size={[site.groundSize[0], 0.22, site.groundSize[1]]} position={[0, -0.43, 0]} color="#879a82" />
       <Box size={[site.buildingApron[0], 0.08, site.buildingApron[1]]} position={[0, -0.27, 0]} color="#c8cbc5" />
       <Box size={[site.groundSize[0], 0.12, 13]} position={[0, -0.28, site.roadZ]} color="#596369" roughness={0.98} />
-      <Box size={[13, 0.09, 7]} position={[0, -0.2, site.entrancePathZ]} color="#bfc4c1" />
+      <Box size={[30, 0.09, 7.4]} position={[0, -0.2, site.entrancePathZ - 0.2]} color="#bfc4c1" />
       {site.treeXs.map((x, index) => (
         <Tree key={x} position={[x, -0.28, index % 2 === 0 ? 11 : 14]} scale={0.9 + (index % 2) * 0.12} />
       ))}

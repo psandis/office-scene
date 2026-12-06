@@ -3,7 +3,8 @@ import { useMemo } from "react";
 import peopleConfig from "../config/people.json";
 import { Box } from "./Primitives";
 import { Person } from "./People";
-import { PLANT, RECEPTION, SOFA, TABLE, seatingPlan } from "../lobby";
+import { PLANT, RECEPTION, SOFA, TABLE, seatingPlan, wallSofaZ } from "../lobby";
+import { MEETING_TABLE, meetingLayout } from "../meeting";
 
 const FURNITURE_SCALE = 0.2;
 // The carpet of a room lies 0.1625 above its floor group; the furniture stands on it, not in it.
@@ -47,26 +48,25 @@ function Plant({ position }) {
 }
 
 function MeetingRoom({ z }) {
+  const { tables, chairs } = meetingLayout(z);
   return (
     <group>
-      <FurnitureModel file="tableRound" position={[-0.7, 0, z]} scale={0.8} />
-      <FurnitureModel file="tableRound" position={[0.7, 0, z]} scale={0.8} />
-      {[-0.85, 0, 0.85].flatMap((x) => [-1, 1].map((side) => (
-        <Chair key={`${x}-${side}`} position={[x, 0, z + side * 0.85]} rotation={side > 0 ? 0 : Math.PI} />
-      )))}
-      <Chair position={[-1.65, 0, z]} rotation={Math.PI / 2} />
-      <Chair position={[1.65, 0, z]} rotation={-Math.PI / 2} />
+      {tables.map((table) => <FurnitureModel key={table.x} file="tableRound" position={[table.x, 0, table.z]} scale={MEETING_TABLE.scale} />)}
+      {chairs.map((chair) => <Chair key={`${chair.x}-${chair.z}`} position={[chair.x, 0, chair.z]} rotation={chair.rotation} />)}
       <Box size={[1.7, 0.85, 0.07]} position={[0, 1.55, z + (z > 0 ? 2.45 : -2.45)]} color="#ecf1f0" />
     </group>
   );
 }
 
 function Lounge({ z }) {
+  const toward = Math.sign(z);
+  const back = wallSofaZ(toward, 1.12);
   return (
     <group>
-      <FurnitureModel file="loungeSofa" position={[0, 0, z]} rotation={z > 0 ? 0 : Math.PI} scale={1.12} />
-      <FurnitureModel file="tableRound" position={[0, 0, z + (z > 0 ? -1.35 : 1.35)]} scale={0.72} />
-      <Plant position={[1.3, 0, z + (z > 0 ? -1.75 : 1.75)]} />
+      <FurnitureModel file="loungeSofa" position={[0, 0, back]} rotation={toward > 0 ? 0 : Math.PI} scale={1.12} />
+      <FurnitureModel file="tableRound" position={[0, 0, back - toward * 1.45]} scale={0.72} />
+      <Plant position={[1.5, 0, back]} />
+      <Plant position={[-1.5, 0, back]} />
     </group>
   );
 }
@@ -118,8 +118,8 @@ function Kitchen({ z }) {
       <FurnitureModel file="kitchenCoffeeMachine" position={[-0.65, 0.92, back]} rotation={z > 0 ? Math.PI : 0} scale={0.8} />
       <FurnitureModel file="trashcan" position={[1.25, 0, back]} scale={0.8} />
       <FurnitureModel file="tableRound" position={[0, 0, z - Math.sign(z) * 0.45]} scale={0.8} />
-      <Chair position={[-0.8, 0, z - Math.sign(z) * 0.45]} rotation={Math.PI / 2} />
-      <Chair position={[0.8, 0, z - Math.sign(z) * 0.45]} rotation={-Math.PI / 2} />
+      <Chair position={[-0.8, 0, z - Math.sign(z) * 0.45]} rotation={-Math.PI / 2} />
+      <Chair position={[0.8, 0, z - Math.sign(z) * 0.45]} rotation={Math.PI / 2} />
     </group>
   );
 }
