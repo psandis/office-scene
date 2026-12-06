@@ -1,10 +1,14 @@
 import { useGLTF } from "@react-three/drei";
-import { useMemo } from "react";
+import { useFrame } from "@react-three/fiber";
+import { useMemo, useRef } from "react";
+import nav from "../config/navigation.json";
+import { chairOut } from "../brain/registry";
 import peopleConfig from "../config/people.json";
 import { Box } from "./Primitives";
 import { Person } from "./People";
+import { Bubble } from "./Walker";
 import { PLANT, RECEPTION, SOFA, TABLE, seatingPlan, wallSofaZ } from "../lobby";
-import { MEETING_TABLE, meetingLayout } from "../meeting";
+import { MEETING_CHAIR, MEETING_TABLE, meetingLayout } from "../meeting";
 import { workLayout } from "../work";
 
 const FURNITURE_SCALE = 0.2;
@@ -35,6 +39,27 @@ function Chair({ position, rotation = 0 }) {
   return <FurnitureModel file="chairDesk" position={position} rotation={rotation} />;
 }
 
+// A chair someone can sit on: it is pulled back from the table while its person sits down or stands up.
+function SeatChair({ seat, position, rotation = 0 }) {
+  const ref = useRef();
+  const back = { x: Math.sin(rotation), z: Math.cos(rotation) };
+  useFrame(() => {
+    const out = (seat && chairOut.get(seat)) || 0;
+    if (!ref.current) return;
+    ref.current.position.set(position[0] + back.x * MEETING_CHAIR.pull * out, position[1], position[2] + back.z * MEETING_CHAIR.pull * out);
+  });
+  return (
+    <group ref={ref} position={position}>
+      <FurnitureModel file="chairDesk" position={[0, 0, 0]} rotation={rotation} />
+    </group>
+  );
+}
+
+// The ids the people use for the chairs of a room, if it has any: the room's id in the navigation and the chair's number.
+function seatPrefix(floor, x, side) {
+  return [...nav.meetingRooms, ...nav.workRooms].find((room) => room.floor === floor && room.cx === x && room.side === side)?.id ?? null;
+}
+
 function Desk({ position, rotation = 0 }) {
   return (
     <group position={position} rotation={[0, rotation, 0]}>
@@ -48,12 +73,12 @@ function Plant({ position }) {
   return <FurnitureModel file="pottedPlant" position={position} scale={1.1} />;
 }
 
-function MeetingRoom({ z }) {
+function MeetingRoom({ z, prefix }) {
   const { tables, chairs } = meetingLayout(z);
   return (
     <group>
       {tables.map((table) => <FurnitureModel key={table.x} file="tableRound" position={[table.x, 0, table.z]} scale={MEETING_TABLE.scale} />)}
-      {chairs.map((chair) => <Chair key={`${chair.x}-${chair.z}`} position={[chair.x, 0, chair.z]} rotation={chair.rotation} />)}
+      {chairs.map((chair, index) => <SeatChair key={index} seat={prefix ? `${prefix}.${index}` : null} position={[chair.x, 0, chair.z]} rotation={chair.rotation} />)}
       <Box size={[1.7, 0.85, 0.07]} position={[0, 1.55, z + (z > 0 ? 2.45 : -2.45)]} color="#ecf1f0" />
     </group>
   );
@@ -65,7 +90,7 @@ function Lounge({ z }) {
   return (
     <group>
       <FurnitureModel file="loungeSofa" position={[0, 0, back]} rotation={toward > 0 ? 0 : Math.PI} scale={1.12} />
-      <FurnitureModel file="tableRound" position={[0, 0, back - toward * 1.45]} scale={0.72} />
+      <FurnitureModel file="tableRound" position={[0, 0, back - toward * 1.85]} scale={0.72} />
       <Plant position={[1.5, 0, back]} />
       <Plant position={[-1.5, 0, back]} />
     </group>
@@ -89,9 +114,9 @@ export function ReceptionDesk() {
     <group position={[0, CARPET_TOP, 0]}>
       <Box size={[counter.width - 0.2, 1.02, counter.depth - 0.15]} position={[0, 0.51, z]} color="#a98763" />
       <Box size={[counter.width, 0.06, counter.depth]} position={[0, 1.05, z]} color="#e9e4da" />
-      <FurnitureModel file="computerScreen" position={[-0.6, 1.08, z + 0.1]} rotation={0} scale={0.7} />
+      <FurnitureModel file="computerScreen" position={[-0.6, 1.08, z + 0.1]} rotation={Math.PI} scale={0.7} />
       <Box size={[0.9, 0.04, 0.5]} position={[0.7, 1.1, z + 0.05]} color="#2b3a42" />
-      <Person modelFile={peopleConfig.model} scale={peopleConfig.scale} config={{ from: [clerk.x, 0, clerk.z], rotation: Math.PI, action: "idle", accent: "#2f5b6e" }} />
+      <Person id="clerk" modelFile={peopleConfig.model} scale={peopleConfig.scale} config={{ from: [clerk.x, 0, clerk.z], rotation: Math.PI, action: "idle", accent: "#2f5b6e" }} ><Bubble id="clerk" height={2.15} /></Person>
       <Plant position={[-plantsX, 0, z]} />
       <Plant position={[plantsX, 0, z]} />
     </group>
@@ -125,12 +150,12 @@ function Kitchen({ z }) {
   );
 }
 
-function WorkRoom({ z }) {
+function WorkRoom({ z, prefix }) {
   const { desks, chairs } = workLayout(z);
   return (
     <group>
       {desks.map((desk) => <Desk key={desk.x} position={[desk.x, 0, desk.z]} rotation={desk.rotation} />)}
-      {chairs.map((chair) => <Chair key={chair.x} position={[chair.x, 0, chair.z]} rotation={chair.rotation} />)}
+      {chairs.map((chair, index) => <SeatChair key={index} seat={prefix ? `${prefix}.${index}` : null} position={[chair.x, 0, chair.z]} rotation={chair.rotation} />)}
     </group>
   );
 }
@@ -157,16 +182,17 @@ function Wc({ z }) {
   );
 }
 
-export function RoomInterior({ room, x, side, width = 4 }) {
+export function RoomInterior({ room, floor = 0, x, side, width = 4 }) {
   const z = side * 4.05;
+  const prefix = seatPrefix(floor, x, side);
   const layouts = {
-    meeting: <MeetingRoom z={z} />,
+    meeting: <MeetingRoom z={z} prefix={prefix} />,
     lobby: <Seating z={z} width={width} bias={Math.sign(x)} />,
     lounge: <Lounge z={z} />,
     storage: <Storage z={z} />,
     kitchen: <Kitchen z={z} />,
     service: <Wc z={z} />,
-    work: <WorkRoom z={z} />,
+    work: <WorkRoom z={z} prefix={prefix} />,
   };
   return <group position={[x, CARPET_TOP, 0]}>{layouts[room.type] ?? layouts.work}</group>;
 }

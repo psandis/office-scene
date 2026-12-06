@@ -1,0 +1,33 @@
+.bubble {
+  position: relative;
+  width: max-content;
+  max-width: 190px;
+  transform: translateY(-50%);
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #16202c;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  animation: bubble-in 0.2s ease-out;
+}
+
+.bubble::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  margin-left: -6px;
+  border: 6px solid transparent;
+  border-bottom: 0;
+  border-top-color: rgba(255, 255, 255, 0.94);
+}
+
+@keyframes bubble-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

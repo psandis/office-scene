@@ -1,0 +1,47 @@
+// The plans of everyone, built once from the schedule, and the story they tell: lines, notes and lift calls with
+// the moment of the cycle they belong to.
+import schedule from "../config/schedule.json";
+import { buildGraph } from "./graph";
+import { eventsOf, sitPrep } from "./itinerary";
+import { planDay } from "./plan";
+
+const graph = buildGraph();
+export const cycle = schedule.cycle;
+export const people = schedule.people.map((person) => ({ ...person, timeline: planDay(person, graph, cycle) }));
+// A line meant for someone else is said once both of them are seated: after the later of the two sit down.
+for (const person of people) {
+  for (const leg of person.timeline.legs) {
+    for (const event of leg.events ?? []) {
+      if (!event.with) continue;
+      const partner = people.find((other) => other.id === event.with);
+      const sits = partner.timeline.legs.filter((l) => l.kind === "sit");
+      const there = sits.find((l) => l.start + l.seconds > leg.start - 60 && l.start < leg.start + leg.seconds) ?? sits[0];
+      event.at = Math.max(sitPrep(leg), there.start - leg.start + sitPrep(there)) + event.after;
+    }
+  }
+}
+
+export const names = { clerk: "Reception", ...Object.fromEntries(people.map((p) => [p.id, p.name])) };
+
+export const events = people
+  .flatMap((person) => eventsOf(person.timeline).map((event) => ({ ...event, person: person.id })))
+  .sort((a, b) => a.time - b.time);
+
+// The events between two moments of the running time, the cycle wrapped round.
+export function eventsBetween(from, to) {
+  const found = [];
+  for (let round = Math.floor(from / cycle); round <= Math.floor(to / cycle); round++) {
+    for (const event of events) {
+      const at = round * cycle + event.time;
+      if (at > from && at <= to) found.push({ ...event, at });
+    }
+  }
+  return found.sort((a, b) => a.at - b.at);
+}
+
+// The clock of the story: HH:MM from the start time, a minute taking so many seconds.
+export function clockText(seconds) {
+  const [h, m] = schedule.clock.start.split(":").map(Number);
+  const minutes = h * 60 + m + Math.floor(seconds / schedule.clock.secondsPerMinute);
+  return `${String(Math.floor(minutes / 60) % 24).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
+}

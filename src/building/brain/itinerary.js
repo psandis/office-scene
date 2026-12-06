@@ -1,0 +1,105 @@
+// A person's day as a timeline of legs that repeats every cycle. A leg is one of:
+//   away  { seconds }                        out of sight, off the scene
+//   walk  { points: [[x, y, z]...], speed }  along a line, up and down stairs too
+//   stay  { at, seconds, heading }           standing still
+//   sit   { from, at, heading, hip, seconds }  walks from `from` to the seat, sits, stays, stands up again
+//   ride  { at, y0, y1, seconds, heading }   standing in the lift while it carries the person
+// Legs may carry `events`: { at: seconds into the leg, ... }, which the story reads. Pure numbers, no scene.
+
+export const SIT_RISE = 1.1;
+// On a chair the person first pulls it out, sits, and rolls in with it to the table; it all happens again, reversed,
+// when standing up.
+export const CHAIR_PULL = 0.6;
+export const CHAIR_ROLL = 0.9;
+export const CHAIR_PREP = CHAIR_PULL + SIT_RISE + CHAIR_ROLL;
+export const sitPrep = (leg) => (leg.chair ? CHAIR_PREP : SIT_RISE);
+const smooth = (t) => t * t * (3 - 2 * t);
+const lerp = (a, b, t) => a + (b - a) * t;
+
+const length3 = (points) => points.slice(1).reduce((sum, p, i) => sum + Math.hypot(p[0] - points[i][0], p[1] - points[i][1], p[2] - points[i][2]), 0);
+
+export function buildTimeline(legs, cycle) {
+  let start = 0;
+  let heading = 0;
+  const out = legs.map((leg) => {
+    const seconds = leg.kind === "walk" ? length3(leg.points) / leg.speed : leg.seconds;
+    const placed = { ...leg, start, seconds };
+    if (leg.kind === "walk") {
+      const a = leg.points.at(-2);
+      const b = leg.points.at(-1);
+      heading = Math.atan2(b[0] - a[0], b[2] - a[2]);
+    } else if (leg.heading !== undefined) heading = leg.heading;
+    placed.endHeading = heading;
+    start += seconds;
+    return placed;
+  });
+  // The rest of the cycle is spent away, so that everyone comes round again together.
+  if (cycle !== undefined && start < cycle) out.push({ kind: "away", start, seconds: cycle - start, endHeading: heading });
+  return { legs: out, period: cycle ?? start, used: start };
+}
+
+function along(points, distance) {
+  let remaining = distance;
+  for (let i = 1; i < points.length; i++) {
+    const a = points[i - 1];
+    const b = points[i];
+    const span = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+    if (remaining <= span || i === points.length - 1) {
+      const t = span ? Math.min(1, remaining / span) : 0;
+      return { position: [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)], heading: Math.atan2(b[0] - a[0], b[2] - a[2]) };
+    }
+    remaining -= span;
+  }
+  return { position: points.at(-1), heading: 0 };
+}
+
+function sitState(leg, local) {
+  const hold = leg.seconds - local;
+  // The same sequence forward from the start and backward from the end.
+  const t = Math.min(local, hold);
+  const forward = local <= hold;
+  let amount;
+  let roll = 0;
+  let pull = 0;
+  if (leg.chair) {
+    pull = smooth(Math.min(1, t / CHAIR_PULL));
+    amount = smooth(Math.max(0, Math.min(1, (t - CHAIR_PULL) / SIT_RISE)));
+    roll = smooth(Math.max(0, Math.min(1, (t - CHAIR_PULL - SIT_RISE) / CHAIR_ROLL)));
+  } else {
+    amount = smooth(Math.min(1, t / SIT_RISE));
+    roll = 1;
+  }
+  const pulledAt = leg.chair ? [leg.at[0] - Math.sin(leg.heading) * leg.pull, leg.at[1], leg.at[2] - Math.cos(leg.heading) * leg.pull] : leg.at;
+  const seated = pulledAt.map((v, i) => lerp(v, leg.at[i], roll));
+  const position = leg.from.map((v, i) => lerp(v, seated[i], amount));
+  // The chair is out while the person is on it away from the table; pushed in once they are rolled in.
+  const out = leg.chair ? (roll < 1 ? pull * (1 - roll) : 0) : 0;
+  return { position, heading: leg.heading, mode: amount > 0.02 ? "sit" : "idle", sit: amount, chairOut: out, hidden: false, leg, forward };
+}
+
+export function stateAt(timeline, time) {
+  const t = ((time % timeline.period) + timeline.period) % timeline.period;
+  const index = timeline.legs.findIndex((leg) => t < leg.start + leg.seconds);
+  const leg = timeline.legs[index === -1 ? timeline.legs.length - 1 : index];
+  const local = t - leg.start;
+  const before = timeline.legs[(timeline.legs.indexOf(leg) + timeline.legs.length - 1) % timeline.legs.length];
+
+  if (leg.kind === "walk") {
+    const { position, heading } = along(leg.points, Math.min(local * leg.speed, length3(leg.points)));
+    return { position, heading, mode: "walk", sit: 0, hidden: false, leg };
+  }
+  if (leg.kind === "sit") return sitState(leg, local);
+  if (leg.kind === "ride") {
+    // The cabin waits for its doors to close, then eases toward the floor exactly as the lift itself does.
+    const moving = Math.max(0, local - leg.doorClose);
+    const progress = moving >= leg.travel ? 1 : 1 - Math.exp(-leg.rate * moving);
+    return { position: [leg.at[0], lerp(leg.y0, leg.y1, progress), leg.at[1]], heading: leg.heading, mode: "idle", sit: 0, hidden: false, leg };
+  }
+  if (leg.kind === "stay") return { position: leg.at, heading: leg.heading ?? before.endHeading, mode: "idle", sit: 0, hidden: false, leg };
+  return { position: [0, 0, 0], heading: 0, mode: "idle", sit: 0, hidden: true, leg };
+}
+
+// Every event of a timeline with the moment in the cycle it happens at.
+export function eventsOf(timeline) {
+  return timeline.legs.flatMap((leg) => (leg.events ?? []).map((event) => ({ ...event, time: leg.start + (event.at ?? 0) })));
+}

@@ -1,0 +1,470 @@
+{
+  "sitHip": 0.56,
+  "sofaHip": 0.55,
+  "nodes": {
+    "spawnE": [
+      4.5,
+      -14.2,
+      0
+    ],
+    "spawnW": [
+      -13,
+      -12.4,
+      0
+    ],
+    "plazaE": [
+      0.7,
+      -12.3,
+      0
+    ],
+    "plazaW": [
+      -0.7,
+      -12.3,
+      0
+    ],
+    "front": [
+      0,
+      -9.3,
+      0
+    ],
+    "doorway": [
+      0,
+      -7,
+      0
+    ],
+    "inside": [
+      0,
+      -6,
+      0
+    ],
+    "lobbyW": [
+      -4,
+      -5,
+      0
+    ],
+    "lobbyE": [
+      4,
+      -5,
+      0
+    ],
+    "lobbyN": [
+      -3.3,
+      -0.4,
+      0
+    ],
+    "lobbyW2": [
+      -5,
+      -1.8,
+      0
+    ],
+    "lobbyE2": [
+      5,
+      -1.8,
+      0
+    ],
+    "corridorW": [
+      -9.6,
+      -0.6,
+      0
+    ],
+    "corridorE": [
+      9.6,
+      -0.6,
+      0
+    ],
+    "cDoorOut": [
+      -11,
+      -0.6,
+      0
+    ],
+    "stairW.0": [
+      -13,
+      0,
+      0
+    ],
+    "stairE.0": [
+      13,
+      0,
+      0
+    ],
+    "liftDoor.0": [
+      0,
+      0.9,
+      0
+    ],
+    "liftIn.0": [
+      0,
+      2.95,
+      0
+    ],
+    "f1.corW": [
+      -11,
+      0,
+      1
+    ],
+    "f1.corM": [
+      0,
+      0,
+      1
+    ],
+    "f1.corE": [
+      11,
+      0,
+      1
+    ],
+    "stairW.1": [
+      -13,
+      0,
+      1
+    ],
+    "stairE.1": [
+      13,
+      0,
+      1
+    ],
+    "liftDoor.1": [
+      0,
+      0.9,
+      1
+    ],
+    "liftIn.1": [
+      0,
+      2.95,
+      1
+    ],
+    "f2.corW": [
+      -11,
+      0,
+      2
+    ],
+    "f2.corM": [
+      0,
+      0,
+      2
+    ],
+    "f2.corE": [
+      11,
+      0,
+      2
+    ],
+    "stairW.2": [
+      -13,
+      0,
+      2
+    ],
+    "stairE.2": [
+      13,
+      0,
+      2
+    ],
+    "liftDoor.2": [
+      0,
+      0.9,
+      2
+    ],
+    "liftIn.2": [
+      0,
+      2.95,
+      2
+    ],
+    "wcOut": [
+      -7,
+      0.5,
+      0
+    ],
+    "wcDoor": [
+      -7,
+      1.9,
+      0
+    ],
+    "wcIn": [
+      -7,
+      3,
+      0
+    ],
+    "recFront": [
+      0,
+      -3.8,
+      0
+    ],
+    "k.door": [
+      11,
+      -1.9,
+      1
+    ],
+    "k.mid": [
+      11.3,
+      -3,
+      1
+    ],
+    "k.coffee": [
+      11.5,
+      -4.8,
+      1
+    ]
+  },
+  "edges": [
+    [
+      "spawnE",
+      "plazaE"
+    ],
+    [
+      "spawnW",
+      "plazaW"
+    ],
+    [
+      "plazaE",
+      "front"
+    ],
+    [
+      "plazaW",
+      "front"
+    ],
+    [
+      "front",
+      "doorway"
+    ],
+    [
+      "doorway",
+      "inside"
+    ],
+    [
+      "inside",
+      "lobbyW"
+    ],
+    [
+      "inside",
+      "lobbyE"
+    ],
+    [
+      "lobbyW",
+      "lobbyN"
+    ],
+    [
+      "lobbyN",
+      "liftDoor.0"
+    ],
+    [
+      "lobbyW",
+      "lobbyW2"
+    ],
+    [
+      "lobbyE",
+      "lobbyE2"
+    ],
+    [
+      "lobbyW2",
+      "corridorW"
+    ],
+    [
+      "lobbyE2",
+      "corridorE"
+    ],
+    [
+      "corridorW",
+      "cDoorOut"
+    ],
+    [
+      "cDoorOut",
+      "stairW.0"
+    ],
+    [
+      "corridorE",
+      "stairE.0"
+    ],
+    [
+      "liftDoor.0",
+      "liftIn.0"
+    ],
+    [
+      "stairW.1",
+      "f1.corW"
+    ],
+    [
+      "f1.corW",
+      "f1.corM"
+    ],
+    [
+      "f1.corM",
+      "f1.corE"
+    ],
+    [
+      "f1.corE",
+      "stairE.1"
+    ],
+    [
+      "f1.corM",
+      "liftDoor.1"
+    ],
+    [
+      "liftDoor.1",
+      "liftIn.1"
+    ],
+    [
+      "stairW.2",
+      "f2.corW"
+    ],
+    [
+      "f2.corW",
+      "f2.corM"
+    ],
+    [
+      "f2.corM",
+      "f2.corE"
+    ],
+    [
+      "f2.corE",
+      "stairE.2"
+    ],
+    [
+      "f2.corM",
+      "liftDoor.2"
+    ],
+    [
+      "liftDoor.2",
+      "liftIn.2"
+    ],
+    [
+      "lobbyN",
+      "wcOut"
+    ],
+    [
+      "wcOut",
+      "wcDoor"
+    ],
+    [
+      "wcDoor",
+      "wcIn"
+    ],
+    [
+      "inside",
+      "recFront"
+    ],
+    [
+      "f1.corE",
+      "k.door"
+    ],
+    [
+      "k.door",
+      "k.mid"
+    ],
+    [
+      "k.mid",
+      "k.coffee"
+    ]
+  ],
+  "stairs": [
+    {
+      "side": -1,
+      "from": "stairW.0",
+      "to": "stairW.1",
+      "level": 0
+    },
+    {
+      "side": -1,
+      "from": "stairW.1",
+      "to": "stairW.2",
+      "level": 1
+    },
+    {
+      "side": 1,
+      "from": "stairE.0",
+      "to": "stairE.1",
+      "level": 0
+    },
+    {
+      "side": 1,
+      "from": "stairE.1",
+      "to": "stairE.2",
+      "level": 1
+    }
+  ],
+  "lift": {
+    "floors": 3,
+    "doorClose": 0.8,
+    "doorOpen": 1.2,
+    "wait": 4.5
+  },
+  "meetingRooms": [
+    {
+      "id": "C",
+      "floor": 0,
+      "cx": -13,
+      "side": -1,
+      "doorX": -11,
+      "enterFrom": "cDoorOut"
+    },
+    {
+      "id": "P",
+      "floor": 1,
+      "cx": -13,
+      "side": -1,
+      "doorX": -11,
+      "enterFrom": "f1.corW"
+    },
+    {
+      "id": "N",
+      "floor": 2,
+      "cx": -13,
+      "side": -1,
+      "doorX": -11,
+      "enterFrom": "f2.corW"
+    }
+  ],
+  "workRooms": [
+    {
+      "id": "A",
+      "floor": 1,
+      "cx": -13,
+      "side": 1,
+      "doorX": -11,
+      "enterFrom": "f1.corW"
+    },
+    {
+      "id": "T",
+      "floor": 2,
+      "cx": -13,
+      "side": 1,
+      "doorX": -11,
+      "enterFrom": "f2.corW"
+    }
+  ],
+  "lobbyRooms": [
+    {
+      "id": "sofaW",
+      "extent": [
+        -9,
+        0
+      ],
+      "side": -1
+    },
+    {
+      "id": "sofaE",
+      "extent": [
+        0,
+        9
+      ],
+      "side": -1
+    }
+  ],
+  "workstations": {
+    "1.Tiimi A": [
+      "Aino",
+      "Jari"
+    ],
+    "2.Projektitiimi": [
+      "Sanna",
+      ""
+    ]
+  },
+  "loungeRooms": [
+    {
+      "id": "L",
+      "floor": 2,
+      "cx": 13,
+      "side": -1,
+      "doorX": 11,
+      "enterFrom": "f2.corE"
+    }
+  ]
+}

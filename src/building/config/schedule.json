@@ -1,0 +1,250 @@
+{
+  "cycle": 260,
+  "clock": {
+    "start": "08:45",
+    "secondsPerMinute": 4
+  },
+  "people": [
+    {
+      "id": "aino",
+      "name": "Aino",
+      "accent": "#355f73",
+      "start": "spawnE",
+      "delay": 3,
+      "speed": 1.3,
+      "errands": [
+        {
+          "go": "A.0",
+          "avoid": "stairs",
+          "sit": 55,
+          "notes": {
+            "start": "Aino takes the lift to floor 2",
+            "arrive": "Aino sits down at her desk in Team A"
+          },
+          "say": [
+            {
+              "after": 3,
+              "with": "jari",
+              "text": "Morning Jari, did you see the new plan?"
+            },
+            {
+              "after": 9,
+              "who": "jari",
+              "with": "jari",
+              "text": "Yes, the review is at ten."
+            },
+            {
+              "after": 16,
+              "with": "jari",
+              "text": "Good. I will book the room."
+            }
+          ]
+        },
+        {
+          "go": "P.4",
+          "avoid": "stairs",
+          "sit": 34,
+          "notes": {
+            "arrive": "Aino goes to the project room to wait for the review",
+            "leave": "Aino heads home"
+          },
+          "say": [
+            {
+              "after": 5,
+              "text": "I have the room until eleven."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jari",
+      "name": "Jari",
+      "accent": "#8a4f3a",
+      "start": "spawnW",
+      "delay": 10,
+      "speed": 1.25,
+      "errands": [
+        {
+          "go": "A.1",
+          "avoid": "lift",
+          "sit": 40,
+          "notes": {
+            "start": "Jari walks up the stairs to floor 2",
+            "arrive": "Jari sits down at his desk in Team A"
+          }
+        },
+        {
+          "go": "k.coffee",
+          "avoid": "lift",
+          "stay": 10,
+          "face": 3.1416,
+          "notes": {
+            "arrive": "Jari fetches a coffee in the kitchen"
+          },
+          "say": [
+            {
+              "after": 4,
+              "text": "Strong enough to wake the dead."
+            }
+          ]
+        },
+        {
+          "go": "A.1",
+          "avoid": "lift",
+          "sit": 40,
+          "notes": {
+            "arrive": "Jari is back at his desk",
+            "leave": "Jari leaves for the day"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sanna",
+      "name": "Sanna",
+      "accent": "#5d7a3a",
+      "start": "spawnE",
+      "delay": 24,
+      "speed": 1.3,
+      "errands": [
+        {
+          "go": "T.0",
+          "avoid": "lift",
+          "sit": 34,
+          "notes": {
+            "start": "Sanna climbs the stairs to floor 3",
+            "arrive": "Sanna sits down in the project team room"
+          },
+          "say": [
+            {
+              "after": 6,
+              "text": "Quiet up here today."
+            },
+            {
+              "after": 14,
+              "with": "aino",
+              "phone": true,
+              "text": "Aino, can you send me the plan?"
+            },
+            {
+              "after": 20,
+              "who": "aino",
+              "with": "aino",
+              "phone": true,
+              "text": "On its way."
+            }
+          ]
+        },
+        {
+          "go": "L.0",
+          "avoid": "lift",
+          "sit": 30,
+          "notes": {
+            "arrive": "Sanna takes a break on the sofa in the lounge",
+            "leave": "Sanna goes back down"
+          },
+          "say": [
+            {
+              "after": 5,
+              "text": "Nice view from up here."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mika",
+      "name": "Mika",
+      "accent": "#6b4a8a",
+      "start": "spawnW",
+      "delay": 6,
+      "speed": 1.3,
+      "errands": [
+        {
+          "go": "sofaW.0",
+          "sit": 26,
+          "notes": {
+            "start": "Mika arrives and waits in the lobby",
+            "arrive": "Mika sits down to wait"
+          },
+          "say": [
+            {
+              "after": 3,
+              "who": "clerk",
+              "text": "Welcome. Please take a seat, someone will be with you shortly."
+            },
+            {
+              "after": 9,
+              "text": "Thank you, I am early."
+            }
+          ]
+        },
+        {
+          "go": "wcIn",
+          "stay": 9,
+          "notes": {
+            "arrive": "Mika steps into the restroom"
+          }
+        },
+        {
+          "go": "sofaW.0",
+          "sit": 30,
+          "notes": {
+            "arrive": "Mika sits down again",
+            "leave": "Mika leaves"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lena",
+      "name": "Lena",
+      "accent": "#a0643a",
+      "start": "spawnE",
+      "delay": 16,
+      "speed": 1.3,
+      "errands": [
+        {
+          "go": "recFront",
+          "stay": 9,
+          "face": 0,
+          "notes": {
+            "start": "Lena arrives for a visit",
+            "arrive": "Lena speaks to the reception"
+          },
+          "say": [
+            {
+              "after": 2,
+              "text": "Hello, I have an appointment at nine."
+            },
+            {
+              "after": 5,
+              "who": "clerk",
+              "text": "Please take a seat, I will call you."
+            }
+          ]
+        },
+        {
+          "go": "sofaE.0",
+          "sit": 60,
+          "notes": {
+            "arrive": "Lena sits down in the lobby",
+            "leave": "Lena is called in and leaves"
+          },
+          "say": [
+            {
+              "after": 8,
+              "text": "Is the meeting room free yet?"
+            },
+            {
+              "after": 14,
+              "who": "clerk",
+              "text": "Two more minutes, I will call you."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

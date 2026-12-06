@@ -2,7 +2,7 @@
 // z from the corridor outward on the room's side), so the drawing and the walking of people agree on the places.
 const KIT = 0.2;
 export const MEETING_TABLE = { scale: 0.8, radius: (6.928 * KIT * 0.8) / 2 };
-export const MEETING_CHAIR = { size: 0.5, backOffset: 0.07, approach: 0.62 };
+export const MEETING_CHAIR = { size: 0.5, backOffset: 0.07, approach: 0.95, pull: 0.45 };
 
 export function meetingLayout(z) {
   const tables = [-0.7, 0.7].map((x) => ({ x, z, radius: MEETING_TABLE.radius }));

@@ -1,13 +1,51 @@
 import { ContactShadows, OrbitControls, SoftShadows } from '@react-three/drei'
-import { useThree } from '@react-three/fiber'
-import { Suspense, useEffect } from 'react'
-import { ACESFilmicToneMapping, NoToneMapping } from 'three'
+import { useFrame, useThree } from '@react-three/fiber'
+import { Suspense, useEffect, useRef } from 'react'
+import { ACESFilmicToneMapping, NoToneMapping, Vector3 } from 'three'
 import useStore from '../store'
 import Building from './Building'
 import { FLOOR_HEIGHT } from './buildingData'
+import { positions } from './brain/registry'
 import building from './config/building.json'
 
 const { camera: view, palette } = building
+
+// From where the camera looks at a followed person: above and to the side, outside the walls of the floor.
+const FOLLOW_VIEW = new Vector3(0.5, 0.85, -0.7).normalize().multiplyScalar(11)
+
+// Follows one person: the point the camera looks at moves with them and the camera keeps its way of looking, after
+// first settling at a comfortable distance. The visitor may still turn and zoom around them.
+function PersonCamera() {
+  const controls = useThree((s) => s.controls)
+  const camera = useThree((s) => s.camera)
+  const followId = useStore((s) => s.followId)
+  const settle = useRef(0)
+  const target = useRef(new Vector3())
+
+  useEffect(() => {
+    settle.current = followId ? 1.5 : 0
+  }, [followId])
+
+  useFrame((_, delta) => {
+    if (!followId || !controls) return
+    const person = positions.get(followId)
+    if (!person) return
+    target.current.set(person.x, person.y + (person.sitting ? 0.9 : 1.1), person.z)
+    const before = controls.target.clone()
+    controls.target.lerp(target.current, Math.min(1, delta * 4))
+    camera.position.add(controls.target.clone().sub(before))
+    // The floor of the person is the one shown clearly; the others fade.
+    const floor = Math.max(0, Math.min(building.dimensions.floorCount - 1, Math.round(person.y / building.dimensions.floorHeight)))
+    const { buildingFloor, setBuildingFloor } = useStore.getState()
+    if (buildingFloor !== floor) setBuildingFloor(floor)
+    if (settle.current > 0) {
+      settle.current -= delta
+      const wanted = controls.target.clone().add(FOLLOW_VIEW)
+      camera.position.lerp(wanted, Math.min(1, delta * 2.5))
+    }
+  })
+  return null
+}
 
 // The whole building seen from outside, with light and fog of its own.
 export default function BuildingScene() {
@@ -60,6 +98,7 @@ export default function BuildingScene() {
         <Building inspectedFloor={floor} elevatorFloor={elevatorFloor} onElevatorArrive={elevatorArrived} />
         <ContactShadows position={[0, -0.02, 0]} scale={58} opacity={0.32} blur={3.2} far={28} color="#334044" />
       </Suspense>
+      <PersonCamera />
       <OrbitControls makeDefault target={[0, targetY, 0]} minDistance={view.minDistance} maxDistance={view.maxDistance} maxPolarAngle={Math.PI / 2.02} enableDamping autoRotate={stage !== 'explore'} autoRotateSpeed={0.7} />
     </>
   )

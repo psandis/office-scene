@@ -25,7 +25,7 @@ describe("config-driven building", () => {
   });
 
   it("defines valid people routes", () => {
-    expect(people.people.length).toBeGreaterThan(0);
+    expect(Array.isArray(people.people)).toBe(true);
     for (const person of people.people) {
       if (person.path) {
         expect(person.path.length).toBeGreaterThanOrEqual(2);

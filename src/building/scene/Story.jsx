@@ -1,0 +1,34 @@
+import { useFrame } from "@react-three/fiber";
+import { useRef } from "react";
+import useStore from "../../store";
+import { clockText, eventsBetween, names } from "../brain/story";
+
+const BUBBLE_SECONDS = 4.5;
+
+// Reads the story as time runs: lines become bubbles and chat, and the lift is called when someone waits for it.
+export function Story() {
+  const last = useRef(null);
+  const timers = useRef({});
+
+  useFrame(({ clock }) => {
+    const now = clock.elapsedTime;
+    const before = last.current;
+    last.current = now;
+    // After a long pause (a hidden tab) nothing is replayed.
+    if (before === null || now - before > 3) return;
+    const { say, hush, callElevator, elevatorFloor } = useStore.getState();
+    for (const event of eventsBetween(before, now)) {
+      if (event.kind === "lift") {
+        if (elevatorFloor !== event.floor) callElevator(event.floor);
+        continue;
+      }
+      const who = event.who ?? event.person;
+      say({ who, name: names[who] ?? who, text: event.text, kind: event.kind, phone: event.phone, time: clockText(event.at), key: `${event.person}-${event.at}` });
+      if (event.kind === "say") {
+        clearTimeout(timers.current[who]);
+        timers.current[who] = setTimeout(() => hush(who), BUBBLE_SECONDS * 1000);
+      }
+    }
+  });
+  return null;
+}

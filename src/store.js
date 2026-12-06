@@ -30,6 +30,25 @@ const useStore = create((set) => ({
   callElevator: (floor) => set({ elevatorFloor: floor, elevatorStatus: `Lift on its way to floor ${floor + 1}` }),
   elevatorArrived: (floor) => set({ elevatorStatus: `Lift at floor ${floor + 1}` }),
 
+  // The story: what people say, the chat log, and whom the camera follows
+  bubbles: true,
+  setBubbles: (on) => set({ bubbles: on }),
+  chatOpen: true,
+  setChatOpen: (open) => set({ chatOpen: open }),
+  speaking: {},
+  chat: [],
+  say: (entry) => set((state) => ({
+    chat: [...state.chat, entry].slice(-80),
+    speaking: entry.kind === 'say' ? { ...state.speaking, [entry.who]: entry.text } : state.speaking,
+  })),
+  hush: (who) => set((state) => {
+    const speaking = { ...state.speaking }
+    delete speaking[who]
+    return { speaking }
+  }),
+  followId: null,
+  follow: (id) => set({ followId: id }),
+
   // Poster
   posterMode: 'video',
   posterText: null,

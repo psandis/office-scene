@@ -1,24 +1,95 @@
 {
-  "orbit": { "center": [0, 1.3, 0], "radius": 9.5, "height": 3.4, "baseDegrees": -30, "swayDegrees": 26, "periodSeconds": 70 },
+  "orbit": {
+    "center": [
+      0,
+      1.3,
+      0
+    ],
+    "radius": 9.5,
+    "height": 3.4,
+    "baseDegrees": -30,
+    "swayDegrees": 26,
+    "periodSeconds": 70
+  },
   "flight": {
     "seconds": 22,
     "easeIn": 3,
     "easeOut": 4,
-    "eye": [[-3.6, 3.0, 6.8], [-2.2, 2.7, 6.2], [-1.0, 2.4, 5.9], [0.4, 2.25, 5.6]],
-    "look": [[-0.9, 1.6, -1.4], [-1.7, 1.9, -0.8], [-1.2, 0.4, 0.6], [0.4, 1.1, -0.8]]
+    "eye": [
+      [
+        -3.6,
+        3,
+        6.8
+      ],
+      [
+        -2.2,
+        2.7,
+        6.2
+      ],
+      [
+        -1,
+        2.4,
+        5.9
+      ],
+      [
+        0.4,
+        2.25,
+        5.6
+      ]
+    ],
+    "look": [
+      [
+        -0.9,
+        1.6,
+        -1.4
+      ],
+      [
+        -1.7,
+        1.9,
+        -0.8
+      ],
+      [
+        -1.2,
+        0.4,
+        0.6
+      ],
+      [
+        0.4,
+        1.1,
+        -0.8
+      ]
+    ]
   },
-  "limits": { "speed": 1.2, "turnDegreesPerSecond": 14 },
+  "limits": {
+    "speed": 1.2,
+    "turnDegreesPerSecond": 14
+  },
   "captions": [
-    { "at": 1.5, "seconds": 5, "title": "A small world", "text": "Light through the window, a quiet room" },
-    { "at": 8, "seconds": 5.5, "title": "Everything reacts", "text": "Click, drag and listen" },
-    { "at": 15, "seconds": 5.5, "title": "Sit down and type", "text": "The laptop has a terminal" }
+    {
+      "at": 1.5,
+      "seconds": 5,
+      "title": "A small office building",
+      "text": "Three floors, a lift and stairs at both ends"
+    },
+    {
+      "at": 8,
+      "seconds": 5.5,
+      "title": "Everyone has a day",
+      "text": "People arrive, work, meet and go home"
+    },
+    {
+      "at": 15,
+      "seconds": 5.5,
+      "title": "Follow a person",
+      "text": "Pick anyone and the camera goes with them"
+    }
   ],
   "words": {
     "badge": "3D EXPERIENCE",
     "title": "The",
     "accent": "Office",
-    "subtitle": "A small interactive world. Click things, drag the robot, type on the laptop.",
-    "loading": "Building the room",
+    "subtitle": "A living office building. Watch people arrive, take the lift or the stairs, sit down and talk. Follow anyone with the camera.",
+    "loading": "Building the office",
     "enter": "Enter",
     "skip": "Skip intro"
   },

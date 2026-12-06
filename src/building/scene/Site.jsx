@@ -1,6 +1,8 @@
 import building from "../config/building.json";
 import { Box } from "./Primitives";
 import { PeopleOutside } from "./People";
+import { Story } from "./Story";
+import { Walkers } from "./Walker";
 
 function Tree({ position, scale = 1 }) {
   return (
@@ -38,6 +40,8 @@ export default function Site() {
       <Box size={[48, 0.03, 0.12]} position={[0, -0.2, -16.2]} color="#d9ddd9" castShadow={false} />
       <Box size={[48, 0.03, 0.12]} position={[0, -0.2, -21.4]} color="#d9ddd9" castShadow={false} />
       <PeopleOutside />
+      <Walkers />
+      <Story />
     </group>
   );
 }

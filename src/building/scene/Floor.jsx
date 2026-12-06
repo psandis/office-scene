@@ -242,7 +242,7 @@ export function Floor({ index }) {
         return (
           <group key={`${name}${i}`}>
             <CorridorWall room={room} x={doorX} side={side} />
-            <RoomInterior room={room} x={(extent[0] + extent[1]) / 2} side={side} width={extent[1] - extent[0]} />
+            <RoomInterior room={room} floor={index} x={(extent[0] + extent[1]) / 2} side={side} width={extent[1] - extent[0]} />
           </group>
         );
       }))}
@@ -252,8 +252,8 @@ export function Floor({ index }) {
           <group key={x}>
             <CorridorWall room={plan.north[roomIndex]} x={x} side={1} />
             <CorridorWall room={plan.south[roomIndex]} x={x} side={-1} />
-            <RoomInterior room={plan.north[roomIndex]} x={middle(1)} side={1} />
-            <RoomInterior room={plan.south[roomIndex]} x={middle(-1)} side={-1} />
+            <RoomInterior room={plan.north[roomIndex]} floor={index} x={middle(1)} side={1} />
+            <RoomInterior room={plan.south[roomIndex]} floor={index} x={middle(-1)} side={-1} />
           </group>
         );
       })}
