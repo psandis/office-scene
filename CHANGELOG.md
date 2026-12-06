@@ -4,6 +4,11 @@ Times are the author's local time (Central European Time).
 
 ## 2026-12-06
 
+### 20:51 Furniture stands on the carpet
+
+- The furniture in every room was 16 cm inside the floor; it now stands on the carpet, so sofas and bookcases are no longer partly under it
+- The two round tables of the meeting rooms overlapped and flickered where their tops met; they are now apart
+
 ### 20:47 The building replaces the single room
 
 - The site now opens on the office building, and Enter goes straight to it. The single room is no longer shown, and the Time, Reset camera and Room buttons are gone from the dock

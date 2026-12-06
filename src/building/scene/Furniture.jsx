@@ -3,6 +3,8 @@ import { useMemo } from "react";
 import { Box } from "./Primitives";
 
 const FURNITURE_SCALE = 0.2;
+// The carpet of a room lies 0.1625 above its floor group; the furniture stands on it, not in it.
+const CARPET_TOP = 0.1675;
 
 function FurnitureModel({ file, position, rotation = 0, scale = 1 }) {
   const { scene } = useGLTF(`${import.meta.env.BASE_URL}models/building/kenney/${file}.glb`);
@@ -44,8 +46,8 @@ function Plant({ position }) {
 function MeetingRoom({ z }) {
   return (
     <group>
-      <FurnitureModel file="tableRound" position={[-0.62, 0, z]} scale={1.06} />
-      <FurnitureModel file="tableRound" position={[0.62, 0, z]} scale={1.06} />
+      <FurnitureModel file="tableRound" position={[-0.7, 0, z]} scale={0.8} />
+      <FurnitureModel file="tableRound" position={[0.7, 0, z]} scale={0.8} />
       {[-0.85, 0, 0.85].flatMap((x) => [-1, 1].map((side) => (
         <Chair key={`${x}-${side}`} position={[x, 0, z + side * 0.85]} rotation={side > 0 ? 0 : Math.PI} />
       )))}
@@ -112,7 +114,7 @@ export function RoomInterior({ room, x, side }) {
     service: null,
     work: <WorkRoom z={z} />,
   };
-  return <group position={[x, 0, 0]}>{layouts[room.type] ?? layouts.work}</group>;
+  return <group position={[x, CARPET_TOP, 0]}>{layouts[room.type] ?? layouts.work}</group>;
 }
 
 [
