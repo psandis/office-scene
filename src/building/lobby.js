@@ -25,7 +25,7 @@ export function seatingPlan(z, width, bias = 1) {
   return {
     toward,
     sofas: [{ x: sofaX, z: row }],
-    table: { x: sofaX, z: row - toward * 1.5 },
+    table: { x: sofaX, z: row - toward * 1.85 },
     plants: wide
       ? [{ x: bias * (width / 2 - 0.5), z: row }, { x: sofaX - bias * 1.7, z: row }]
       : [{ x: -width / 2 + 0.5, z: row }, { x: width / 2 - 0.5, z: row }],

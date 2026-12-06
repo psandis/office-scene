@@ -5,6 +5,7 @@ import { Box } from "./Primitives";
 import { Person } from "./People";
 import { PLANT, RECEPTION, SOFA, TABLE, seatingPlan, wallSofaZ } from "../lobby";
 import { MEETING_TABLE, meetingLayout } from "../meeting";
+import { workLayout } from "../work";
 
 const FURNITURE_SCALE = 0.2;
 // The carpet of a room lies 0.1625 above its floor group; the furniture stands on it, not in it.
@@ -125,13 +126,11 @@ function Kitchen({ z }) {
 }
 
 function WorkRoom({ z }) {
-  const facing = z > 0 ? 0 : Math.PI;
+  const { desks, chairs } = workLayout(z);
   return (
     <group>
-      <Desk position={[-0.85, 0, z - Math.sign(z) * 0.7]} rotation={facing} />
-      <Desk position={[0.85, 0, z + Math.sign(z) * 0.8]} rotation={facing + Math.PI} />
-      <Chair position={[-0.85, 0, z - Math.sign(z) * 1.35]} rotation={facing + Math.PI} />
-      <Chair position={[0.85, 0, z + Math.sign(z) * 1.45]} rotation={facing} />
+      {desks.map((desk) => <Desk key={desk.x} position={[desk.x, 0, desk.z]} rotation={desk.rotation} />)}
+      {chairs.map((chair) => <Chair key={chair.x} position={[chair.x, 0, chair.z]} rotation={chair.rotation} />)}
     </group>
   );
 }
