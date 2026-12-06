@@ -7,6 +7,8 @@ import { planCar, planDay } from "./plan";
 
 const graph = buildGraph();
 export const cycle = schedule.cycle;
+// The day is already under way when the page opens: the story's time is the running time plus this.
+export const storyTime = (elapsed) => elapsed + schedule.startAt;
 export const people = schedule.people.map((person) => ({ ...person, timeline: planDay(person, graph, cycle) }));
 // A line meant for someone else is said once both of them are seated: after the later of the two sit down.
 for (const person of people) {

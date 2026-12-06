@@ -1,7 +1,7 @@
 import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 import useStore from "../../store";
-import { eventsBetween, names } from "../brain/story";
+import { eventsBetween, names, storyTime } from "../brain/story";
 import { formatClock } from "../world/timeOfDay";
 import { timeStore } from "../world/timeStore";
 
@@ -13,7 +13,7 @@ export function Story() {
   const timers = useRef({});
 
   useFrame(({ clock }) => {
-    const now = clock.elapsedTime;
+    const now = storyTime(clock.elapsedTime);
     const before = last.current;
     last.current = now;
     // After a long pause (a hidden tab) nothing is replayed.

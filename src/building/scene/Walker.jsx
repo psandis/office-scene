@@ -8,7 +8,7 @@ import { createArms } from "../../world/armPose";
 import { createSitter } from "../../world/sitPose";
 import { stateAt } from "../brain/itinerary";
 import { chairOut, positions } from "../brain/registry";
-import { people } from "../brain/story";
+import { people, storyTime } from "../brain/story";
 import peopleConfig from "../config/people.json";
 import { crowd } from "./People";
 import "./Bubble.css";
@@ -78,7 +78,7 @@ function Walker({ person }) {
     const body = group.current;
     if (!body) return;
     const step = Math.min(delta, 0.05);
-    const state = stateAt(person.timeline, clock.elapsedTime);
+    const state = stateAt(person.timeline, storyTime(clock.elapsedTime));
     body.visible = !state.hidden;
     if (state.hidden) {
       crowd.delete(body);

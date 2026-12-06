@@ -1,7 +1,7 @@
 import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 import { stateAt } from "../brain/itinerary";
-import { vehicles } from "../brain/story";
+import { storyTime, vehicles } from "../brain/story";
 import { CarModel } from "./Car";
 
 const TURN_RATE = 2.2;
@@ -17,7 +17,7 @@ function Vehicle({ vehicle }) {
   useFrame(({ clock }, delta) => {
     const car = group.current;
     if (!car) return;
-    const state = stateAt(vehicle.timeline, clock.elapsedTime);
+    const state = stateAt(vehicle.timeline, storyTime(clock.elapsedTime));
     car.visible = !state.hidden;
     if (state.hidden) {
       heading.current = null;

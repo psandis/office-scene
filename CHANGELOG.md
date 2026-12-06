@@ -4,6 +4,11 @@ Times are the author's local time (Central European Time).
 
 ## 2026-12-07
 
+### 00:56 The day is already under way when the page opens
+
+- The people no longer all start at the edge of the map when the page opens: the story starts 150 seconds into the day, so several are already in the building, in the lobby or at their desks. The setting is `startAt` in `src/building/config/schedule.json`
+- The cycle of the day is 380 seconds instead of 480, so the building is empty for a shorter time between one round and the next
+
 ### 00:57 People with a day, and the world around the building
 
 - Five people live by a schedule: two take the lift and the stairs to floor 2, one climbs to floor 3, and two wait in the lobby, one of whom visits the WC and one speaks to the reception. Each has their own rooms, seats, errands and lines

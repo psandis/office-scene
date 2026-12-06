@@ -1,5 +1,5 @@
 {
-  "cycle": 480,
+  "cycle": 380,
   "clock": {
     "start": "08:45",
     "secondsPerMinute": 4
@@ -258,5 +258,6 @@
         "bay": 6
       }
     }
-  ]
+  ],
+  "startAt": 150
 }
