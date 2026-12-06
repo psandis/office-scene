@@ -1,0 +1,70 @@
+[
+  {
+    "number": 1,
+    "name": "Sisääntulo ja palvelut",
+    "serviceCore": "Kulunvalvonta",
+    "north": [
+      { "name": "Vastaanotto", "type": "lounge", "wall": "solid" },
+      { "name": "Vierailuhuone", "type": "meeting", "wall": "glass" },
+      { "name": "Kiinteistöhuolto", "type": "storage", "wall": "solid" },
+      { "name": "Postitus", "type": "storage", "wall": "solid" }
+    ],
+    "south": [
+      { "name": "Asiakastila", "type": "lounge", "wall": "glass" },
+      { "name": "Neuvottelu", "type": "meeting", "wall": "glass" },
+      { "name": "Valvomo", "type": "work", "wall": "solid" },
+      { "name": "Taukotila", "type": "lounge", "wall": "tinted" }
+    ]
+  },
+  {
+    "number": 2,
+    "name": "Työskentelykerros",
+    "serviceCore": "Tulostus ja tarvikkeet",
+    "north": [
+      { "name": "Tiimi A", "type": "work", "wall": "solid" },
+      { "name": "Hiljainen tila", "type": "work", "wall": "tinted" },
+      { "name": "WC", "type": "service", "wall": "solid" },
+      { "name": "Tiimi B", "type": "work", "wall": "solid" }
+    ],
+    "south": [
+      { "name": "Projektihuone", "type": "meeting", "wall": "tinted" },
+      { "name": "Puhelinkopit", "type": "work", "wall": "glass" },
+      { "name": "Neuvottelu", "type": "meeting", "wall": "glass" },
+      { "name": "Keittiö", "type": "kitchen", "wall": "solid" }
+    ]
+  },
+  {
+    "number": 3,
+    "name": "Projekti- ja neuvottelutilat",
+    "serviceCore": "Tulostus ja varasto",
+    "north": [
+      { "name": "Projektitiimi", "type": "work", "wall": "tinted" },
+      { "name": "Scrum-tila", "type": "meeting", "wall": "glass" },
+      { "name": "WC", "type": "service", "wall": "solid" },
+      { "name": "Studio", "type": "work", "wall": "tinted" }
+    ],
+    "south": [
+      { "name": "Neuvottelu", "type": "meeting", "wall": "glass" },
+      { "name": "Työpaja", "type": "meeting", "wall": "glass" },
+      { "name": "Hiljainen tila", "type": "work", "wall": "tinted" },
+      { "name": "Lounge", "type": "lounge", "wall": "glass" }
+    ]
+  },
+  {
+    "number": 4,
+    "name": "Johto ja hallinto",
+    "serviceCore": "Arkisto",
+    "north": [
+      { "name": "Hallinto", "type": "work", "wall": "solid" },
+      { "name": "Johto", "type": "work", "wall": "tinted" },
+      { "name": "WC", "type": "service", "wall": "solid" },
+      { "name": "Talous", "type": "work", "wall": "solid" }
+    ],
+    "south": [
+      { "name": "Hallitushuone", "type": "meeting", "wall": "tinted" },
+      { "name": "Assistentit", "type": "work", "wall": "glass" },
+      { "name": "Neuvottelu", "type": "meeting", "wall": "glass" },
+      { "name": "Kattolounge", "type": "lounge", "wall": "glass" }
+    ]
+  }
+]

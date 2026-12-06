@@ -1,8 +1,16 @@
 {
   "debugParameter": "debug",
   "camera": {
-    "target": [0, 1.1, 0],
-    "direction": [0, 0.2, 1],
+    "target": [
+      0,
+      1.1,
+      0
+    ],
+    "direction": [
+      0,
+      0.2,
+      1
+    ],
     "distance": 5.4,
     "fov": 50,
     "halfWidth": 2.5,
@@ -16,12 +24,16 @@
     "soundOn": "Sound on",
     "soundOff": "Sound off",
     "reset": "Reset camera",
-    "time": "Time"
+    "time": "Time",
+    "building": "Building",
+    "room": "Room"
   },
   "icons": {
     "time": "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 5h-2v6l5 3 1-1.7-4-2.3V7Z",
     "soundOn": "M3 9v6h4l6 5V4L7 9H3Zm13-1v8a4.5 4.5 0 0 0 0-8Zm0-5v2.2a7 7 0 0 1 0 13.6V21a9 9 0 0 0 0-18Z",
     "soundOff": "M3 9v6h4l6 5V4L7 9H3Zm13.4 0L15 10.4l1.6 1.6-1.6 1.6 1.4 1.4 1.6-1.6 1.6 1.6 1.4-1.4-1.6-1.6 1.6-1.6L19.6 9 18 10.6 16.4 9Z",
-    "reset": "M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7Z"
+    "reset": "M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7Z",
+    "building": "M4 21V3h11v6h5v12h-6v-4h-3v4H4Zm3-15v2h2V6H7Zm4 0v2h2V6h-2ZM7 11v2h2v-2H7Zm4 0v2h2v-2h-2Zm6 0v2h1v-2h-1ZM7 16v2h2v-2H7Z",
+    "room": "M3 11.5 12 4l9 7.5V21h-6v-6H9v6H3v-9.5Z"
   }
 }

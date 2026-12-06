@@ -4,6 +4,14 @@ Times are the author's local time (Central European Time).
 
 ## 2026-12-06
 
+### 20:39 The office building
+
+- A **Building** button in the dock shows the whole office building: four floors, a long corridor on every floor, rooms on both sides, a lift in the middle and escape stairs at both ends. The **Room** button returns to the room
+- Floor buttons look into one floor at a time, and the lift buttons send the lift to a floor, with its doors and travel animated
+- The building comes from the separate building prototype and is built from data: its size, rooms and people are in `src/building/config`
+- The people around the entrance are the same character as the developer in the room
+- Tests check the floor plan against the room grid, that the lift and stairs fit inside the footprint, and the people's routes
+
 ### 18:05 A developer who really works, a dog that follows, and furniture that fits
 
 - The developer is now a character who walks to the desk in the morning, sits down with his legs bent onto the chair and both hands on the laptop, stands up for a stretch, feeds the dog, goes out for lunch and goes home at 17:30, so the room is empty at night

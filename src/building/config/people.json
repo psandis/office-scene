@@ -1,0 +1,12 @@
+{
+  "model": "worker",
+  "scale": 0.94,
+  "people": [
+    { "from": [4.5, -0.17, -14.2], "to": [1.8, -0.17, -8.7], "action": "walk", "offset": 0.15, "duration": 8.5, "accent": "#355f73" },
+    { "from": [-13, -0.17, -12.4], "to": [-5.2, -0.17, -8.7], "action": "walk", "offset": 0.65, "duration": 10, "accent": "#6e4b7f" },
+    { "from": [10.5, -0.17, -10.2], "to": [5.2, -0.17, -8.65], "action": "walk", "offset": 1.1, "duration": 9.5, "accent": "#4f6c43" },
+    { "from": [-2.8, -0.17, -8.65], "rotation": 0.45, "action": "idle", "accent": "#8a493e" },
+    { "from": [-4.0, -0.17, -9.1], "rotation": -1.8, "action": "idle", "accent": "#3e5a89" },
+    { "from": [7.3, -0.17, -9.2], "rotation": -0.35, "action": "idle", "accent": "#805d32" }
+  ]
+}

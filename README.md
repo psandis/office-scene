@@ -8,6 +8,7 @@ An interactive 3D office scene rendered in the browser. A developer character si
 
 ## Live Features
 
+- **Office Building** - The Building button shows a four-storey office building with a central lift, escape stairs at both ends and rooms on both sides of a long corridor. Look at the whole building or one floor, and send the lift between floors. The Room button returns to the room
 - **Dock** - Sound switch (silences the music and every effect) and a button that returns the camera to its opening view
 
 - **Interactive Terminal** - Click the laptop to zoom in and type commands. Supports ls, cat, whoami, neofetch, echo, clear, and poster commands that change the wall art in real time
@@ -72,6 +73,7 @@ office-scene/
 │   ├── sounds/                       Audio files (music, effects)
 │   └── video/                        Poster video content
 ├── src/
+│   ├── building/                     The office building: scene, panel, floor plan and people as data
 │   ├── App.jsx                       Canvas, Leva (debug only), intro overlay, dock
 │   ├── Experience.jsx                Scene composition with Leva controls
 │   ├── AudioManager.jsx              Background music manager
@@ -157,7 +159,7 @@ npm test
 
 ## Configuration
 
-The camera's opening view and limits, and the texts of the dock, are in `src/data/ui.json`. The welcome texts, the flight path and its titles are in `src/data/intro.json`. The shadows and the window are in `src/data/light.json`. The length of the day, the sun's and moon's paths and the light at each hour are in `src/data/time.json`. The developer's day, the places he walks between, his speed and the dog's habits are in `src/data/people.json`. Where each piece of furniture stands is in `src/data/layout.json`; in `?debug` mode each piece has a panel whose **Copy values** button prints the line to paste there. Colours and bloom are in `src/theme.js`.
+The camera's opening view and limits, and the texts of the dock, are in `src/data/ui.json`. The welcome texts, the flight path and its titles are in `src/data/intro.json`. The shadows and the window are in `src/data/light.json`. The length of the day, the sun's and moon's paths and the light at each hour are in `src/data/time.json`. The developer's day, the places he walks between, his speed and the dog's habits are in `src/data/people.json`. Where each piece of furniture stands is in `src/data/layout.json`; in `?debug` mode each piece has a panel whose **Copy values** button prints the line to paste there. The building's size, floors, rooms and people are in `src/building/config/building.json`, `floors.json` and `people.json`. Colours and bloom are in `src/theme.js`.
 
 ## Storage
 

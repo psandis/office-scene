@@ -22,6 +22,16 @@ const useStore = create((set) => ({
   audioEnabled: false,
   toggleAudio: () => set((state) => ({ audioEnabled: !state.audioEnabled })),
 
+  // Which scene is shown: the 'room' or the whole 'building'
+  view: 'room',
+  setView: (view) => set({ view }),
+  buildingFloor: null,
+  setBuildingFloor: (floor) => set({ buildingFloor: floor }),
+  elevatorFloor: 0,
+  elevatorStatus: 'Lift at floor 1',
+  callElevator: (floor) => set({ elevatorFloor: floor, elevatorStatus: `Lift on its way to floor ${floor + 1}` }),
+  elevatorArrived: (floor) => set({ elevatorStatus: `Lift at floor ${floor + 1}` }),
+
   // Poster
   posterMode: 'video',
   posterText: null,

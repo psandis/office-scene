@@ -1,0 +1,59 @@
+{
+  "dimensions": {
+    "length": 34,
+    "depth": 14,
+    "floorHeight": 3.4,
+    "floorCount": 4,
+    "wallHeight": 3.08,
+    "corridorWidth": 2.5
+  },
+  "roomGrid": {
+    "centers": [-11, -7, 7, 11],
+    "width": 4,
+    "dividerXs": [-13, -9, -5, 5, 9, 13]
+  },
+  "elevator": {
+    "x": 0,
+    "z": 2.95,
+    "width": 2.42,
+    "depth": 2.72,
+    "baseY": 0.14,
+    "travelSpeed": 2.4,
+    "doorSpeed": 4.5,
+    "doorOpenOffset": 0.43,
+    "arrivalTolerance": 0.025
+  },
+  "stairs": {
+    "x": 15.1,
+    "stepCount": 18,
+    "runLength": 4.7,
+    "width": 2.35
+  },
+  "site": {
+    "groundSize": [68, 52],
+    "buildingApron": [43, 23],
+    "roadZ": -19.2,
+    "entrancePathZ": -10.6,
+    "treeXs": [-26, -18, 18, 26],
+    "parkingXs": [-24, -16, -8, 8, 16, 24]
+  },
+  "camera": {
+    "position": [28, 19, 29],
+    "fov": 36,
+    "minDistance": 15,
+    "maxDistance": 72
+  },
+  "palette": {
+    "slab": "#d8d2c8",
+    "wall": "#f3efe7",
+    "wallEdge": "#d5cdc0",
+    "corridor": "#506372",
+    "roomFloor": "#b8aa96",
+    "clearGlass": "#8fbac2",
+    "darkGlass": "#263b46",
+    "wood": "#9b6747",
+    "stair": "#aeb7bd",
+    "rail": "#4a545a",
+    "frame": "#536168"
+  }
+}
