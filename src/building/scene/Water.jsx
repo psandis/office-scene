@@ -5,7 +5,7 @@ import lakeConfig from '../config/lake.json'
 import pond from '../config/pond.json'
 import { waveShader } from '../world/waves'
 import { waterClock } from '../world/waterClock'
-import { waterSky } from '../world/waterSky'
+import { waterSky } from '../world/atmosphere'
 
 const lake = lakeConfig
 const { surface, rings } = pond

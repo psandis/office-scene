@@ -1,9 +1,35 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import useStore from "../store";
 import { people } from "./brain/story";
+import time from "./config/time.json";
+import { formatClock, phaseOf } from "./world/timeOfDay";
+import { timeStore } from "./world/timeStore";
 import "./StoryPanel.css";
 
 // The story as it goes: who is followed, whether bubbles show, and the chat of what is said and done.
+// The clock of the world: the hour, the part of the day, pause, speed and a jump to any part of the day.
+function Clock() {
+  useSyncExternalStore(timeStore.subscribe, timeStore.version);
+  const jumps = [["Morning", 6.5], ["Day", 12], ["Evening", 19.5], ["Night", 23.5]];
+  return (
+    <div className="story-clock">
+      <div className="story-time">
+        <b>{formatClock(timeStore.hour)}</b>
+        <span>{phaseOf(timeStore.hour)}</span>
+      </div>
+      <div className="story-bar">
+        <button className="story-chip" onClick={() => timeStore.togglePause()}>{timeStore.paused ? "Play" : "Pause"}</button>
+        {time.speeds.map((speed) => (
+          <button key={speed} className={`story-chip ${timeStore.speed === speed ? "on" : ""}`} onClick={() => timeStore.setSpeed(speed)}>{speed}x</button>
+        ))}
+      </div>
+      <div className="story-bar">
+        {jumps.map(([name, hour]) => <button key={name} className="story-chip" onClick={() => timeStore.set(hour)}>{name}</button>)}
+      </div>
+    </div>
+  );
+}
+
 export default function StoryPanel() {
   const chat = useStore((s) => s.chat);
   const open = useStore((s) => s.chatOpen);
@@ -20,6 +46,7 @@ export default function StoryPanel() {
 
   return (
     <aside className="story">
+      <Clock />
       <div className="story-bar">
         <button className={`story-chip ${followId === null ? "on" : ""}`} onClick={() => follow(null)}>Free camera</button>
         {people.map((person) => (

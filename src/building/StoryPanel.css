@@ -53,3 +53,8 @@
   .story { width: auto; right: 18px; bottom: 74px; }
   .story-log { max-height: 110px; }
 }
+
+.story-clock { display: flex; flex-direction: column; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.story-time { display: flex; align-items: baseline; gap: 10px; }
+.story-time b { font-size: 24px; font-variant-numeric: tabular-nums; }
+.story-time span { color: #8da4ad; }

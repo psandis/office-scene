@@ -1,7 +1,9 @@
 import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 import useStore from "../../store";
-import { clockText, eventsBetween, names } from "../brain/story";
+import { eventsBetween, names } from "../brain/story";
+import { formatClock } from "../world/timeOfDay";
+import { timeStore } from "../world/timeStore";
 
 const BUBBLE_SECONDS = 4.5;
 
@@ -23,7 +25,7 @@ export function Story() {
         continue;
       }
       const who = event.who ?? event.person;
-      say({ who, name: names[who] ?? who, text: event.text, kind: event.kind, phone: event.phone, time: clockText(event.at), key: `${event.person}-${event.at}` });
+      say({ who, name: names[who] ?? who, text: event.text, kind: event.kind, phone: event.phone, time: formatClock(timeStore.hour), key: `${event.person}-${event.at}` });
       if (event.kind === "say") {
         clearTimeout(timers.current[who]);
         timers.current[who] = setTimeout(() => hush(who), BUBBLE_SECONDS * 1000);

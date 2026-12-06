@@ -6,6 +6,10 @@ import useStore from '../store'
 import Building from './Building'
 import { FLOOR_HEIGHT } from './buildingData'
 import { positions } from './brain/registry'
+import light from './config/light.json'
+import Lighting from './scene/Lighting'
+import SkyDome from './scene/SkyDome'
+import TimeKeeper from './scene/TimeKeeper'
 import surroundings from './config/surroundings.json'
 import building from './config/building.json'
 
@@ -87,23 +91,11 @@ export default function BuildingScene() {
 
   return (
     <>
-      <color attach="background" args={['#cfdce1']} />
-      <fog attach="fog" args={['#cfdce1', 62, 120]} />
+      <fog attach="fog" args={['#cfdce1', light.fog.near, light.fog.far]} />
+      <SkyDome />
+      <TimeKeeper />
+      <Lighting />
       <SoftShadows size={20} samples={18} focus={0.45} />
-      <hemisphereLight args={['#edf8ff', '#765f4a', 1.35]} />
-      <directionalLight
-        castShadow
-        position={[22, 32, 18]}
-        intensity={2.65}
-        color="#fff4d8"
-        shadow-mapSize={[2048, 2048]}
-        shadow-camera-left={-28}
-        shadow-camera-right={28}
-        shadow-camera-top={28}
-        shadow-camera-bottom={-28}
-        shadow-bias={-0.0004}
-        shadow-normalBias={0.04}
-      />
       <Suspense fallback={null}>
         <Building inspectedFloor={floor} elevatorFloor={elevatorFloor} onElevatorArrive={elevatorArrived} />
         <ContactShadows position={[0, -0.02, 0]} scale={58} opacity={0.32} blur={3.2} far={28} color="#334044" />

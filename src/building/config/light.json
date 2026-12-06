@@ -1,0 +1,20 @@
+{
+  "sunDistance": 45,
+  "shadow": {
+    "reach": 40,
+    "far": 110,
+    "bias": -0.0004,
+    "normalBias": 0.04,
+    "map": 2048
+  },
+  "sky": {
+    "cloudCover": 0.52,
+    "cloudSpeed": 0.006,
+    "nightClearing": 0.2
+  },
+  "fog": {
+    "near": 90,
+    "far": 260,
+    "nightFar": 180
+  }
+}

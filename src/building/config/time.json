@@ -1,0 +1,206 @@
+{
+  "dayMinutes": 12,
+  "startHour": 8.75,
+  "speeds": [
+    1,
+    4,
+    12
+  ],
+  "evening": {
+    "from": 19.5,
+    "to": 6
+  },
+  "tilt": 1.5,
+  "sun": {
+    "rise": 5.5,
+    "set": 19.5
+  },
+  "moon": {
+    "color": "#a9c1ff",
+    "size": 0.05,
+    "flatten": 0.3,
+    "sweep": 0.45,
+    "climb": 3,
+    "headingDegrees": 180
+  },
+  "keys": [
+    {
+      "hour": 0,
+      "zenith": "#050a1c",
+      "horizon": "#14213f",
+      "sunColor": "#ffffff",
+      "cloud": "#3b4868",
+      "hemiSky": "#4a6aa8",
+      "hemiGround": "#1f2c26",
+      "sun": 0,
+      "moon": 0.7,
+      "ambient": 0.13,
+      "hemi": 0.4,
+      "stars": 1,
+      "dark": 1
+    },
+    {
+      "hour": 5,
+      "zenith": "#0a1230",
+      "horizon": "#2a3860",
+      "sunColor": "#ffffff",
+      "cloud": "#47557a",
+      "hemiSky": "#4a6aa8",
+      "hemiGround": "#1f2c26",
+      "sun": 0,
+      "moon": 0.6,
+      "ambient": 0.13,
+      "hemi": 0.4,
+      "stars": 0.85,
+      "dark": 0.95
+    },
+    {
+      "hour": 5.8,
+      "zenith": "#3b5a9b",
+      "horizon": "#f3a67a",
+      "sunColor": "#ffb27a",
+      "cloud": "#ffd0b0",
+      "hemiSky": "#8aa8d8",
+      "hemiGround": "#5a6a3a",
+      "sun": 0.9,
+      "moon": 0.2,
+      "ambient": 0.2,
+      "hemi": 0.5,
+      "stars": 0.1,
+      "dark": 0.35
+    },
+    {
+      "hour": 8,
+      "zenith": "#3a78c8",
+      "horizon": "#cfe0ee",
+      "sunColor": "#ffe6c4",
+      "cloud": "#ffffff",
+      "hemiSky": "#a9cdf2",
+      "hemiGround": "#6d7a3f",
+      "sun": 2.2,
+      "moon": 0,
+      "ambient": 0.3,
+      "hemi": 0.75,
+      "stars": 0,
+      "dark": 0
+    },
+    {
+      "hour": 12,
+      "zenith": "#2f6fc4",
+      "horizon": "#c3dcee",
+      "sunColor": "#fff0d0",
+      "cloud": "#ffffff",
+      "hemiSky": "#a9cdf2",
+      "hemiGround": "#6d7a3f",
+      "sun": 2.6,
+      "moon": 0,
+      "ambient": 0.25,
+      "hemi": 0.85,
+      "stars": 0,
+      "dark": 0
+    },
+    {
+      "hour": 17,
+      "zenith": "#3a78c8",
+      "horizon": "#cfe0ee",
+      "sunColor": "#ffe0b0",
+      "cloud": "#ffffff",
+      "hemiSky": "#a9cdf2",
+      "hemiGround": "#6d7a3f",
+      "sun": 2.2,
+      "moon": 0,
+      "ambient": 0.3,
+      "hemi": 0.75,
+      "stars": 0,
+      "dark": 0
+    },
+    {
+      "hour": 19.1,
+      "zenith": "#35508f",
+      "horizon": "#ff9d5c",
+      "sunColor": "#ff9150",
+      "cloud": "#ff9a70",
+      "hemiSky": "#8a8fc0",
+      "hemiGround": "#5a5a3a",
+      "sun": 1.3,
+      "moon": 0.15,
+      "ambient": 0.22,
+      "hemi": 0.45,
+      "stars": 0.05,
+      "dark": 0.25
+    },
+    {
+      "hour": 20.2,
+      "zenith": "#1c2b5e",
+      "horizon": "#7a5a8a",
+      "sunColor": "#ff7a45",
+      "cloud": "#6a5a86",
+      "hemiSky": "#6a7ab8",
+      "hemiGround": "#3a3a30",
+      "sun": 0.15,
+      "moon": 0.45,
+      "ambient": 0.15,
+      "hemi": 0.4,
+      "stars": 0.6,
+      "dark": 0.7
+    },
+    {
+      "hour": 22,
+      "zenith": "#080f26",
+      "horizon": "#1a2849",
+      "sunColor": "#ffffff",
+      "cloud": "#3f4c70",
+      "hemiSky": "#4a6aa8",
+      "hemiGround": "#1f2c26",
+      "sun": 0,
+      "moon": 0.7,
+      "ambient": 0.13,
+      "hemi": 0.4,
+      "stars": 1,
+      "dark": 1
+    },
+    {
+      "hour": 24,
+      "zenith": "#050a1c",
+      "horizon": "#14213f",
+      "sunColor": "#ffffff",
+      "cloud": "#3b4868",
+      "hemiSky": "#4a6aa8",
+      "hemiGround": "#1f2c26",
+      "sun": 0,
+      "moon": 0.7,
+      "ambient": 0.13,
+      "hemi": 0.4,
+      "stars": 1,
+      "dark": 1
+    }
+  ],
+  "phases": [
+    {
+      "from": 5,
+      "name": "Morning"
+    },
+    {
+      "from": 11,
+      "name": "Day"
+    },
+    {
+      "from": 17,
+      "name": "Evening"
+    },
+    {
+      "from": 21,
+      "name": "Night"
+    },
+    {
+      "from": 24,
+      "name": "Night"
+    }
+  ],
+  "words": {
+    "pause": "Pause",
+    "play": "Play",
+    "atFire": "At the fire",
+    "title": "Time of day"
+  }
+}
