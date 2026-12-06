@@ -40,7 +40,7 @@
     "lamp": {
       "file": "lampRoundTable",
       "position": [
-        -0.25,
+        0.78,
         0.769,
         -1.3
       ],
@@ -49,7 +49,7 @@
     "radio": {
       "file": "radio",
       "position": [
-        0.8,
+        -0.2,
         0.769,
         -1.28
       ],

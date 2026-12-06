@@ -199,6 +199,20 @@ describe('layout', () => {
     }
   })
 
+  it('keeps everything on the desk inside its edges', () => {
+    // Sizes in kit units (width, depth) from the converted models, times the kit scale and the item's own scale.
+    const sizes = { laptop: [2.64, 2.401], mouse: [0.497, 0.851], lamp: [1.52, 1.756], radio: [3.15, 0.975] }
+    const half = { x: 7.345 * layout.unit / 2, z: 3.923 * layout.unit / 2 }
+    for (const [id, [width, depth]] of Object.entries(sizes)) {
+      const item = layout.items[id]
+      const k = layout.unit * (item.scale ?? (id === 'mouse' ? 1.4 : 1))
+      expect(item.position[0] - (width * k) / 2).toBeGreaterThanOrEqual(desk[0] - half.x)
+      expect(item.position[0] + (width * k) / 2).toBeLessThanOrEqual(desk[0] + half.x)
+      expect(item.position[2] - (depth * k) / 2).toBeGreaterThanOrEqual(desk[2] - half.z)
+      expect(item.position[2] + (depth * k) / 2).toBeLessThanOrEqual(desk[2] + half.z - 0.02)
+    }
+  })
+
   it('keeps everything inside the room', () => {
     for (const item of Object.values(layout.items)) {
       expect(Math.abs(item.position[0])).toBeLessThanOrEqual(2)
