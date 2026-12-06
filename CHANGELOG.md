@@ -2,6 +2,23 @@
 
 Times are the author's local time (Central European Time).
 
+## 2026-12-07
+
+### 00:57 People with a day, and the world around the building
+
+- Five people live by a schedule: two take the lift and the stairs to floor 2, one climbs to floor 3, and two wait in the lobby, one of whom visits the WC and one speaks to the reception. Each has their own rooms, seats, errands and lines
+- A route graph of the whole building, with the stairs, the lift, the doors and a stand in front of every seat, decides how people walk. Tests check that every seat can be reached, that no route goes through furniture, that the stairs climb in steps no higher than a riser, that no one jumps or goes faster than a walk, and that lines meant for someone are said only when both are seated near each other
+- To sit down the person stops beside the chair, pulls it out, steps into its place, sits back onto it and rolls in with it; standing up is the same backward. The hands go to the keyboard, the table or the lap
+- Speech bubbles that can be switched off, a chat log of what is said and done, a clock of the world, and a camera that follows any person
+- The floor view keeps every floor and fades the others to see-through instead of removing them. The lift cabin has a floor in the floor view, and the wall across from the lift on floors 2 and 3 is glass
+- The end chairs of the meeting rooms and the kitchen chairs turn toward their tables, and sofas stand against the facade wall instead of in the middle of the room
+- The sky, sun, moon, stars, clouds, shadows, fog and the clock come from the landing page, with a clock panel to pause, speed up and jump to morning, day, evening and night
+- Around the building are a street with a bike lane and a crossing, a parking lot, parking in front of the building, a bus stop, lamps, a park with trees, bushes, rocks and meadow flowers, and a lake with lilies, reeds, ducks and waves, taken from the landing page. Cars from the Kenney Car Kit drive along the street and give way to walkers on the crossing. The edges of the map fade into fog
+- People who come by car arrive from the edge of the map, park, walk across the crossing and in; when they leave they walk back to the car, which backs out and drives away. The others walk in from the edge of the map and back
+- The intro texts describe the building
+- Tests cover the timelines of the people and of their cars. The arrivals and departures by car have not yet been watched for a whole cycle on screen
+- Known gaps: no bus yet, no lights in the building after dark, nobody has a named desk, and some colours and flower settings are still in the code instead of the configuration files
+
 ## 2026-12-06
 
 ### 21:31 One unbroken glass wall, a lift door that works, people who pause, a better WC

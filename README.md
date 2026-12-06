@@ -1,15 +1,25 @@
 # office-scene
 
-![An interactive 3D office scene](assets/screenshot.png)
+![A living office building with its street and park](assets/screenshot.png)
 
 **[Open the live demo](https://psandis.github.io/office-scene/)** in your browser.
 
-An interactive 3D office scene rendered in the browser. A developer character sits at a desk typing on a laptop with a working terminal emulator. A puppy sits on the floor next to its bowl. A radio plays lounge music. Every object has sound, glow, and spring-based animations. Click around, drag the android bot, type commands in the terminal, and change the wall poster from the command line.
+A living three-storey office building in the browser. Glass walls let one look in: people arrive by car or on foot, take the lift or the stairs, sit down at desks, talk, fetch coffee, wait in the lobby and go home. Around it are a street with a bike lane, a crossing, a parking lot, a bus stop, a park with a lake, and a sky that follows the clock from morning to night. Follow any person with the camera.
 
 ## Live Features
 
-- **Office Building** - The site opens on a three-storey office building with a central lift, escape stairs at both ends and rooms on both sides of a long corridor, and on the ground floor an open lobby with a reception and an entrance with glass doors that open for people. Look at the whole building or one floor, and send the lift between floors. The earlier single room, with its developer, dog and time of day, is kept in the source to be moved into the building's rooms
-- **Dock** - Sound switch (silences the music and every effect) and a button that returns the camera to its opening view
+- **Office Building** - Three floors, a central lift, escape stairs at both ends and rooms on both sides of a long corridor. The ground floor is an open lobby with a reception and a clerk, sliding glass entrance doors, four meeting rooms, a WC and a room of shelves. Look at the whole building or at one floor: the other floors fade to see-through instead of disappearing
+- **People With a Day** - Five people live by a schedule in `src/building/config/schedule.json`. A route graph of the whole building, with the stairs, the lift, the doors and a stand in front of every seat, decides how they walk; nobody walks through furniture. They come from the edge of the map by car or on foot, cross the street at the crossing, enter through the doors, ride the lift or climb the stairs, sit down and go home the same way. Everyone has their own errands, rooms and seats
+- **Sitting Down** - To sit at a table the person stops beside the chair, pulls it out, steps into its place, sits back onto it and rolls in with it to the table; standing up is the same backward. Hands go to the keyboard, the table or the lap
+- **Story, Bubbles and Chat** - What people say and do shows as speech bubbles that can be switched off, and as a chat log with the time of the world's clock. A line meant for someone is said only when both are seated near each other, or on a phone
+- **Person Camera** - A button for every person makes the camera follow them and shows their floor clearly
+- **Clock and Sky** - The sky, sun, moon, stars, clouds, shadows and fog follow the clock of the world. The clock panel pauses, speeds up or jumps to morning, day, evening or night
+- **Surroundings** - A street with a bike lane, a crossing where cars give way to walkers, a parking lot, parking in front of the building, a bus stop, lamps, a park with spruces, birches, bushes, rocks and meadow flowers, and a lake with lilies, reeds, ducks and waves. The edges of the map fade into fog
+- **Dock** - Sound switch that silences the music and every effect
+
+## The Earlier Room
+
+The single room that came first is kept in the source, ready to be moved into the building's rooms. It is not shown now.
 
 - **Interactive Terminal** - Click the laptop to zoom in and type commands. Supports ls, cat, whoami, neofetch, echo, clear, and poster commands that change the wall art in real time
 - **A Working Day** - A developer arrives in the morning, sits down and types with both hands on the laptop, stretches his legs, feeds the dog, goes out through the door in the right wall for lunch and goes home in the evening, so the room is empty at night. The chair is rolled out for him to sit down and in again once he sits. He stands up, walks and sits down again with real leg and arm movement. Click him to hear typing. Moving the clock puts him straight where the new hour wants him
@@ -27,7 +37,7 @@ An interactive 3D office scene rendered in the browser. A developer character si
 - **Sound Design** - Typing, lamp click, robot beep, dog bark, bowl clink, and background music
 - **Office Environment** - 4m x 3m x 2.7m room with procedural carpet texture, window with glass transmission, ceiling lights, baseboards
 
-## Scene Objects
+## Scene Objects of the Earlier Room
 
 | Object | Model | Details |
 |--------|-------|---------|
@@ -73,7 +83,11 @@ office-scene/
 │   ├── sounds/                       Audio files (music, effects)
 │   └── video/                        Poster video content
 ├── src/
-│   ├── building/                     The office building: scene, panel, floor plan and people as data
+│   ├── building/                     The office building
+│   │   ├── brain/                    Route graph, timelines, schedule planning and the story
+│   │   ├── scene/                    Floors, furniture, people, cars, street, park, sky, lift and stairs
+│   │   ├── world/                    Plants, water, sky and clock taken from the landing page
+│   │   └── config/                   Building, floors, navigation, schedule, surroundings, sky and light as data
 │   ├── App.jsx                       Canvas, Leva (debug only), intro overlay, dock
 │   ├── Experience.jsx                Scene composition with Leva controls
 │   ├── AudioManager.jsx              Background music manager
@@ -130,7 +144,7 @@ office-scene/
 │       └── Particles.jsx            Floating particles
 ├── tools/
 │   └── convert-furniture.mjs        Turns furniture kit OBJ models into GLB
-├── tests/                            Camera view, sound, opening flight, light, time, the working day and the layout
+├── tests/                            Camera view, sound, flight, light, time, the layout, the stairs, the walkable network, the schedule and the furniture
 ├── CHANGELOG.md                      What changed, with dates and times
 ├── package.json
 └── vite.config.js
@@ -159,7 +173,7 @@ npm test
 
 ## Configuration
 
-The camera's opening view and limits, and the texts of the dock, are in `src/data/ui.json`. The welcome texts, the flight path and its titles are in `src/data/intro.json`. The shadows and the window are in `src/data/light.json`. The length of the day, the sun's and moon's paths and the light at each hour are in `src/data/time.json`. The developer's day, the places he walks between, his speed and the dog's habits are in `src/data/people.json`. Where each piece of furniture stands is in `src/data/layout.json`; in `?debug` mode each piece has a panel whose **Copy values** button prints the line to paste there. The building's size, floors, rooms and people are in `src/building/config/building.json`, `floors.json` and `people.json`. Colours and bloom are in `src/theme.js`.
+The camera's opening view and limits, and the texts of the dock, are in `src/data/ui.json`. The welcome texts, the flight path and its titles are in `src/data/intro.json`. The shadows and the window are in `src/data/light.json`. The length of the day, the sun's and moon's paths and the light at each hour are in `src/data/time.json`. The developer's day, the places he walks between, his speed and the dog's habits are in `src/data/people.json`. Where each piece of furniture stands is in `src/data/layout.json`; in `?debug` mode each piece has a panel whose **Copy values** button prints the line to paste there. The building's size, floors and rooms are in `src/building/config/building.json` and `floors.json`. Who lives where and what they do is in `schedule.json`; the walkable network of the building, the stairs, the lift, the seats and the lobby is in `navigation.json`. The street, the parking, the park, the cars and the lamps are in `surroundings.json`, the lake in `lake.json` and `pond.json`, and the sky, light and clock in `time.json` and `light.json`, all in `src/building/config/`. Colours and bloom are in `src/theme.js`.
 
 ## Storage
 
@@ -179,6 +193,8 @@ The furniture is the [Kenney Furniture Kit](https://kenney.nl/assets/furniture-k
 ```bash
 node tools/convert-furniture.mjs <kit>/Models public/models/kenney desk chairDesk laptop
 ```
+
+The cars are the [Kenney Car Kit](https://kenney.nl/assets/car-kit), released as CC0. The trees, bushes, flowers, lake and sky come from the landing page of the same author.
 
 The developer and the dog are by [Quaternius](https://quaternius.com/), released as CC0 and downloaded from [Poly Pizza](https://poly.pizza/bundle/Ultimate-Modular-Men-Pack-ZiH8muWqwQ).
 
