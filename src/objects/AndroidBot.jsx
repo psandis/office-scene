@@ -2,6 +2,7 @@ import { useMemo, useRef, useState, useCallback } from 'react'
 import { useGLTF, Text } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import SceneObject from './SceneObject'
+import { createEffect } from '../sound'
 
 const SHELF_BOUNDS = { minX: -2.0, maxX: -1.4, minZ: -0.5, maxZ: 0.5 }
 const ROBOT_SOUND = import.meta.env.BASE_URL + 'sounds/freesound_community-little-robot-sound-84657.mp3'
@@ -67,7 +68,7 @@ export default function AndroidBot({ scale = 0.07, rotation, introDelay = 0, dra
   const playSound = useCallback(() => {
     if (playing) return
     if (!audioRef.current) {
-      audioRef.current = new Audio(ROBOT_SOUND)
+      audioRef.current = createEffect(ROBOT_SOUND)
       audioRef.current.volume = 0.5
       audioRef.current.addEventListener('ended', () => setPlaying(false))
     }

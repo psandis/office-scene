@@ -5,6 +5,7 @@ import { AnimationMixer, CircleGeometry, Euler, MeshBasicMaterial, Mesh, Quatern
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js'
 import SceneObject from './SceneObject'
+import { createEffect } from '../sound'
 
 const MODEL_SCALE_CORRECTION = 0.127
 const TYPING_SOUND = import.meta.env.BASE_URL + 'sounds/dragon-studio-keyboard-typing-sound-effect-335503.mp3'
@@ -25,7 +26,7 @@ export default function Guy({ scale = 1, animation = 'typing', rotation, introDe
 
   const playSound = useCallback(() => {
     if (!audioRef.current) {
-      audioRef.current = new Audio(TYPING_SOUND)
+      audioRef.current = createEffect(TYPING_SOUND)
       audioRef.current.volume = 0.5
     }
     clearTimeout(timerRef.current)

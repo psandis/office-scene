@@ -1,6 +1,7 @@
 import { useMemo, useRef, useCallback } from 'react'
 import { useGLTF } from '@react-three/drei'
 import SceneObject from './SceneObject'
+import { createEffect } from '../sound'
 
 const LAMP_SOUND = import.meta.env.BASE_URL + 'sounds/lamp-click.wav'
 
@@ -12,7 +13,7 @@ export default function LightDesk({ scale = 1, rotation, introDelay = 0, ...prop
 
   const playSound = useCallback(() => {
     if (!audioRef.current) {
-      audioRef.current = new Audio(LAMP_SOUND)
+      audioRef.current = createEffect(LAMP_SOUND)
       audioRef.current.volume = 0.5
     }
     clearTimeout(timerRef.current)

@@ -4,6 +4,7 @@ import { useFrame } from '@react-three/fiber'
 import { AnimationMixer } from 'three'
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js'
 import SceneObject from './SceneObject'
+import { createEffect } from '../sound'
 
 const MODEL_SCALE_CORRECTION = 0.003
 const MODEL_GROUND_OFFSET = 37.92994343435728
@@ -30,7 +31,7 @@ export default function Puppy({ scale = 1, rotation, introDelay = 0, ...props })
 
   const playSound = useCallback(() => {
     if (!audioRef.current) {
-      audioRef.current = new Audio(DOG_SOUND)
+      audioRef.current = createEffect(DOG_SOUND)
       audioRef.current.volume = 0.5
     }
     audioRef.current.currentTime = 0

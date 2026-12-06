@@ -16,7 +16,9 @@ const useStore = create((set) => ({
   setHoveredObject: (id) => set({ hoveredObject: id }),
   clearHoveredObject: () => set({ hoveredObject: null }),
 
-  // Audio
+  // Audio: muted silences everything, audioEnabled is the radio's music
+  muted: false,
+  toggleMuted: () => set((state) => ({ muted: !state.muted })),
   audioEnabled: false,
   toggleAudio: () => set((state) => ({ audioEnabled: !state.audioEnabled })),
 

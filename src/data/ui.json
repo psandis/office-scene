@@ -1,0 +1,25 @@
+{
+  "debugParameter": "debug",
+  "camera": {
+    "target": [0, 1.1, 0],
+    "direction": [0, 0.2, 1],
+    "distance": 5.4,
+    "fov": 50,
+    "halfWidth": 2.5,
+    "minPolar": 0.2,
+    "maxPolar": 1.62,
+    "minDistance": 0.3,
+    "maxDistance": 12,
+    "resetSeconds": 0.9
+  },
+  "words": {
+    "soundOn": "Sound on",
+    "soundOff": "Sound off",
+    "reset": "Reset camera"
+  },
+  "icons": {
+    "soundOn": "M3 9v6h4l6 5V4L7 9H3Zm13-1v8a4.5 4.5 0 0 0 0-8Zm0-5v2.2a7 7 0 0 1 0 13.6V21a9 9 0 0 0 0-18Z",
+    "soundOff": "M3 9v6h4l6 5V4L7 9H3Zm13.4 0L15 10.4l1.6 1.6-1.6 1.6 1.4 1.4 1.6-1.6 1.6 1.6 1.4-1.4-1.6-1.6 1.6-1.6L19.6 9 18 10.6 16.4 9Z",
+    "reset": "M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7Z"
+  }
+}

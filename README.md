@@ -8,6 +8,8 @@ An interactive 3D office scene rendered in the browser. A developer character si
 
 ## Live Features
 
+- **Dock** - Sound switch (silences the music and every effect) and a button that returns the camera to its opening view
+
 - **Interactive Terminal** - Click the laptop to zoom in and type commands. Supports ls, cat, whoami, neofetch, echo, clear, and poster commands that change the wall art in real time
 - **Animated Character** - Mixamo-rigged developer with sitting, typing, and walking animations. Click to trigger typing sounds. Custom blue eyes with positioned iris discs
 - **Radio with Music** - Plays office lounge music. Visual speaker cone animation and floating musical notes when active
@@ -50,7 +52,8 @@ An interactive 3D office scene rendered in the browser. A developer character si
 | Animation | @react-spring/three |
 | Post-Processing | @react-three/postprocessing |
 | State | Zustand |
-| Debug GUI | Leva |
+| Debug GUI | Leva (shown only with `?debug` in the address) |
+| Tests | Vitest |
 | Build | Vite |
 | 3D Models | Blender, Mixamo (GLB/FBX) |
 
@@ -65,9 +68,12 @@ office-scene/
 │   ├── sounds/                       Audio files (music, effects)
 │   └── video/                        Poster video content
 ├── src/
-│   ├── App.jsx                       Canvas, Leva, intro overlay
+│   ├── App.jsx                       Canvas, Leva (debug only), intro overlay, dock
 │   ├── Experience.jsx                Scene composition with Leva controls
 │   ├── AudioManager.jsx              Background music manager
+│   ├── Dock.jsx, Dock.css            Sound switch and camera reset at the bottom
+│   ├── sound.js                      Every sound effect, with one master mute
+│   ├── data/ui.json                  Camera view and limits, button texts and icons
 │   ├── IntroOverlay.jsx              Entry screen overlay
 │   ├── IntroOverlay.css              Overlay styles
 │   ├── store.js                      Zustand state
@@ -90,23 +96,46 @@ office-scene/
 │   │   ├── CeilingLights.jsx        Overhead lighting
 │   │   └── ...                      Desk, Chair, Mouse, Shelf
 │   ├── systems/
-│   │   ├── CameraRig.jsx            Orbit camera with exported ref
+│   │   ├── CameraRig.jsx            Orbit camera with exported ref and reset
+│   │   ├── cameraView.js            Opening view, fitted to the screen's shape
 │   │   └── PostProcessing.jsx       Bloom + vignette
 │   └── world/
 │       ├── Atmosphere.jsx           Environment map + ambient light
 │       └── Particles.jsx            Floating particles
+├── tests/                            Camera view and sound switch
+├── CHANGELOG.md                      What changed, with dates and times
 ├── package.json
 └── vite.config.js
 ```
 
+## Requirements
+
+Node.js 22 or newer and a browser with WebGL 2.
+
 ## Getting Started
+
+The same commands work on macOS, Linux and Windows.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Opens at http://localhost:4444
+Opens at http://localhost:4444. Add `?debug` to the address to show the Leva panel for moving objects around.
+
+## Test
+
+```bash
+npm test
+```
+
+## Configuration
+
+The camera's opening view and limits, and the texts of the dock, are in `src/data/ui.json`. Colours and bloom are in `src/theme.js`.
+
+## Storage
+
+The site stores nothing. It has no accounts, cookies or server.
 
 ## Build
 

@@ -1,0 +1,96 @@
+# Changelog
+
+Times are the author's local time (Central European Time).
+
+## 2026-12-06
+
+### 13:56 Sound switch, camera reset and a calmer first view
+
+- A dock at the bottom has a **Sound** switch that silences the music and all five sound effects at once, and a **Reset camera** button that glides back to the opening view
+- The camera can no longer go under the floor or very far away, and the opening view is closer
+- On a phone held upright the camera backs off until the whole room fits
+- The tuning panel (Leva) is hidden from visitors and shows only with `?debug` in the address
+- The intro screen uses the device's own fonts instead of the browser's default serif
+- All sound effects go through one helper, `src/sound.js`
+- Tests for the opening view and for the sound switch, run with `npm test`
+- README has Requirements, Test, Configuration and Storage sections
+
+### 13:19 Dependencies updated
+
+- Thirteen packages moved to their latest releases, among them `vite`, `react` and `@react-three/fiber`
+- All nine known security advisories are gone, one of them critical
+- `three` stays at 0.183 for now
+
+### 12:03 Renamed to office-scene
+
+- The project was called office-3d-exp and is now office-scene: the repository, the address https://psandis.github.io/office-scene/, the page title and the README
+- The screenshot moved to `assets/screenshot.png`
+- The early vision document was removed
+
+## 2026-04-09
+
+### 20:12 Deployment fix
+
+- The build runs on Node 24 with the latest action versions, and `package.json` states the Node version it needs
+
+### 20:06 Puppy, radio and sounds
+
+- A puppy sits by its bowl and barks when clicked
+- A radio plays lounge music with a moving speaker cone and floating notes
+- Sound effects for typing, the lamp, the robot and the bowl
+- An intro screen, objects that pop in one after another, hover glow, and a draggable robot
+- Every dependency updated to its latest version
+
+### 19:59 License and README
+
+- MIT license added
+- README rewritten with the full project description
+
+### 19:54 Live demo link
+
+- The README links to the live demo
+
+### 19:52 Hosting under a subpath
+
+- Deployment with GitHub Pages, and asset paths that work when the site lives under `/office-3d-exp/`
+
+## 2026-03-20
+
+### 15:06 Screenshot
+
+- A screenshot in the README
+
+## 2026-03-13
+
+### 18:58 README description
+
+- The README describes what the project is
+
+### 18:04 First README
+
+- A README with the project title
+
+### 12:21 Character, shelf and robot
+
+- An animated character at the desk, a wall shelf, an android robot and a desk lamp
+- The project was renamed
+
+## 2026-03-12
+
+### 20:22 Walls, lights and poster
+
+- Exterior walls, ceiling lights, a wall poster and a glass window
+
+### 19:15 Laptop terminal
+
+- An interactive laptop with a terminal, a carpet floor and a window, plus small interface changes
+
+### 18:25 Furniture
+
+- A desk, a chair, a laptop and a mouse, with Leva controls for placing them
+
+## 2026-03-11
+
+### 11:56 First version
+
+- A modular 3D office scene

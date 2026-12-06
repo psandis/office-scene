@@ -4,7 +4,12 @@ import { Leva } from 'leva'
 import Experience from './Experience'
 import IntroOverlay from './IntroOverlay'
 import AudioManager from './AudioManager'
+import Dock from './Dock'
 import useStore from './store'
+import ui from './data/ui.json'
+
+// The tuning panel is for whoever builds the scene: it shows only with ?debug in the address.
+const debug = new URLSearchParams(window.location.search).has(ui.debugParameter)
 
 export default function App() {
   const introComplete = useStore((s) => s.introComplete)
@@ -18,12 +23,13 @@ export default function App() {
 
   return (
     <>
-      <Leva hidden={!introComplete || isMobile} collapsed />
+      <Leva hidden={!debug || !introComplete || isMobile} collapsed />
       <Canvas flat>
         <Experience />
       </Canvas>
       <IntroOverlay />
       <AudioManager />
+      <Dock />
     </>
   )
 }

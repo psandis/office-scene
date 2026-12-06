@@ -5,6 +5,7 @@ export default function AudioManager() {
   const audioRef = useRef(null)
   const introComplete = useStore((s) => s.introComplete)
   const audioEnabled = useStore((s) => s.audioEnabled)
+  const muted = useStore((s) => s.muted)
 
   useEffect(() => {
     if (!audioRef.current) {
@@ -16,12 +17,12 @@ export default function AudioManager() {
 
   useEffect(() => {
     if (!audioRef.current) return
-    if (introComplete && audioEnabled) {
+    if (introComplete && audioEnabled && !muted) {
       audioRef.current.play().catch(() => {})
     } else {
       audioRef.current.pause()
     }
-  }, [introComplete, audioEnabled])
+  }, [introComplete, audioEnabled, muted])
 
   return null
 }

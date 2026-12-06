@@ -1,6 +1,7 @@
 import { useMemo, useRef, useCallback } from 'react'
 import { useGLTF } from '@react-three/drei'
 import SceneObject from './SceneObject'
+import { createEffect } from '../sound'
 
 const MODEL_SCALE_CORRECTION = 0.15
 const BOWL_SOUND = import.meta.env.BASE_URL + 'sounds/freesound_community-bowl-sound-46227.mp3'
@@ -13,7 +14,7 @@ export default function DogBowl({ scale = 1, rotation, introDelay = 0, ...props 
 
   const playSound = useCallback(() => {
     if (!audioRef.current) {
-      audioRef.current = new Audio(BOWL_SOUND)
+      audioRef.current = createEffect(BOWL_SOUND)
       audioRef.current.volume = 0.5
     }
     clearTimeout(timerRef.current)
