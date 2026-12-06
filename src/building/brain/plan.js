@@ -1,6 +1,7 @@
 // Turns a person's list of errands into legs. The errands say where to go (a seat or a place of the graph),
 // what to do there (sit or stand for so long) and what to say on the way; the graph decides the way.
 import nav from "../config/navigation.json";
+import surroundings from "../config/surroundings.json";
 import building from "../config/building.json";
 import { findRoute, floorY, pointOf } from "./graph";
 import { SIT_RISE, buildTimeline, sitPrep } from "./itinerary";
@@ -64,12 +65,33 @@ export function legsAlong(graph, steps, speed) {
   return legs;
 }
 
+const legLength = (points) => points.slice(1).reduce((sum, q, i) => sum + Math.hypot(q[0] - points[i][0], q[1] - points[i][1], q[2] - points[i][2]), 0);
+
 const note = (text, who, at = 0) => (text ? [{ at, kind: "note", who, text }] : []);
+
+const clearance = surroundings.vehicles;
+
+// The way of a car from the edge of the map into its bay, and out of it again.
+export function carWays(person) {
+  const { lot } = surroundings;
+  const x = lot.bayX0 + person.vehicle.bay * lot.bayStep;
+  const y = surroundings.tops.road;
+  const drive = (points, speed, extra = {}) => ({ kind: "walk", points, speed, ...extra });
+  const [turnX, turnZ] = clearance.turnTo;
+  return {
+    park: [x, y, clearance.bayZ],
+    in: [drive([[clearance.entryX, y, clearance.lane], [x + 4, y, clearance.lane]], clearance.laneSpeed), drive([[x + 4, y, clearance.lane], [x, y, -28.3], [x, y, clearance.bayZ]], clearance.lotSpeed)],
+    out: [drive([[x, y, clearance.bayZ], [x, y, clearance.backTo]], clearance.lotSpeed, { reverse: true }), drive([[x, y, clearance.backTo], [x + turnX, y, turnZ], [clearance.exitX, y, clearance.lane]], clearance.laneSpeed)],
+  };
+}
 
 export function planDay(person, graph, cycle) {
   const speed = person.speed ?? 1.3;
   const start = person.start;
-  const legs = [{ kind: "away", seconds: person.delay ?? 0 }];
+  const arrival = person.vehicle ? carWays(person).in.reduce((sum, leg) => sum + legLength(leg.points) / leg.speed, 0) : 0;
+  // Someone who comes by car starts to walk once the car has parked and the door has opened.
+  const lead = (person.delay ?? 0) + (person.vehicle ? arrival + clearance.doorWait : 0);
+  const legs = [{ kind: "away", seconds: lead }];
   let here = start;
   let first = true;
 
@@ -101,5 +123,21 @@ export function planDay(person, graph, cycle) {
 
   const home = findRoute(graph, here, start, { avoid: person.errands.at(-1)?.avoid });
   legs.push(...legsAlong(graph, home, speed));
+  return buildTimeline(legs, cycle);
+}
+
+// What a car does for its owner: waits at the edge of the map out of sight, drives in, stays until the owner has
+// come back and got in, backs out and drives away.
+export function planCar(person, day, cycle) {
+  const ways = carWays(person);
+  const driveIn = ways.in.reduce((sum, leg) => sum + legLength(leg.points) / leg.speed, 0);
+  const arrives = (person.delay ?? 0) + driveIn;
+  const leaves = day.used + clearance.doorWait;
+  const legs = [
+    { kind: "away", seconds: person.delay ?? 0 },
+    ...ways.in,
+    { kind: "stay", at: ways.park, seconds: Math.max(1, leaves - arrives), heading: Math.PI },
+    ...ways.out,
+  ];
   return buildTimeline(legs, cycle);
 }

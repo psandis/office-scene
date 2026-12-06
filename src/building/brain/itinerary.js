@@ -28,7 +28,7 @@ export function buildTimeline(legs, cycle) {
     if (leg.kind === "walk") {
       const a = leg.points.at(-2);
       const b = leg.points.at(-1);
-      heading = Math.atan2(b[0] - a[0], b[2] - a[2]);
+      heading = Math.atan2(b[0] - a[0], b[2] - a[2]) + (leg.reverse ? Math.PI : 0);
     } else if (leg.heading !== undefined) heading = leg.heading;
     placed.endHeading = heading;
     start += seconds;
@@ -90,7 +90,8 @@ export function stateAt(timeline, time) {
 
   if (leg.kind === "walk") {
     const { position, heading } = along(leg.points, Math.min(local * leg.speed, length3(leg.points)));
-    return { position, heading, mode: "walk", sit: 0, hidden: false, leg };
+    // A vehicle backing out looks the way it came from.
+    return { position, heading: leg.reverse ? heading + Math.PI : heading, mode: "walk", sit: 0, hidden: false, leg };
   }
   if (leg.kind === "sit") return sitState(leg, local);
   if (leg.kind === "ride") {

@@ -13,8 +13,8 @@
     "nightClearing": 0.2
   },
   "fog": {
-    "near": 90,
-    "far": 260,
-    "nightFar": 180
+    "near": 55,
+    "far": 128,
+    "nightFar": 105
   }
 }

@@ -1,5 +1,5 @@
 {
-  "cycle": 260,
+  "cycle": 480,
   "clock": {
     "start": "08:45",
     "secondsPerMinute": 4
@@ -9,7 +9,7 @@
       "id": "aino",
       "name": "Aino",
       "accent": "#355f73",
-      "start": "spawnE",
+      "start": "car.A",
       "delay": 3,
       "speed": 1.3,
       "errands": [
@@ -55,14 +55,18 @@
             }
           ]
         }
-      ]
+      ],
+      "vehicle": {
+        "model": "suv",
+        "bay": 2
+      }
     },
     {
       "id": "jari",
       "name": "Jari",
       "accent": "#8a4f3a",
-      "start": "spawnW",
-      "delay": 10,
+      "start": "edgeW",
+      "delay": 6,
       "speed": 1.25,
       "errands": [
         {
@@ -104,8 +108,8 @@
       "id": "sanna",
       "name": "Sanna",
       "accent": "#5d7a3a",
-      "start": "spawnE",
-      "delay": 24,
+      "start": "car.B",
+      "delay": 30,
       "speed": 1.3,
       "errands": [
         {
@@ -151,14 +155,18 @@
             }
           ]
         }
-      ]
+      ],
+      "vehicle": {
+        "model": "sedan-sports",
+        "bay": 4
+      }
     },
     {
       "id": "mika",
       "name": "Mika",
       "accent": "#6b4a8a",
-      "start": "spawnW",
-      "delay": 6,
+      "start": "edgeE",
+      "delay": 4,
       "speed": 1.3,
       "errands": [
         {
@@ -201,8 +209,8 @@
       "id": "lena",
       "name": "Lena",
       "accent": "#a0643a",
-      "start": "spawnE",
-      "delay": 16,
+      "start": "car.C",
+      "delay": 18,
       "speed": 1.3,
       "errands": [
         {
@@ -244,7 +252,11 @@
             }
           ]
         }
-      ]
+      ],
+      "vehicle": {
+        "model": "taxi",
+        "bay": 6
+      }
     }
   ]
 }

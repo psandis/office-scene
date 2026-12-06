@@ -88,7 +88,7 @@ function Lamp({ x, z }) {
 
 function BusStop() {
   const { busStopX, sidewalk } = surroundings;
-  const z = (sidewalk.z[0] + sidewalk.z[1]) / 2 - 0.2;
+  const z = sidewalk.z[0] - 1.4;
   const glass = "#9fcbd2";
   return (
     <group position={[busStopX, tops.sidewalk, z]}>

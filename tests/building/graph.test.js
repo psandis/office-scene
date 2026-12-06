@@ -10,8 +10,8 @@ const graph = buildGraph();
 describe("the walkable network", () => {
   it("lets one walk from the street to every seat", () => {
     for (const seat of Object.values(graph.seats)) {
-      expect(findRoute(graph, "spawnE", seat.node), seat.id).not.toBeNull();
-      expect(findRoute(graph, "spawnW", seat.node), seat.id).not.toBeNull();
+      expect(findRoute(graph, "edgeE", seat.node), seat.id).not.toBeNull();
+      expect(findRoute(graph, "edgeW", seat.node), seat.id).not.toBeNull();
     }
   });
 

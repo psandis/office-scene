@@ -3,7 +3,7 @@
 import schedule from "../config/schedule.json";
 import { buildGraph } from "./graph";
 import { eventsOf, sitPrep } from "./itinerary";
-import { planDay } from "./plan";
+import { planCar, planDay } from "./plan";
 
 const graph = buildGraph();
 export const cycle = schedule.cycle;
@@ -20,6 +20,9 @@ for (const person of people) {
     }
   }
 }
+
+// The cars of the people who come by car.
+export const vehicles = people.filter((person) => person.vehicle).map((person) => ({ id: `${person.id}-car`, model: person.vehicle.model, timeline: planCar(person, person.timeline, cycle) }));
 
 export const names = { clerk: "Reception", ...Object.fromEntries(people.map((p) => [p.id, p.name])) };
 
