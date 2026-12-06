@@ -40,7 +40,7 @@ function Welcome() {
             <p>{words.loading}</p>
           </div>
         ) : (
-          <button className="intro-enter" onClick={() => setIntroStage('flight')}>
+          <button className="intro-enter" onClick={() => setIntroStage('explore')}>
             &#9655; {words.enter}
           </button>
         )}

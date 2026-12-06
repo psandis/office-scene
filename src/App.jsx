@@ -1,13 +1,11 @@
 import { useState, useEffect } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Leva } from 'leva'
-import Experience from './Experience'
 import BuildingScene from './building/BuildingScene'
 import BuildingPanel from './building/BuildingPanel'
 import IntroOverlay from './IntroOverlay'
 import AudioManager from './AudioManager'
 import Dock from './Dock'
-import Clock from './Clock'
 import useStore from './store'
 import ui from './data/ui.json'
 
@@ -16,7 +14,6 @@ const debug = new URLSearchParams(window.location.search).has(ui.debugParameter)
 
 export default function App() {
   const introComplete = useStore((s) => s.introComplete)
-  const view = useStore((s) => s.view)
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768)
 
   useEffect(() => {
@@ -29,12 +26,12 @@ export default function App() {
     <>
       <Leva hidden={!debug || !introComplete || isMobile} collapsed />
       <Canvas flat shadows="percentage">
-        {view === 'room' ? <Experience /> : <BuildingScene />}
+        <BuildingScene />
       </Canvas>
       <IntroOverlay />
       <AudioManager />
       <Dock />
-      {view === 'room' ? <Clock /> : introComplete && <BuildingPanel />}
+      {introComplete && <BuildingPanel />}
     </>
   )
 }

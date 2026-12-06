@@ -22,9 +22,7 @@ const useStore = create((set) => ({
   audioEnabled: false,
   toggleAudio: () => set((state) => ({ audioEnabled: !state.audioEnabled })),
 
-  // Which scene is shown: the 'room' or the whole 'building'
-  view: 'room',
-  setView: (view) => set({ view }),
+  // The building: which floor is looked at, and the lift
   buildingFloor: null,
   setBuildingFloor: (floor) => set({ buildingFloor: floor }),
   elevatorFloor: 0,

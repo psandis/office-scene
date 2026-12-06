@@ -13,6 +13,7 @@ const { camera: view, palette } = building
 export default function BuildingScene() {
   const { gl, camera } = useThree()
   const floor = useStore((s) => s.buildingFloor)
+  const stage = useStore((s) => s.introStage)
   const elevatorFloor = useStore((s) => s.elevatorFloor)
   const elevatorArrived = useStore((s) => s.elevatorArrived)
   const targetY = floor === null ? FLOOR_HEIGHT * 1.65 : floor * FLOOR_HEIGHT + 1.5
@@ -57,7 +58,7 @@ export default function BuildingScene() {
         <Building inspectedFloor={floor} elevatorFloor={elevatorFloor} onElevatorArrive={elevatorArrived} />
         <ContactShadows position={[0, -0.02, 0]} scale={58} opacity={0.32} blur={3.2} far={28} color="#334044" />
       </Suspense>
-      <OrbitControls makeDefault target={[0, targetY, 0]} minDistance={view.minDistance} maxDistance={view.maxDistance} maxPolarAngle={Math.PI / 2.02} enableDamping />
+      <OrbitControls makeDefault target={[0, targetY, 0]} minDistance={view.minDistance} maxDistance={view.maxDistance} maxPolarAngle={Math.PI / 2.02} enableDamping autoRotate={stage !== 'explore'} autoRotateSpeed={0.7} />
     </>
   )
 }

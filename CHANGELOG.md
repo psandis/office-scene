@@ -4,6 +4,11 @@ Times are the author's local time (Central European Time).
 
 ## 2026-12-06
 
+### 20:47 The building replaces the single room
+
+- The site now opens on the office building, and Enter goes straight to it. The single room is no longer shown, and the Time, Reset camera and Room buttons are gone from the dock
+- The room's furniture, the developer who works by the clock, the dog and the time of day are still in the source, ready to move into the building's rooms
+
 ### 20:39 The office building
 
 - A **Building** button in the dock shows the whole office building: four floors, a long corridor on every floor, rooms on both sides, a lift in the middle and escape stairs at both ends. The **Room** button returns to the room
