@@ -20,7 +20,7 @@ describe("config-driven building", () => {
   it("keeps the lift and both stairs inside the building footprint", () => {
     expect(Math.abs(building.elevator.x) + building.elevator.width / 2).toBeLessThan(building.dimensions.length / 2);
     expect(Math.abs(building.elevator.z) + building.elevator.depth / 2).toBeLessThan(building.dimensions.depth / 2);
-    expect(building.stairs.x + building.stairs.width / 2).toBeLessThan(building.dimensions.length / 2);
+    expect(building.stairs.outerX).toBeLessThan(building.dimensions.length / 2);
   });
 
   it("defines valid people routes", () => {

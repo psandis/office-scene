@@ -8,9 +8,21 @@
     "corridorWidth": 2.5
   },
   "roomGrid": {
-    "centers": [-11, -7, 7, 11],
+    "centers": [
+      -11,
+      -7,
+      7,
+      11
+    ],
     "width": 4,
-    "dividerXs": [-13, -9, -5, 5, 9, 13]
+    "dividerXs": [
+      -13,
+      -9,
+      -5,
+      5,
+      9,
+      13
+    ]
   },
   "elevator": {
     "x": 0,
@@ -24,21 +36,46 @@
     "arrivalTolerance": 0.025
   },
   "stairs": {
-    "x": 15.1,
-    "stepCount": 18,
-    "runLength": 4.7,
-    "width": 2.35
+    "innerX": 13.4,
+    "outerX": 16.9,
+    "halfWidth": 1.2,
+    "gap": 0.05,
+    "riser": 0.17,
+    "tread": 0.26,
+    "headroom": 2
   },
   "site": {
-    "groundSize": [68, 52],
-    "buildingApron": [43, 23],
+    "groundSize": [
+      68,
+      52
+    ],
+    "buildingApron": [
+      43,
+      23
+    ],
     "roadZ": -19.2,
     "entrancePathZ": -10.6,
-    "treeXs": [-26, -18, 18, 26],
-    "parkingXs": [-24, -16, -8, 8, 16, 24]
+    "treeXs": [
+      -26,
+      -18,
+      18,
+      26
+    ],
+    "parkingXs": [
+      -24,
+      -16,
+      -8,
+      8,
+      16,
+      24
+    ]
   },
   "camera": {
-    "position": [28, 19, 29],
+    "position": [
+      28,
+      19,
+      29
+    ],
     "fov": 36,
     "minDistance": 15,
     "maxDistance": 72

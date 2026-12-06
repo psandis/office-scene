@@ -14,8 +14,7 @@ export default function Building({ inspectedFloor, elevatorFloor, onElevatorArri
       {inspectedFloor === null ? (
         <>
           {floorPlans.map((floor, index) => <Floor key={floor.number} index={index} />)}
-          <StairTower side={-1} />
-          <StairTower side={1} />
+          <StairTower />
           <Elevator floor={elevatorFloor} onArrive={onElevatorArrive} />
           <Roof />
         </>
@@ -23,7 +22,7 @@ export default function Building({ inspectedFloor, elevatorFloor, onElevatorArri
         <group position={[0, -inspectedFloor * floorHeight, 0]}>
           <Floor index={inspectedFloor} />
           <group position={[0, inspectedFloor * floorHeight, 0]}>
-            <StairSlice />
+            <StairSlice floor={inspectedFloor} />
             <ElevatorSlice />
           </group>
         </group>

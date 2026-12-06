@@ -2,6 +2,7 @@ import building from "../config/building.json";
 import floorPlans from "../config/floors.json";
 import { RoomInterior } from "./Furniture";
 import { Box, GlassBox } from "./Primitives";
+import { StairHall } from "./Stairs";
 
 function Door({ x, side, wall }) {
   const { dimensions, palette } = building;
@@ -88,12 +89,23 @@ function Entrance() {
 }
 
 export function Floor({ index }) {
-  const { dimensions, roomGrid, palette } = building;
+  const { dimensions, roomGrid, palette, stairs } = building;
   const plan = floorPlans[index];
+  const endLength = dimensions.length / 2 - stairs.innerX;
+  const endZ = dimensions.depth / 2 - stairs.halfWidth;
   return (
     <group position={[0, index * dimensions.floorHeight, 0]}>
-      <Box size={[dimensions.length, 0.22, dimensions.depth]} position={[0, 0, 0]} color={palette.slab} />
-      <Box size={[dimensions.length - 5.2, 0.045, dimensions.corridorWidth]} position={[0, 0.14, 0]} color={palette.corridor} roughness={0.94} />
+      {/* The slab, with the stairwell cut out of every floor but the ground floor */}
+      <Box size={[stairs.innerX * 2, 0.22, dimensions.depth]} position={[0, 0, 0]} color={palette.slab} />
+      {[-1, 1].map((side) => (
+        <group key={side}>
+          {[-1, 1].map((z) => (
+            <Box key={z} size={[endLength, 0.22, endZ]} position={[side * (stairs.innerX + endLength / 2), 0, z * (stairs.halfWidth + endZ / 2)]} color={palette.slab} />
+          ))}
+          {index === 0 && <Box size={[endLength, 0.22, stairs.halfWidth * 2]} position={[side * (stairs.innerX + endLength / 2), 0, 0]} color={palette.slab} />}
+        </group>
+      ))}
+      <Box size={[stairs.innerX * 2, 0.045, dimensions.corridorWidth]} position={[0, 0.14, 0]} color={palette.corridor} roughness={0.94} />
       <Box size={[dimensions.length - 5.2, 0.045, 5.1]} position={[0, 0.14, 4.45]} color={palette.roomFloor} />
       <Box size={[dimensions.length - 5.2, 0.045, 5.1]} position={[0, 0.14, -4.45]} color={palette.roomFloor} />
 
@@ -120,6 +132,7 @@ export function Floor({ index }) {
         </group>
       ))}
       <Core />
+      <StairHall index={index} />
       {index === 0 && <Entrance />}
       {roomGrid.centers.map((x) => (
         <group key={x}>

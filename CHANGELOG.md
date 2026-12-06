@@ -4,6 +4,11 @@ Times are the author's local time (Central European Time).
 
 ## 2026-12-06
 
+### 20:55 New stairwells at both ends
+
+- Both ends of the building have a real stairwell: a switchback stair with a landing, from the ground floor up to the top floor and back down, with a glass end wall and a slab opening on every floor
+- The stairs are plain numbers in `src/building/stairsGeometry.js`, so the drawing and the tests share them. Tests check that every step is 17 cm high with a 26 cm tread, that the flights climb exactly one floor, that one can walk from every floor to every other floor in both ends, up and down, that both ends are mirror images, and that there is head room above every tread
+
 ### 20:51 Furniture stands on the carpet
 
 - The furniture in every room was 16 cm inside the floor; it now stands on the carpet, so sofas and bookcases are no longer partly under it
