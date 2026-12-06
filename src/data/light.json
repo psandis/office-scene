@@ -1,0 +1,21 @@
+{
+  "sun": {
+    "position": [-2.8, 3.4, -3.6],
+    "color": "#fff0da",
+    "intensity": 1.6,
+    "mapSize": 2048,
+    "reach": 3.6,
+    "near": 0.5,
+    "far": 12,
+    "bias": -0.0004,
+    "normalBias": 0.02,
+    "radius": 4
+  },
+  "ground": {
+    "y": -0.04,
+    "width": 8.4,
+    "depth": 7,
+    "core": 0.22,
+    "opacity": 0.55
+  }
+}

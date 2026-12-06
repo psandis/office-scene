@@ -19,6 +19,7 @@ An interactive 3D office scene rendered in the browser. A developer character si
 - **Interactive Wall Poster** - Default Linus Torvalds quote. Change it from the laptop terminal: `poster <text>`, `poster video`, `poster reset`
 - **Cinematic Opening** - The room sways slowly behind the title while it is built, with a loading bar. Entering starts a calm flight past the window, the shelf, the puppy and the desk, with titles, and it can be skipped. Objects pop in one after another as the room is ready
 - **Post-Processing** - Bloom with luminance threshold, vignette
+- **Soft Shadows** - Low sunlight through the window makes everything in the room cast and catch shadows, and a soft patch under the room lets it rest on its backdrop
 - **Hover Glow** - Emissive glow shader on interactive objects with smooth lerp transitions
 - **Sound Design** - Typing, lamp click, robot beep, dog bark, bowl clink, and background music
 - **Office Environment** - 4m x 3m x 2.7m room with procedural carpet texture, window with glass transmission, ceiling lights, baseboards
@@ -103,7 +104,9 @@ office-scene/
 │   │   ├── IntroCamera.jsx          Moves the camera until the visitor takes over
 │   │   └── PostProcessing.jsx       Bloom + vignette
 │   └── world/
-│       ├── Atmosphere.jsx           Studio lighting from light panels, built in code
+│       ├── Atmosphere.jsx           Studio lighting from light panels, and the sun
+│       ├── GroundShadow.jsx         Soft shadow under the room
+│   ├── data/light.json              Sun, its shadow and the shadow under the room
 │       └── Particles.jsx            Floating particles
 ├── tests/                            Camera view, sound switch and the opening flight
 ├── CHANGELOG.md                      What changed, with dates and times
@@ -134,7 +137,7 @@ npm test
 
 ## Configuration
 
-The camera's opening view and limits, and the texts of the dock, are in `src/data/ui.json`. The welcome texts, the flight path and its titles are in `src/data/intro.json`. Colours and bloom are in `src/theme.js`.
+The camera's opening view and limits, and the texts of the dock, are in `src/data/ui.json`. The welcome texts, the flight path and its titles are in `src/data/intro.json`. The sun and the shadows are in `src/data/light.json`. Colours and bloom are in `src/theme.js`.
 
 ## Storage
 

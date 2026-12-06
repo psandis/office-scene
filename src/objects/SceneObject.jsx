@@ -61,6 +61,15 @@ export default function SceneObject({
         : { mass: 1, tension: 280, friction: 22 },
   })
 
+  // Everything in the room casts and catches shadows, except invisible helper shapes
+  useEffect(() => {
+    groupRef.current?.traverse((child) => {
+      if (!child.isMesh || child.visible === false) return
+      child.castShadow = true
+      child.receiveShadow = true
+    })
+  }, [])
+
   // Clone materials so each object owns its own, then store originals
   useEffect(() => {
     if (!groupRef.current || !interactive || noGlow) return

@@ -24,7 +24,7 @@ export default function App() {
   return (
     <>
       <Leva hidden={!debug || !introComplete || isMobile} collapsed />
-      <Canvas flat>
+      <Canvas flat shadows="percentage">
         <Experience />
       </Canvas>
       <IntroOverlay />

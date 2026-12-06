@@ -4,6 +4,12 @@ Times are the author's local time (Central European Time).
 
 ## 2026-12-06
 
+### 14:16 Shadows
+
+- Low sunlight through the window makes the desk, chair, character, puppy, shelf and everything else cast and catch soft shadows; until now the room had none and looked flat
+- A soft patch under the room fades out in every direction, so the room rests on its backdrop
+- The sun and the shadows are set in `src/data/light.json`, and tests check that the sun comes in through the window wall and that the shadow map covers the whole room
+
 ### 14:04 A new opening
 
 - The room sways slowly behind the title while it loads, with a loading bar instead of the default one
