@@ -73,7 +73,14 @@ function Core({ index, openLiftLobby }) {
   const wallY = dimensions.wallHeight / 2 + 0.16;
   return (
     <group>
-      {index > 0 && <Box size={[4.8, dimensions.wallHeight, 0.12]} position={[0, wallY, -dimensions.corridorWidth / 2]} color={palette.wall} />}
+      {index > 0 && (
+        <group position={[0, wallY, -dimensions.corridorWidth / 2]}>
+          <GlassBox size={[4.8, dimensions.wallHeight, 0.075]} position={[0, 0, 0]} color={palette.clearGlass} opacity={0.26} />
+          <Box size={[4.8, 0.08, 0.11]} position={[0, -dimensions.wallHeight / 2 + 0.04, 0]} color={palette.frame} metalness={0.62} />
+          <Box size={[4.8, 0.08, 0.11]} position={[0, dimensions.wallHeight / 2 - 0.04, 0]} color={palette.frame} metalness={0.62} />
+          {[-2.4, 0, 2.4].map((x) => <Box key={x} size={[0.065, dimensions.wallHeight, 0.11]} position={[x, 0, 0]} color={palette.frame} metalness={0.62} />)}
+        </group>
+      )}
       {index > 0 && <Box size={[0.12, dimensions.wallHeight, 4.35]} position={[-2.4, wallY, -3.45]} color={palette.wall} />}
       {index > 0 && <Box size={[0.12, dimensions.wallHeight, 4.35]} position={[2.4, wallY, -3.45]} color={palette.wall} />}
       {/* The rooms beside the lift reach the glass of the shaft; the lobby wall runs from the shaft to the next room */}
