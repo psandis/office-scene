@@ -6,6 +6,7 @@ import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 import { Box, GlassBox } from "./Primitives";
 import { StairHall } from "./Stairs";
+import { facadePanes, facadePosts, glassBottom, glassTop } from "../facade";
 
 function Door({ x, side, wall }) {
   const { dimensions, palette } = building;
@@ -67,7 +68,7 @@ function CorridorWall({ room, x, side }) {
 
 const dimensions = building.dimensions;
 
-function Core({ index }) {
+function Core({ index, openLiftLobby }) {
   const { dimensions, elevator, palette } = building;
   const wallY = dimensions.wallHeight / 2 + 0.16;
   return (
@@ -78,11 +79,40 @@ function Core({ index }) {
       {/* The rooms beside the lift reach the glass of the shaft; the lobby wall runs from the shaft to the next room */}
       {[-1, 1].map((side) => (
         <group key={side}>
-          {index > 0 && <Box size={[3.35, dimensions.wallHeight, 0.12]} position={[side * 3.125, wallY, dimensions.corridorWidth / 2]} color={palette.wall} />}
-          <Box size={[0.12, dimensions.wallHeight, dimensions.depth / 2 - (elevator.z + 1.55)]} position={[side * 1.45, dimensions.wallHeight / 2 + 0.16, (elevator.z + 1.55 + dimensions.depth / 2) / 2]} color={palette.wall} />
+          {index > 0 && !(openLiftLobby && side === 1) && <Box size={[3.35, dimensions.wallHeight, 0.12]} position={[side * 3.125, wallY, dimensions.corridorWidth / 2]} color={palette.wall} />}
+          {index > 0 && <Box size={[0.12, dimensions.wallHeight, dimensions.depth / 2 - (elevator.z + 1.55)]} position={[side * 1.45, dimensions.wallHeight / 2 + 0.16, (elevator.z + 1.55 + dimensions.depth / 2) / 2]} color={palette.wall} />}
         </group>
       ))}
       <Box size={[2.25, 0.03, 1.05]} position={[0, 0.18, 1.86]} color="#78909a" roughness={0.95} />
+    </group>
+  );
+}
+
+// The outside walls: glass from corner to corner and from floor to ceiling, framed by rails and posts.
+function Facade({ index }) {
+  const { palette } = building;
+  const height = glassTop - glassBottom;
+  const middle = (glassTop + glassBottom) / 2;
+  return (
+    <group>
+      {facadePanes(index).map((pane) => {
+        const length = pane.to - pane.from;
+        const center = (pane.from + pane.to) / 2;
+        const inward = -Math.sign(pane.fixed) * 0.04;
+        const alongX = pane.axis === "x";
+        const place = (offset, y) => (alongX ? [center, y, pane.fixed + offset] : [pane.fixed + offset, y, center]);
+        const size = (thickness, tall) => (alongX ? [length, tall, thickness] : [thickness, tall, length]);
+        return (
+          <group key={`${pane.side}${pane.from}`}>
+            <GlassBox size={size(0.08, height)} position={place(inward, middle)} color={palette.facadeGlass} opacity={0.4} roughness={0.05} />
+            <Box size={size(0.14, 0.1)} position={place(inward, glassBottom + 0.05)} color={palette.frame} metalness={0.6} />
+            <Box size={size(0.14, 0.1)} position={place(inward, glassTop - 0.05)} color={palette.frame} metalness={0.6} />
+          </group>
+        );
+      })}
+      {facadePosts(index).map(([x, z]) => (
+        <Box key={`${x}/${z}`} size={[0.12, height, 0.12]} position={[x - Math.sign(x) * 0.03, middle, z - Math.sign(z) * 0.03]} color="#5c696f" metalness={0.55} />
+      ))}
     </group>
   );
 }
@@ -101,8 +131,7 @@ function DoorLeaf({ doorRef, x }) {
   );
 }
 
-// Two large glass doors that slide apart for anyone who comes near and close again, a podium level with the lobby floor, and a
-// ramp up to it from the path.
+// Two large glass doors that slide apart for anyone who comes near and close again, level with the path outside.
 function Entrance() {
   const { palette } = building;
   const left = useRef();
@@ -122,11 +151,6 @@ function Entrance() {
   const z = -dimensions.depth / 2;
   return (
     <group>
-      <Box size={[4.4, 0.2, 2.2]} position={[0, 0.0625, z - 1.1]} color="#c9ccc8" />
-      <mesh position={[0, -0.046, z - 3.7]} rotation={[-0.1055, 0, 0]} castShadow receiveShadow>
-        <boxGeometry args={[3.4, 0.1, 3.02]} />
-        <meshStandardMaterial color="#c9ccc8" roughness={0.9} />
-      </mesh>
       <Box size={[4.8, 0.12, 2.8]} position={[0, 3.05, z - 1.3]} color="#4b585e" metalness={0.5} />
       {[-2.15, 2.15].map((x) => <Box key={x} size={[0.12, 3, 0.12]} position={[x, 1.55, z - 2.55]} color="#4b585e" metalness={0.6} />)}
       <Box size={[3.2, 0.3, 0.14]} position={[0, 2.75, z - 0.05]} color={palette.frame} metalness={0.6} />
@@ -171,26 +195,29 @@ export function Floor({ index }) {
           {index === 0 && <Box size={[endLength, 0.22, stairs.halfWidth * 2]} position={[side * (stairs.innerX + endLength / 2), 0, 0]} color={palette.slab} />}
         </group>
       ))}
-      <Box size={[stairs.innerX * 2, 0.045, dimensions.corridorWidth]} position={[0, 0.14, 0]} color={palette.corridor} roughness={0.94} />
-      <Box size={[dimensions.length, 0.045, 5.1]} position={[0, 0.14, 4.45]} color={palette.roomFloor} />
+      {index === 0 ? (
+        <group>
+          {[-1, 1].map((side) => (
+            <Box key={side} size={[stairs.innerX - 9, 0.045, dimensions.corridorWidth]} position={[side * (9 + stairs.innerX) / 2, 0.14, 0]} color={palette.corridor} roughness={0.94} />
+          ))}
+          <Box size={[18, 0.045, 3.8]} position={[0, 0.14, 0]} color={palette.roomFloor} />
+        </group>
+      ) : (
+        <Box size={[stairs.innerX * 2, 0.045, dimensions.corridorWidth]} position={[0, 0.14, 0]} color={palette.corridor} roughness={0.94} />
+      )}
+      {index === 0 ? (
+        <Box size={[dimensions.length, 0.045, 5.1]} position={[0, 0.14, 4.45]} color={palette.roomFloor} />
+      ) : (
+        <group>
+          {[-1, 1].map((side) => (
+            <Box key={side} size={[dimensions.length / 2 - liftX, 0.045, 5.1]} position={[side * (dimensions.length / 2 + liftX) / 2, 0.14, 4.45]} color={palette.roomFloor} />
+          ))}
+          <Box size={[liftX * 2, 0.045, dimensions.depth / 2 - liftZ1]} position={[0, 0.14, (liftZ1 + dimensions.depth / 2) / 2]} color={palette.roomFloor} />
+        </group>
+      )}
       <Box size={[dimensions.length, 0.045, 5.1]} position={[0, 0.14, -4.45]} color={palette.roomFloor} />
 
-      <Box size={[dimensions.length, 0.68, 0.18]} position={[0, 0.5, dimensions.depth / 2]} color="#d7d1c6" />
-      <Box size={[dimensions.length, 0.48, 0.18]} position={[0, 3, dimensions.depth / 2]} color="#ded9d0" />
-      <GlassBox size={[dimensions.length - 0.5, 1.95, 0.08]} position={[0, 1.73, dimensions.depth / 2 - 0.04]} color={palette.facadeGlass} opacity={0.4} roughness={0.05} />
-      {index === 0 ? (
-        [-1, 1].map((side) => (
-          <GlassBox key={side} size={[dimensions.length / 2 - 0.25 - 1.45, 2.6, 0.08]} position={[side * (1.45 + (dimensions.length / 2 - 0.25 - 1.45) / 2), 1.5, -dimensions.depth / 2 + 0.04]} color={palette.facadeGlass} opacity={0.4} roughness={0.05} />
-        ))
-      ) : (
-        <GlassBox size={[dimensions.length - 0.5, 2.6, 0.08]} position={[0, 1.5, -dimensions.depth / 2 + 0.04]} color={palette.facadeGlass} opacity={0.4} roughness={0.05} />
-      )}
-      {[-1, 1].flatMap((side) => [-1, 1].map((z) => (
-        <GlassBox key={`${side}${z}`} size={[0.08, 2.6, dimensions.depth / 2 - stairs.halfWidth - 0.1]} position={[side * (dimensions.length / 2 - 0.04), 1.5, z * (stairs.halfWidth + 0.1 + (dimensions.depth / 2 - stairs.halfWidth - 0.1) / 2)]} color={palette.facadeGlass} opacity={0.4} roughness={0.05} />
-      )))}
-      {Array.from({ length: 10 }, (_, i) => <Box key={i} size={[0.09, 2.35, 0.16]} position={[-15.3 + i * 3.4, 1.7, dimensions.depth / 2]} color="#68767d" metalness={0.58} />)}
-      <Box size={[dimensions.length, 0.42, 0.16]} position={[0, 0.37, -dimensions.depth / 2]} color={palette.wallEdge} />
-      {Array.from({ length: 10 }, (_, i) => <Box key={i} size={[0.12, dimensions.wallHeight, 0.2]} position={[-15.3 + i * 3.4, dimensions.wallHeight / 2 + 0.16, -dimensions.depth / 2]} color="#6e797e" metalness={0.42} />)}
+      <Facade index={index} />
 
       {roomGrid.dividerXs.map((x) => (
         <group key={x}>
@@ -223,7 +250,7 @@ export function Floor({ index }) {
           </group>
         );
       })}
-      <Core index={index} />
+      <Core index={index} openLiftLobby={plan.openLiftLobby} />
       {index === 0 && <ReceptionDesk />}
       <StairHall index={index} />
       {index === 0 && <Entrance />}

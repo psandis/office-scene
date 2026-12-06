@@ -7,10 +7,13 @@ import { StairSlice, StairTower } from "./scene/Stairs";
 
 export default function Building({ inspectedFloor, elevatorFloor, onElevatorArrive }) {
   const { floorHeight } = building.dimensions;
+  // The building is lowered so that its ground floor is level with the path to the door.
+  const drop = building.site.floorDrop;
 
   return (
     <group position={[0, 0.16, 0]}>
       <Site />
+      <group position={[0, -drop, 0]}>
       {inspectedFloor === null ? (
         <>
           {floorPlans.map((floor, index) => <Floor key={floor.number} index={index} />)}
@@ -27,6 +30,7 @@ export default function Building({ inspectedFloor, elevatorFloor, onElevatorArri
           </group>
         </group>
       )}
+      </group>
     </group>
   );
 }

@@ -4,6 +4,14 @@ Times are the author's local time (Central European Time).
 
 ## 2026-12-06
 
+### 21:31 One unbroken glass wall, a lift door that works, people who pause, a better WC
+
+- The outside walls were rebuilt as one curtain of glass from corner to corner and from floor to ceiling on all four sides, with only the entrance as a gap. The old pieces differed in height and stopped short of the corners. Tests check that every side is covered with no gap, that the glass is as high as the walls, and that every corner has a post
+- The lift floor no longer flickers: its floor lies a few millimetres above the carpet, and the carpet has an opening for the shaft on every floor above the ground
+- The glass no longer uses the costly see-through pass that made shelves and sofas behind it shimmer
+- The people walk at the pace of their steps, pause at the ends and turn smoothly instead of sliding; tests check their pace and pauses
+- On floors 2 and 3 the WC is a small room with three stalls and washbasins and a door straight from the corridor, with a lounge by the lift beside it
+
 ### 21:20 An open lobby, a reception in the middle and people who walk in
 
 - The ground floor is one open lobby with the reception in the middle, a wide counter facing the entrance with the clerk behind it. The walled rooms that stood in the middle are gone

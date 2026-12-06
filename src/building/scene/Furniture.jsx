@@ -3,6 +3,7 @@ import { useMemo } from "react";
 import peopleConfig from "../config/people.json";
 import { Box } from "./Primitives";
 import { Person } from "./People";
+import { PLANT, RECEPTION, SOFA, TABLE, seatingPlan } from "../lobby";
 
 const FURNITURE_SCALE = 0.2;
 // The carpet of a room lies 0.1625 above its floor group; the furniture stands on it, not in it.
@@ -82,32 +83,29 @@ function Storage({ z }) {
 
 // The reception in the middle of the lobby: a wide counter facing the entrance, with the clerk behind it.
 export function ReceptionDesk() {
+  const { counter, clerk, z, plantsX } = RECEPTION;
   return (
     <group position={[0, CARPET_TOP, 0]}>
-      <Box size={[3.6, 1.02, 0.8]} position={[0, 0.51, -4.1]} color="#a98763" />
-      <Box size={[3.8, 0.06, 0.95]} position={[0, 1.05, -4.1]} color="#e9e4da" />
-      <FurnitureModel file="computerScreen" position={[-0.6, 1.08, -4.0]} rotation={0} scale={0.7} />
-      <Box size={[0.9, 0.04, 0.5]} position={[0.7, 1.1, -4.05]} color="#2b3a42" />
-      <Person modelFile={peopleConfig.model} scale={peopleConfig.scale} config={{ from: [0, 0, -3.35], rotation: Math.PI, action: "idle", accent: "#2f5b6e" }} />
-      <Plant position={[-2.4, 0, -4.1]} />
-      <Plant position={[2.4, 0, -4.1]} />
+      <Box size={[counter.width - 0.2, 1.02, counter.depth - 0.15]} position={[0, 0.51, z]} color="#a98763" />
+      <Box size={[counter.width, 0.06, counter.depth]} position={[0, 1.05, z]} color="#e9e4da" />
+      <FurnitureModel file="computerScreen" position={[-0.6, 1.08, z + 0.1]} rotation={0} scale={0.7} />
+      <Box size={[0.9, 0.04, 0.5]} position={[0.7, 1.1, z + 0.05]} color="#2b3a42" />
+      <Person modelFile={peopleConfig.model} scale={peopleConfig.scale} config={{ from: [clerk.x, 0, clerk.z], rotation: Math.PI, action: "idle", accent: "#2f5b6e" }} />
+      <Plant position={[-plantsX, 0, z]} />
+      <Plant position={[plantsX, 0, z]} />
     </group>
   );
 }
 
 // Waiting places in a large open hall: two sofas facing a table in a wide room, one in a narrow one. The row
 // stays toward the facade, so the way from the door to the corridor is free.
-function Seating({ z, width }) {
-  const toward = Math.sign(z);
-  const wide = width >= 6;
-  const row = z + toward * 1.5;
-  const offsets = wide ? [-width / 4, width / 4] : [0];
+function Seating({ z, width, bias }) {
+  const plan = seatingPlan(z, width, bias);
   return (
     <group>
-      {offsets.map((x) => <FurnitureModel key={x} file="loungeSofa" position={[x, 0, row]} rotation={toward > 0 ? 0 : Math.PI} scale={1.1} />)}
-      <FurnitureModel file="tableRound" position={[0, 0, row - toward * 1.5]} scale={0.6} />
-      <Plant position={[-width / 2 + 0.5, 0, row + toward * 0.6]} />
-      {wide && <Plant position={[width / 2 - 0.5, 0, row + toward * 0.6]} />}
+      {plan.sofas.map((p, i) => <FurnitureModel key={i} file="loungeSofa" position={[p.x, 0, p.z]} rotation={plan.toward > 0 ? 0 : Math.PI} scale={SOFA.scale} />)}
+      <FurnitureModel file="tableRound" position={[plan.table.x, 0, plan.table.z]} scale={TABLE.scale} />
+      {plan.plants.map((p, i) => <Plant key={i} position={[p.x, 0, p.z]} />)}
     </group>
   );
 }
@@ -138,17 +136,22 @@ function WorkRoom({ z }) {
   );
 }
 
-// Toilets against the far wall and washbasins along the side wall; far is the facade side of the room.
+// A WC: three stalls against the facade-side wall, each with its own partitions, and washbasins with mirrors on the
+// side wall by the door. The toilets face the corridor.
 function Wc({ z }) {
   const toward = Math.sign(z);
   const back = z + toward * 2.35;
+  const facing = toward > 0 ? 0 : Math.PI;
   return (
     <group>
-      {[-0.9, 0.2].map((x) => <FurnitureModel key={x} file="toilet" position={[x, 0, back]} rotation={toward > 0 ? 0 : Math.PI} scale={0.75} />)}
-      {[-0.6, 0.55].map((dz) => (
-        <group key={dz}>
-          <FurnitureModel file="bathroomSink" position={[-1.6, 0, z - toward * (0.7 + dz)]} rotation={-Math.PI / 2} scale={0.8} />
-          <FurnitureModel file="bathroomMirror" position={[-1.9, 1.1, z - toward * (0.7 + dz)]} rotation={-Math.PI / 2} scale={0.8} />
+      {[-1.2, 0, 1.2].map((x) => <FurnitureModel key={x} file="toilet" position={[x, 0, back - toward * 0.1]} rotation={facing} scale={0.75} />)}
+      {[-1.8, -0.6, 0.6, 1.8].map((x) => (
+        <Box key={x} size={[0.05, 1.9, 1.35]} position={[x, 0.95, back - toward * 0.55]} color="#d8d2c8" />
+      ))}
+      {[1.0, 1.9].map((d) => (
+        <group key={d}>
+          <FurnitureModel file="bathroomSink" position={[-1.7, 0, z - toward * d]} rotation={-Math.PI / 2} scale={0.8} />
+          <FurnitureModel file="bathroomMirror" position={[-1.96, 1.1, z - toward * d]} rotation={-Math.PI / 2} scale={0.8} />
         </group>
       ))}
     </group>
@@ -159,7 +162,7 @@ export function RoomInterior({ room, x, side, width = 4 }) {
   const z = side * 4.05;
   const layouts = {
     meeting: <MeetingRoom z={z} />,
-    lobby: <Seating z={z} width={width} />,
+    lobby: <Seating z={z} width={width} bias={Math.sign(x)} />,
     lounge: <Lounge z={z} />,
     storage: <Storage z={z} />,
     kitchen: <Kitchen z={z} />,

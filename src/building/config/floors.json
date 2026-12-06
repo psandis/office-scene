@@ -129,46 +129,108 @@
       {
         "name": "Tiimi A",
         "type": "work",
-        "wall": "solid"
+        "wall": "solid",
+        "doorX": -11
       },
       {
         "name": "Hiljainen tila",
         "type": "work",
-        "wall": "tinted"
+        "wall": "tinted",
+        "doorX": -7
+      },
+      {
+        "name": "Hissiaula",
+        "type": "lounge",
+        "wall": "open"
       },
       {
         "name": "WC",
         "type": "service",
-        "wall": "solid"
+        "wall": "solid",
+        "doorX": 7
       },
       {
         "name": "Tiimi B",
         "type": "work",
-        "wall": "solid"
+        "wall": "solid",
+        "doorX": 11
       }
     ],
     "south": [
       {
         "name": "Projektihuone",
         "type": "meeting",
-        "wall": "tinted"
+        "wall": "tinted",
+        "doorX": -11
       },
       {
         "name": "Puhelinkopit",
         "type": "work",
-        "wall": "glass"
+        "wall": "glass",
+        "doorX": -7
       },
       {
         "name": "Neuvottelu",
         "type": "meeting",
-        "wall": "glass"
+        "wall": "glass",
+        "doorX": 7
       },
       {
         "name": "Keittiö",
         "type": "kitchen",
-        "wall": "solid"
+        "wall": "solid",
+        "doorX": 11
       }
-    ]
+    ],
+    "extents": {
+      "north": [
+        [
+          -17,
+          -9
+        ],
+        [
+          -9,
+          -1.45
+        ],
+        [
+          1.45,
+          5
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          9,
+          17
+        ]
+      ],
+      "south": [
+        [
+          -17,
+          -9
+        ],
+        [
+          -9,
+          -2.4
+        ],
+        [
+          2.4,
+          9
+        ],
+        [
+          9,
+          17
+        ]
+      ]
+    },
+    "dividers": {
+      "north": [
+        5
+      ],
+      "south": []
+    },
+    "openLiftLobby": true
   },
   {
     "number": 3,
@@ -178,45 +240,107 @@
       {
         "name": "Projektitiimi",
         "type": "work",
-        "wall": "tinted"
+        "wall": "tinted",
+        "doorX": -11
       },
       {
         "name": "Scrum-tila",
         "type": "meeting",
-        "wall": "glass"
+        "wall": "glass",
+        "doorX": -7
+      },
+      {
+        "name": "Hissiaula",
+        "type": "lounge",
+        "wall": "open"
       },
       {
         "name": "WC",
         "type": "service",
-        "wall": "solid"
+        "wall": "solid",
+        "doorX": 7
       },
       {
         "name": "Studio",
         "type": "work",
-        "wall": "tinted"
+        "wall": "tinted",
+        "doorX": 11
       }
     ],
     "south": [
       {
         "name": "Neuvottelu",
         "type": "meeting",
-        "wall": "glass"
+        "wall": "glass",
+        "doorX": -11
       },
       {
         "name": "Työpaja",
         "type": "meeting",
-        "wall": "glass"
+        "wall": "glass",
+        "doorX": -7
       },
       {
         "name": "Hiljainen tila",
         "type": "work",
-        "wall": "tinted"
+        "wall": "tinted",
+        "doorX": 7
       },
       {
         "name": "Lounge",
         "type": "lounge",
-        "wall": "glass"
+        "wall": "glass",
+        "doorX": 11
       }
-    ]
+    ],
+    "extents": {
+      "north": [
+        [
+          -17,
+          -9
+        ],
+        [
+          -9,
+          -1.45
+        ],
+        [
+          1.45,
+          5
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          9,
+          17
+        ]
+      ],
+      "south": [
+        [
+          -17,
+          -9
+        ],
+        [
+          -9,
+          -2.4
+        ],
+        [
+          2.4,
+          9
+        ],
+        [
+          9,
+          17
+        ]
+      ]
+    },
+    "dividers": {
+      "north": [
+        5
+      ],
+      "south": []
+    },
+    "openLiftLobby": true
   }
 ]

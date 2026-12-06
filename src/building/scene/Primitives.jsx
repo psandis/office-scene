@@ -25,12 +25,10 @@ export function GlassBox({ size, position, color = "#8fbac2", opacity = 0.3, rou
         color={color}
         transparent
         opacity={opacity}
-        transmission={0.45}
-        thickness={0.12}
         roughness={roughness}
         metalness={0.02}
         depthWrite={false}
-        side={THREE.DoubleSide}
+        side={THREE.FrontSide}
       />
     </mesh>
   );
@@ -67,7 +65,7 @@ export function GradientGlass({ size, position, storeys = 1 }) {
   return (
     <mesh position={position} castShadow={false} receiveShadow>
       <boxGeometry args={size} />
-      <meshPhysicalMaterial map={map} transparent roughness={0.06} metalness={0.05} depthWrite={false} side={THREE.DoubleSide} />
+      <meshPhysicalMaterial map={map} transparent roughness={0.06} metalness={0.05} depthWrite={false} side={THREE.FrontSide} />
     </mesh>
   );
 }

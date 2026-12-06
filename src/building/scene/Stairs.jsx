@@ -69,8 +69,6 @@ export function StairHall({ index }) {
           {[-1, 1].map((z) => (
             <Box key={z} size={[stairs.outerX - 13, dimensions.wallHeight, 0.1]} position={[side * (13 + stairs.outerX) / 2, wallY, z * (stairs.halfWidth + 0.05)]} color={palette.wall} />
           ))}
-          <GlassBox size={[0.08, 2.72, stairs.halfWidth * 2 + 0.2]} position={[side * (stairs.outerX + 0.05), 1.52, 0]} opacity={0.3} />
-          <Box size={[0.14, dimensions.wallHeight, 0.14]} position={[side * (stairs.outerX + 0.05), wallY, 0]} color={palette.frame} metalness={0.6} />
           {topFloor && <Box size={[0.05, 1, stairs.halfWidth - stairs.gap]} position={[side * (stairs.innerX + 0.03), WALK_Y + 0.5, -(stairs.halfWidth + stairs.gap) / 2]} color={palette.rail} metalness={0.7} />}
         </group>
       ))}
