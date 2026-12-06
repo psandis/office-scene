@@ -11,7 +11,9 @@ Times are the author's local time (Central European Time).
 - Moving the clock puts both straight where the new hour wants them; while time runs faster, they hurry along
 - The desk faces the room, so he sits where the legs fit. He walks in from the side, the chair is rolled out, he sits down and the chair rolls in under the desk; leaving is the same in reverse, and he never passes through the chair
 - There is a door in the right wall with a corridor behind it. The door opens as he comes near and closes after him, and he walks out through it, so he leaves the room instead of vanishing
-- His hands rest on the laptop and tap in short bursts
+- His hands lie flat on the keyboard, palms down, and tap in short bursts
+- The video plays on the wall poster from the start; the quote is still there with `poster quote`
+- The terminal no longer carries the company name
 - The robot stays on top of the bookcase when dragged
 - All the furniture is replaced by the Kenney Furniture Kit, which shares one scale, so the desk, chair, laptop and the person now fit each other: desk 77 cm, seat 45 cm, person 1.75 m. A plant and a waste bin were added
 - Where each piece stands is now in `src/data/layout.json` and the placing panel starts from it

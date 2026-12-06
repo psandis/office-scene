@@ -227,9 +227,13 @@ export default function Laptop({ scale = layout.unit, rotation, introDelay = 0, 
         } else if (cmd.startsWith('cat ') && !COMMANDS[cmd]) {
           linesRef.current.push({ color: '#f7768e', text: `cat: ${cmd.slice(4)}: No such file` })
         } else if (cmd === 'poster reset') {
+          useStore.getState().setPosterMode('video')
+          useStore.getState().setPosterText(null)
+          linesRef.current.push({ color: '#9ece6a', text: 'Poster reset to the video.' })
+        } else if (cmd === 'poster quote') {
           useStore.getState().setPosterMode('default')
           useStore.getState().setPosterText(null)
-          linesRef.current.push({ color: '#9ece6a', text: 'Poster reset to default.' })
+          linesRef.current.push({ color: '#9ece6a', text: 'Poster mode: quote' })
         } else if (cmd === 'poster video') {
           useStore.getState().setPosterMode('video')
           useStore.getState().setPosterText(null)
@@ -241,13 +245,14 @@ export default function Laptop({ scale = layout.unit, rotation, introDelay = 0, 
             useStore.getState().setPosterText(text)
             linesRef.current.push({ color: '#9ece6a', text: `Poster updated: "${text}"` })
           } else {
-            linesRef.current.push({ color: '#f7768e', text: 'Usage: poster <text|video|reset>' })
+            linesRef.current.push({ color: '#f7768e', text: 'Usage: poster <text|video|quote|reset>' })
           }
         } else if (cmd === 'poster') {
-          linesRef.current.push({ color: '#bb9af7', text: 'Usage: poster <text|video|reset>' })
+          linesRef.current.push({ color: '#bb9af7', text: 'Usage: poster <text|video|quote|reset>' })
           linesRef.current.push({ color: '#565f89', text: 'poster <text>  — custom text (max 80 chars)' })
           linesRef.current.push({ color: '#565f89', text: 'poster video   — animated display' })
-          linesRef.current.push({ color: '#565f89', text: 'poster reset   — back to default' })
+          linesRef.current.push({ color: '#565f89', text: 'poster quote   — the quote' })
+          linesRef.current.push({ color: '#565f89', text: 'poster reset   — back to the video' })
         } else if (COMMANDS[cmd]) {
           linesRef.current.push(...COMMANDS[cmd])
         } else if (cmd) {

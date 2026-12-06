@@ -23,7 +23,7 @@ const useStore = create((set) => ({
   toggleAudio: () => set((state) => ({ audioEnabled: !state.audioEnabled })),
 
   // Poster
-  posterMode: 'default',
+  posterMode: 'video',
   posterText: null,
   setPosterMode: (mode) => set({ posterMode: mode }),
   setPosterText: (text) => set({ posterText: text }),

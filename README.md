@@ -16,7 +16,7 @@ An interactive 3D office scene rendered in the browser. A developer character si
 - **Shiba** - A dog that trots at the developer's heel while he walks, lies down by the bowl while he works, and barks when clicked
 - **Draggable Android Bot** - Grab and slide the robot figurine along the shelf. Plays robot sound and shows animated tone indicators
 - **Desk Lamp** - Click for a lamp click sound effect
-- **Interactive Wall Poster** - Default Linus Torvalds quote. Change it from the laptop terminal: `poster <text>`, `poster video`, `poster reset`
+- **Interactive Wall Poster** - A video plays on the wall by default. Change it from the laptop terminal: `poster <text>`, `poster quote` (a Linus Torvalds quote), `poster video`, `poster reset`
 - **Cinematic Opening** - The room sways slowly behind the title while it is built, with a loading bar. Entering starts a calm flight past the window, the shelf, the puppy and the desk, with titles, and it can be skipped. Objects pop in one after another as the room is ready
 - **Post-Processing** - Bloom with luminance threshold, vignette
 - **Time of Day** - A clock drives a whole day in six minutes: the sun crosses the sky behind the window, casting moving shadows, the moon and stars take over at night, and the ceiling lights come on for the working day. The time panel pauses, speeds up or jumps to any hour
