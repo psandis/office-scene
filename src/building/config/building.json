@@ -3,7 +3,7 @@
     "length": 34,
     "depth": 14,
     "floorHeight": 3.4,
-    "floorCount": 4,
+    "floorCount": 3,
     "wallHeight": 3.08,
     "corridorWidth": 2.5
   },
@@ -16,20 +16,54 @@
     ],
     "width": 4,
     "dividerXs": [
-      -13,
       -9,
-      -5,
-      5,
-      9,
-      13
-    ]
+      9
+    ],
+    "extents": {
+      "north": [
+        [
+          -17,
+          -9
+        ],
+        [
+          -9,
+          -1.45
+        ],
+        [
+          1.45,
+          9
+        ],
+        [
+          9,
+          17
+        ]
+      ],
+      "south": [
+        [
+          -17,
+          -9
+        ],
+        [
+          -9,
+          -2.4
+        ],
+        [
+          2.4,
+          9
+        ],
+        [
+          9,
+          17
+        ]
+      ]
+    }
   },
   "elevator": {
     "x": 0,
     "z": 2.95,
     "width": 2.42,
     "depth": 2.72,
-    "baseY": 0.14,
+    "baseY": 0.0825,
     "travelSpeed": 2.4,
     "doorSpeed": 4.5,
     "doorOpenOffset": 0.43,
@@ -91,6 +125,7 @@
     "wood": "#9b6747",
     "stair": "#aeb7bd",
     "rail": "#4a545a",
-    "frame": "#536168"
+    "frame": "#536168",
+    "facadeGlass": "#6f98a1"
   }
 }

@@ -1,6 +1,8 @@
 import { useGLTF } from "@react-three/drei";
 import { useMemo } from "react";
+import peopleConfig from "../config/people.json";
 import { Box } from "./Primitives";
+import { Person } from "./People";
 
 const FURNITURE_SCALE = 0.2;
 // The carpet of a room lies 0.1625 above its floor group; the furniture stands on it, not in it.
@@ -78,6 +80,36 @@ function Storage({ z }) {
   );
 }
 
+// A counter with a clerk behind it, facing the entrance; visitors come in from the side of the facade.
+function Reception({ z }) {
+  const away = Math.sign(z);
+  const facing = away > 0 ? 0 : Math.PI;
+  return (
+    <group>
+      <Box size={[2.6, 1.02, 0.72]} position={[0.9, 0.51, z + away * 0.25]} color="#a98763" />
+      <Box size={[2.8, 0.06, 0.86]} position={[0.9, 1.05, z + away * 0.25]} color="#e9e4da" />
+      <FurnitureModel file="computerScreen" position={[0.5, 1.08, z + away * 0.2]} rotation={facing + Math.PI} scale={0.7} />
+      <Person modelFile={peopleConfig.model} scale={peopleConfig.scale} config={{ from: [0.9, 0, z - away * 0.65], rotation: facing, action: "idle", accent: "#2f5b6e" }} />
+      <FurnitureModel file="loungeSofa" position={[-1.6, 0, z + away * 1.6]} rotation={facing + Math.PI} scale={1} />
+      <Plant position={[3.0, 0, z + away * 1.9]} />
+    </group>
+  );
+}
+
+// Waiting and meeting places in a large open hall.
+function Seating({ z }) {
+  const toward = Math.sign(z);
+  return (
+    <group>
+      <FurnitureModel file="loungeSofa" position={[-1.6, 0, z]} rotation={toward > 0 ? 0 : Math.PI} scale={1.15} />
+      <FurnitureModel file="loungeSofa" position={[1.6, 0, z]} rotation={toward > 0 ? 0 : Math.PI} scale={1.15} />
+      <FurnitureModel file="tableRound" position={[0, 0, z - toward * 1.5]} scale={0.6} />
+      <Plant position={[-2.6, 0, z + toward * 1.7]} />
+      <Plant position={[2.6, 0, z + toward * 1.7]} />
+    </group>
+  );
+}
+
 function Kitchen({ z }) {
   const back = z + (z > 0 ? 1.65 : -1.65);
   return (
@@ -104,10 +136,30 @@ function WorkRoom({ z }) {
   );
 }
 
+// A WC on the left and a room of shelves on the right, in the middle of the ground floor opposite the lift.
+export function ServiceRooms() {
+  return (
+    <group position={[0, CARPET_TOP, 0]}>
+      {[-1.85, -0.85].map((x) => <FurnitureModel key={x} file="toilet" position={[x, 0, -5.15]} rotation={Math.PI} scale={0.75} />)}
+      {[-2.4, -3.35].map((z) => (
+        <group key={z}>
+          <FurnitureModel file="bathroomSink" position={[-2.05, 0, z]} rotation={-Math.PI / 2} scale={0.8} />
+          <FurnitureModel file="bathroomMirror" position={[-2.3, 1.1, z]} rotation={-Math.PI / 2} scale={0.8} />
+        </group>
+      ))}
+      {[0.65, 1.55].map((x) => <FurnitureModel key={x} file="bookcaseOpen" position={[x, 0, -5.3]} rotation={Math.PI} scale={0.8} />)}
+      {[-2.2, -3.1, -4.0].map((z) => <FurnitureModel key={z} file="bookcaseOpen" position={[2.1, 0, z]} rotation={Math.PI / 2} scale={0.8} />)}
+      <FurnitureModel file="cardboardBoxClosed" position={[1.0, 0, -2.2]} scale={0.8} />
+      <FurnitureModel file="cardboardBoxClosed" position={[1.45, 0, -2.45]} rotation={0.4} scale={0.7} />
+    </group>
+  );
+}
+
 export function RoomInterior({ room, x, side }) {
   const z = side * 4.05;
   const layouts = {
     meeting: <MeetingRoom z={z} />,
+    lobby: room.role === "reception" ? <Reception z={z} /> : <Seating z={z} />,
     lounge: <Lounge z={z} />,
     storage: <Storage z={z} />,
     kitchen: <Kitchen z={z} />,
@@ -119,5 +171,5 @@ export function RoomInterior({ room, x, side }) {
 
 [
   "bookcaseOpen", "chairDesk", "computerScreen", "desk", "kitchenCoffeeMachine",
-  "loungeSofa", "pottedPlant", "tableRound", "trashcan",
+  "loungeSofa", "pottedPlant", "tableRound", "trashcan", "toilet", "bathroomSink", "bathroomMirror", "cardboardBoxClosed",
 ].forEach((file) => useGLTF.preload(`${import.meta.env.BASE_URL}models/building/kenney/${file}.glb`));

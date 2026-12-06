@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { clone as cloneSkeleton } from "three/examples/jsm/utils/SkeletonUtils.js";
 import peopleConfig from "../config/people.json";
 
-function Person({ modelFile, scale, config }) {
+export function Person({ modelFile, scale, config }) {
   const group = useRef();
   const { scene, animations } = useGLTF(`${import.meta.env.BASE_URL}models/${modelFile}.glb`);
   const model = useMemo(() => {

@@ -8,7 +8,7 @@ An interactive 3D office scene rendered in the browser. A developer character si
 
 ## Live Features
 
-- **Office Building** - The site opens on a four-storey office building with a central lift, escape stairs at both ends and rooms on both sides of a long corridor. Look at the whole building or one floor, and send the lift between floors. The earlier single room, with its developer, dog and time of day, is kept in the source to be moved into the building's rooms
+- **Office Building** - The site opens on a three-storey office building with a central lift, escape stairs at both ends and rooms on both sides of a long corridor. Look at the whole building or one floor, and send the lift between floors. The earlier single room, with its developer, dog and time of day, is kept in the source to be moved into the building's rooms
 - **Dock** - Sound switch (silences the music and every effect) and a button that returns the camera to its opening view
 
 - **Interactive Terminal** - Click the laptop to zoom in and type commands. Supports ls, cat, whoami, neofetch, echo, clear, and poster commands that change the wall art in real time

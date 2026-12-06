@@ -4,7 +4,7 @@ import * as THREE from "three";
 import building from "../config/building.json";
 import floors from "../config/floors.json";
 import { elevatorTargetY } from "../elevatorMotion";
-import { Box, GlassBox } from "./Primitives";
+import { Box, GlassBox, GradientGlass } from "./Primitives";
 
 function GlassDoor({ doorRef, x }) {
   const { palette } = building;
@@ -67,16 +67,19 @@ export function Elevator({ floor, onArrive }) {
 
   return (
     <group position={[elevator.x, 0, elevator.z]}>
-      <Box size={[0.14, shaftHeight, 3.1]} position={[-1.32, shaftCenterY, 0]} color="#737d83" metalness={0.42} />
-      <Box size={[0.14, shaftHeight, 3.1]} position={[1.32, shaftCenterY, 0]} color="#737d83" metalness={0.42} />
-      <Box size={[2.78, shaftHeight, 0.14]} position={[0, shaftCenterY, 1.52]} color="#737d83" metalness={0.42} />
+      <GradientGlass size={[0.08, shaftHeight, 3.1]} position={[-1.32, shaftCenterY, 0]} storeys={dimensions.floorCount} />
+      <GradientGlass size={[0.08, shaftHeight, 3.1]} position={[1.32, shaftCenterY, 0]} storeys={dimensions.floorCount} />
+      <GradientGlass size={[2.78, shaftHeight, 0.08]} position={[0, shaftCenterY, 1.52]} storeys={dimensions.floorCount} />
+      {[[-1.32, -1.55], [1.32, -1.55], [-1.32, 1.52], [1.32, 1.52]].map(([x, z]) => (
+        <Box key={`${x}${z}`} size={[0.12, shaftHeight, 0.12]} position={[x, shaftCenterY, z]} color="#4a545a" metalness={0.6} />
+      ))}
 
       <group ref={cabin} position={[0, elevator.baseY, 0]}>
         <Box size={[elevator.width, 0.16, elevator.depth]} position={[0, 0, 0]} color="#434d53" metalness={0.62} />
         <Box size={[elevator.width, 0.13, elevator.depth]} position={[0, 2.78, 0]} color="#dfe4e5" metalness={0.28} />
-        <Box size={[0.1, 2.7, elevator.depth]} position={[-1.16, 1.4, 0]} color="#aeb8bb" metalness={0.72} roughness={0.25} />
-        <Box size={[0.1, 2.7, elevator.depth]} position={[1.16, 1.4, 0]} color="#aeb8bb" metalness={0.72} roughness={0.25} />
-        <Box size={[elevator.width, 2.7, 0.1]} position={[0, 1.4, 1.31]} color="#aeb8bb" metalness={0.72} roughness={0.25} />
+        <GradientGlass size={[0.06, 2.7, elevator.depth]} position={[-1.16, 1.4, 0]} />
+        <GradientGlass size={[0.06, 2.7, elevator.depth]} position={[1.16, 1.4, 0]} />
+        <GradientGlass size={[elevator.width, 2.7, 0.06]} position={[0, 1.4, 1.31]} />
         <GlassDoor doorRef={leftDoor} x={-0.56} />
         <GlassDoor doorRef={rightDoor} x={0.56} />
         <pointLight position={[0, 2.5, 0]} intensity={1.4} distance={5} color="#fff4d4" />

@@ -9,7 +9,7 @@ import {
 } from "../../src/building/buildingData";
 
 describe("office building plan", () => {
-  it("defines four complete floors", () => {
+  it("defines three complete floors", () => {
     expect(floors).toHaveLength(FLOOR_COUNT);
     for (const floor of floors) {
       expect(floor.north).toHaveLength(4);

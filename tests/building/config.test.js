@@ -10,7 +10,7 @@ describe("config-driven building", () => {
       expect(floor.north).toHaveLength(building.roomGrid.centers.length);
       expect(floor.south).toHaveLength(building.roomGrid.centers.length);
       for (const room of [...floor.north, ...floor.south]) {
-        expect(["solid", "glass", "tinted"]).toContain(room.wall);
+        expect(["solid", "glass", "tinted", "open"]).toContain(room.wall);
         expect(room.name).toBeTruthy();
         expect(room.type).toBeTruthy();
       }

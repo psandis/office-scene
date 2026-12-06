@@ -17,7 +17,7 @@
 .bld-heading span, .bld-card span { color: #8fa0a9; font-size: 0.86rem; }
 .bld-heading strong { font-size: 1rem; }
 
-.bld-tabs { display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); gap: 6px; }
+.bld-tabs { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 6px; }
 
 .bld-tabs button,
 .bld-buttons button {

@@ -4,6 +4,17 @@ Times are the author's local time (Central European Time).
 
 ## 2026-12-06
 
+### 21:08 Three floors, rooms to the ends, a real ground floor and a lift in glass
+
+- The building has three floors, as planned, not four
+- The rooms next to the stairwells now reach the end of the building, and the rooms next to the lift reach the glass of its shaft, so the empty spaces around them are gone
+- The outside walls are slightly tinted glass that one can see through and still see as glass; the ends of the building are glass too
+- The lift shaft and the lift cabin are glass that darkens a little toward the top of each floor. The lift now stops level with the floor, and the floors have an opening where it passes, so it no longer cuts through them
+- The ground floor is different: four meeting rooms in the ends, a large open lobby in the middle, and a reception with a clerk behind the counter
+- In the middle of the ground floor, opposite the lift, are one WC and one room of shelves, each with a door from the corridor
+- The entrance has two large glass doors that slide apart and close again, a podium level with the lobby floor and a ramp up to it
+- Everyone's walking is unchanged: the people still do not come inside
+
 ### 20:55 New stairwells at both ends
 
 - Both ends of the building have a real stairwell: a switchback stair with a landing, from the ground floor up to the top floor and back down, with a glass end wall and a slab opening on every floor
