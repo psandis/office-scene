@@ -1,5 +1,5 @@
 {
-  "name": "random-3d-office-demo",
+  "name": "office-scene",
   "version": "0.1.1",
   "engines": {
     "node": ">=22.0.0"

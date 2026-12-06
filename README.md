@@ -1,8 +1,8 @@
-# Office 3D Experience
+# office-scene
 
-![Office 3D Experience](public/office-3d-exp.png)
+![An interactive 3D office scene](assets/screenshot.png)
 
-**Live demo:** https://psandis.github.io/office-3d-exp/
+**[Open the live demo](https://psandis.github.io/office-scene/)** in your browser.
 
 An interactive 3D office scene rendered in the browser. A developer character sits at a desk typing on a laptop with a working terminal emulator. A puppy sits on the floor next to its bowl. A radio plays lounge music. Every object has sound, glow, and spring-based animations. Click around, drag the android bot, type commands in the terminal, and change the wall poster from the command line.
 
@@ -57,12 +57,13 @@ An interactive 3D office scene rendered in the browser. A developer character si
 ## Project Structure
 
 ```
-office-3d-exp/
+office-scene/
+├── assets/
+│   └── screenshot.png                Picture for this README
 ├── public/
 │   ├── models/                       GLB models and FBX animations
 │   ├── sounds/                       Audio files (music, effects)
-│   ├── video/                        Poster video content
-│   └── office-3d-exp.png             Screenshot
+│   └── video/                        Poster video content
 ├── src/
 │   ├── App.jsx                       Canvas, Leva, intro overlay
 │   ├── Experience.jsx                Scene composition with Leva controls

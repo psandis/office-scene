@@ -25,7 +25,7 @@ const COMMANDS = {
   ],
   'cat package.json': [
     { color: '#565f89', text: '{' },
-    { color: '#7aa2f7', text: '  "name": "office-3d-exp",' },
+    { color: '#7aa2f7', text: '  "name": "office-scene",' },
     { color: '#7aa2f7', text: '  "version": "0.3.0",' },
     { color: '#7aa2f7', text: '  "private": true' },
     { color: '#565f89', text: '}' },
