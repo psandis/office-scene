@@ -2,11 +2,12 @@ import { useMemo, useRef, useCallback } from 'react'
 import { useGLTF } from '@react-three/drei'
 import SceneObject from './SceneObject'
 import { createEffect } from '../sound'
+import layout from '../data/layout.json'
 
 const LAMP_SOUND = import.meta.env.BASE_URL + 'sounds/lamp-click.wav'
 
-export default function LightDesk({ scale = 1, rotation, introDelay = 0, ...props }) {
-  const { scene } = useGLTF(import.meta.env.BASE_URL + 'models/light-desk.glb')
+export default function LightDesk({ scale = layout.unit, rotation, introDelay = 0, ...props }) {
+  const { scene } = useGLTF(import.meta.env.BASE_URL + 'models/kenney/lampRoundTable.glb')
   const cloned = useMemo(() => scene.clone(true), [scene])
   const audioRef = useRef(null)
   const timerRef = useRef(null)
@@ -42,4 +43,4 @@ export default function LightDesk({ scale = 1, rotation, introDelay = 0, ...prop
   )
 }
 
-useGLTF.preload(import.meta.env.BASE_URL + 'models/light-desk.glb')
+useGLTF.preload(import.meta.env.BASE_URL + 'models/kenney/lampRoundTable.glb')

@@ -1,4 +1,7 @@
-import { useMemo } from 'react'
+import { useMemo, useRef } from 'react'
+import { useFrame } from '@react-three/fiber'
+import { crew } from '../world/crew'
+import layout from '../data/layout.json'
 import { CanvasTexture, RepeatWrapping, SRGBColorSpace } from 'three'
 import { WindowSky, WindowLight } from './WindowSky'
 
@@ -56,6 +59,59 @@ function createCarpetTexture() {
   return tex
 }
 
+// A lit strip of corridor behind the door, so that people have somewhere to go. Its surfaces face
+// inward only, and it is not drawn when the camera is outside the right wall.
+const door = layout.items.doorway.position
+
+// How far the door is open: it opens as the person comes near and closes behind him.
+export const doorState = { open: 0 }
+
+function Door() {
+  const hinge = useRef()
+  useFrame((_, delta) => {
+    const w = crew.worker
+    const near = w.visible && Math.hypot(w.x - door[0], w.z - door[2]) < 1.5
+    doorState.open += ((near ? 1 : 0) - doorState.open) * Math.min(1, delta * 4)
+    hinge.current.rotation.y = -1.7 * doorState.open
+  })
+  return (
+    <group ref={hinge} position={[door[0] + 0.02, 0, door[2] + 0.5]}>
+      <mesh position={[0, 1.02, -0.5]} castShadow receiveShadow>
+        <boxGeometry args={[0.04, 2.04, 0.98]} />
+        <meshStandardMaterial color="#c9b79c" roughness={0.7} />
+      </mesh>
+      <mesh position={[0.03, 1.0, -0.88]}>
+        <boxGeometry args={[0.04, 0.04, 0.1]} />
+        <meshStandardMaterial color="#8a8f98" metalness={0.6} roughness={0.3} />
+      </mesh>
+    </group>
+  )
+}
+
+function Corridor() {
+  const group = useRef()
+  useFrame(({ camera }) => {
+    group.current.visible = doorState.open > 0.05 && camera.position.x < W / 2
+  })
+  const wall = (position, rotation, size, color) => (
+    <mesh position={position} rotation={rotation} receiveShadow>
+      <planeGeometry args={size} />
+      <meshStandardMaterial color={color} roughness={0.9} />
+    </mesh>
+  )
+  const shade = '#d9d2c6'
+  return (
+    <group ref={group} position={[W / 2, 0, 0]}>
+      {wall([0.8, 0, 0.8], [-Math.PI / 2, 0, 0], [1.6, 2.2], '#9a958c')}
+      {wall([1.6, H / 2, 0.8], [0, -Math.PI / 2, 0], [2.2, H], shade)}
+      {wall([0.8, H / 2, -0.3], [0, 0, 0], [1.6, H], shade)}
+      {wall([0.8, H / 2, 1.9], [0, Math.PI, 0], [1.6, H], shade)}
+      {wall([0.8, H, 0.8], [Math.PI / 2, 0, 0], [1.6, 2.2], '#e8e4de')}
+      <pointLight position={[0.8, 2.4, 0.8]} intensity={2.2} distance={4} color="#fff1d6" />
+    </group>
+  )
+}
+
 export default function Level() {
   const carpetTex = useMemo(() => createCarpetTexture(), [])
 
@@ -96,11 +152,34 @@ export default function Level() {
         <meshStandardMaterial color={wallColor} />
       </mesh>
 
-      {/* Right wall (accent) */}
-      <mesh position={[W / 2 + T / 2, H / 2, 0]} receiveShadow>
-        <boxGeometry args={[T, H, D]} />
+      {/* Right wall, with a door at z 0.3 to 1.3 that leads to the corridor */}
+      <mesh position={[W / 2 + T / 2, H / 2, -0.6]} receiveShadow>
+        <boxGeometry args={[T, H, 1.8]} />
         <meshStandardMaterial color={wallColor} />
       </mesh>
+      <mesh position={[W / 2 + T / 2, 2.4, 0.8]} receiveShadow>
+        <boxGeometry args={[T, 0.6, 1.0]} />
+        <meshStandardMaterial color={wallColor} />
+      </mesh>
+      <mesh position={[W / 2 + T / 2, H / 2, 1.4]} receiveShadow>
+        <boxGeometry args={[T, H, 0.2]} />
+        <meshStandardMaterial color={wallColor} />
+      </mesh>
+      {/* Door frame */}
+      {[[0.3, 1.05, 0.06, 2.1], [1.3, 1.05, 0.06, 2.1]].map(([z, y, w, h]) => (
+        <mesh key={z} position={[W / 2 + 0.03, y, z]}>
+          <boxGeometry args={[0.07, h, w]} />
+          <meshStandardMaterial color="#bdb5a8" />
+        </mesh>
+      ))}
+      <mesh position={[W / 2 + 0.03, 2.1, 0.8]}>
+        <boxGeometry args={[0.07, 0.06, 1.1]} />
+        <meshStandardMaterial color="#bdb5a8" />
+      </mesh>
+
+      {/* The corridor behind the door */}
+      <Door />
+      <Corridor />
 
       {/* Ceiling */}
       <mesh position={[0, H + T / 2, -T / 2]}>

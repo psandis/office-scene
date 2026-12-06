@@ -4,6 +4,20 @@ Times are the author's local time (Central European Time).
 
 ## 2026-12-06
 
+### 18:05 A developer who really works, a dog that follows, and furniture that fits
+
+- The developer is now a character who walks to the desk in the morning, sits down with his legs bent onto the chair and both hands on the laptop, stands up for a stretch, feeds the dog, goes out for lunch and goes home at 17:30, so the room is empty at night
+- The dog trots at his heel while he walks and lies down by its bowl while he works
+- Moving the clock puts both straight where the new hour wants them; while time runs faster, they hurry along
+- The desk faces the room, so he sits where the legs fit. He walks in from the side, the chair is rolled out, he sits down and the chair rolls in under the desk; leaving is the same in reverse, and he never passes through the chair
+- There is a door in the right wall with a corridor behind it. The door opens as he comes near and closes after him, and he walks out through it, so he leaves the room instead of vanishing
+- His hands rest on the laptop and tap in short bursts
+- The robot stays on top of the bookcase when dragged
+- All the furniture is replaced by the Kenney Furniture Kit, which shares one scale, so the desk, chair, laptop and the person now fit each other: desk 77 cm, seat 45 cm, person 1.75 m. A plant and a waste bin were added
+- Where each piece stands is now in `src/data/layout.json` and the placing panel starts from it
+- The old character, puppy, desk, chair and other models are removed
+- Tests check the routes, that he never walks through the desk, never moves faster than his limit, stands up and sits down smoothly, that the dog follows and stays in the room, and that every model in the layout exists. A jump of about 10 cm when sitting down, found by these tests, was fixed
+
 ### 14:35 Time of day, a wall clock and a living window
 
 - A clock runs a whole day in six minutes. The time shows at the top, and a **Time** button opens a panel that pauses the day, runs it 4 or 12 times faster, or jumps to any hour

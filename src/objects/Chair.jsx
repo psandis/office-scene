@@ -1,15 +1,18 @@
-import { useMemo } from 'react'
-import { useGLTF } from '@react-three/drei'
-import SceneObject from './SceneObject'
+import { useRef } from 'react'
+import { useFrame } from '@react-three/fiber'
+import Furniture from './Furniture'
+import { crew } from '../world/crew'
+import people from '../data/people.json'
 
-export default function Chair({ scale = 1.7, rotation, introDelay = 0, draggable = false, ...props }) {
-  const { scene } = useGLTF(import.meta.env.BASE_URL + 'models/desk-chair.glb')
-  const cloned = useMemo(() => scene.clone(true), [scene])
+// The chair stands tucked under the desk while he works, and is rolled out for him to sit down and stand up.
+export default function Chair(props) {
+  const group = useRef()
+  useFrame(() => {
+    group.current.position.z = -people.worker.chair.tuckDistance * (1 - crew.worker.tuck)
+  })
   return (
-    <SceneObject id="chair" interactive={false} idleAnimation="none" introDelay={introDelay} rotation={rotation} {...props}>
-      <primitive object={cloned} scale={scale} position={[0.17, 0, -0.16]} />
-    </SceneObject>
+    <group ref={group}>
+      <Furniture id="chair" {...props} />
+    </group>
   )
 }
-
-useGLTF.preload(import.meta.env.BASE_URL + 'models/desk-chair.glb')

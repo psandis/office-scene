@@ -1,0 +1,188 @@
+{
+  "room": {
+    "minX": -1.85,
+    "maxX": 1.85,
+    "minZ": -1.3,
+    "maxZ": 1.4
+  },
+  "worker": {
+    "model": "worker.glb",
+    "height": 1.75,
+    "modelHeight": 1.862,
+    "modelStride": {
+      "walk": 1.327,
+      "run": 3.15
+    },
+    "clips": {
+      "idle": "CharacterArmature|Idle_Neutral",
+      "walk": "CharacterArmature|Walk",
+      "run": "CharacterArmature|Run"
+    },
+    "colors": {
+      "Purple": "#7c3aed"
+    },
+    "motion": {
+      "speed": 1.3,
+      "acceleration": 2.2,
+      "deceleration": 3,
+      "turnRate": 5,
+      "reach": 0.1,
+      "creep": 0.3
+    },
+    "sit": {
+      "seconds": 1.1,
+      "hipHeight": 0.56,
+      "turnTolerance": 0.25
+    },
+    "hands": {
+      "left": {
+        "x": 0.34,
+        "y": 0.85,
+        "z": -0.9
+      },
+      "right": {
+        "x": 0.56,
+        "y": 0.85,
+        "z": -0.9
+      },
+      "lift": 0.02,
+      "sway": 0.015,
+      "headTilt": 0.3
+    },
+    "places": {
+      "out": {
+        "x": 3,
+        "z": 0.8
+      },
+      "inside": {
+        "x": 1.3,
+        "z": 0.8
+      },
+      "side": {
+        "x": 1.6,
+        "z": -0.45
+      },
+      "approach": {
+        "x": 0.45,
+        "z": -0.45,
+        "heading": 3.1416
+      },
+      "seat": {
+        "x": 0.45,
+        "z": 0.12,
+        "heading": 3.1416
+      },
+      "stretch": {
+        "x": -0.4,
+        "z": 0.7,
+        "heading": -1.2
+      },
+      "dog": {
+        "x": -0.95,
+        "z": 0.5,
+        "heading": -2.27
+      }
+    },
+    "links": [
+      [
+        "out",
+        "inside"
+      ],
+      [
+        "inside",
+        "side"
+      ],
+      [
+        "side",
+        "approach"
+      ],
+      [
+        "inside",
+        "stretch"
+      ],
+      [
+        "inside",
+        "dog"
+      ],
+      [
+        "approach",
+        "seat"
+      ]
+    ],
+    "day": [
+      {
+        "from": 8,
+        "to": 10.6,
+        "at": "seat"
+      },
+      {
+        "from": 10.6,
+        "to": 11.1,
+        "at": "stretch"
+      },
+      {
+        "from": 11.1,
+        "to": 12.2,
+        "at": "seat"
+      },
+      {
+        "from": 13.2,
+        "to": 15.4,
+        "at": "seat"
+      },
+      {
+        "from": 15.4,
+        "to": 15.9,
+        "at": "dog"
+      },
+      {
+        "from": 15.9,
+        "to": 17.5,
+        "at": "seat"
+      }
+    ],
+    "otherwise": "out",
+    "timeScale": {
+      "min": 1,
+      "max": 3
+    },
+    "snapHours": 0.3,
+    "chair": {
+      "tuckDistance": -0.62,
+      "seconds": 0.9
+    }
+  },
+  "dog": {
+    "model": "shiba.glb",
+    "height": 0.48,
+    "modelHeight": 3.086,
+    "modelStride": {
+      "walk": 2.79,
+      "run": 8.16
+    },
+    "clips": {
+      "idle": "Idle",
+      "walk": "Walk",
+      "run": "Gallop",
+      "rest": "Idle_2_HeadLow"
+    },
+    "follow": {
+      "behind": 0.6,
+      "beside": 0.3,
+      "stopAt": 0.12,
+      "eagerness": 1.7,
+      "maxSpeed": 1.6
+    },
+    "motion": {
+      "acceleration": 3,
+      "deceleration": 4,
+      "turnRate": 6,
+      "creep": 0.2
+    },
+    "rest": {
+      "x": -1,
+      "z": -0.2,
+      "heading": 1
+    }
+  }
+}

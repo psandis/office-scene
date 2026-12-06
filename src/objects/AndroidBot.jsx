@@ -4,7 +4,12 @@ import { useFrame } from '@react-three/fiber'
 import SceneObject from './SceneObject'
 import { createEffect } from '../sound'
 
-const SHELF_BOUNDS = { minX: -2.0, maxX: -1.4, minZ: -0.5, maxZ: 0.5 }
+import layout from '../data/layout.json'
+
+// The robot slides along the top of the bookcase and no further.
+const shelf = layout.items.shelf.position
+const SHELF_BOUNDS = { minX: shelf[0] - 0.15, maxX: shelf[0] + 0.15, minZ: shelf[2] - 0.3, maxZ: shelf[2] + 0.3 }
+const TOP = layout.items.androidBot.position[1]
 const ROBOT_SOUND = import.meta.env.BASE_URL + 'sounds/freesound_community-little-robot-sound-84657.mp3'
 const TONES = ['●', '◉', '◎', '○']
 const TONE_COUNT = 4
@@ -83,7 +88,7 @@ export default function AndroidBot({ scale = 0.07, rotation, introDelay = 0, dra
       idleAnimation="none"
       introDelay={introDelay}
       draggable={draggable}
-      dragPlaneY={1.80}
+      dragPlaneY={TOP}
       dragBounds={SHELF_BOUNDS}
       rotation={rotation}
       onDragStart={playSound}

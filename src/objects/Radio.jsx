@@ -3,6 +3,7 @@ import { useGLTF, Text } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import useStore from '../store'
 import SceneObject from './SceneObject'
+import layout from '../data/layout.json'
 
 const NOTES = ['♪', '♫', '♩', '♬']
 const NOTE_COUNT = 5
@@ -39,7 +40,7 @@ function FloatingNotes() {
   if (!audioEnabled || !introComplete) return null
 
   return (
-    <group position={[0, 0.25, 0]}>
+    <group position={[0, 0.5, 0]}>
       {noteData.map((d, i) => (
         <Text
           key={i}
@@ -59,8 +60,8 @@ function FloatingNotes() {
   )
 }
 
-export default function Radio({ scale = 1.5, rotation, introDelay = 0, ...props }) {
-  const { scene } = useGLTF(import.meta.env.BASE_URL + 'models/radio.glb')
+export default function Radio({ scale = layout.unit, rotation, introDelay = 0, ...props }) {
+  const { scene } = useGLTF(import.meta.env.BASE_URL + 'models/kenney/radio.glb')
   const cloned = useMemo(() => scene.clone(true), [scene])
   const toggleAudio = useStore((s) => s.toggleAudio)
 
@@ -69,7 +70,6 @@ export default function Radio({ scale = 1.5, rotation, introDelay = 0, ...props 
       <primitive
         object={cloned}
         scale={scale}
-        position={[0.16, 0, 0]}
         onClick={(e) => {
           e.stopPropagation()
           toggleAudio()
@@ -80,4 +80,4 @@ export default function Radio({ scale = 1.5, rotation, introDelay = 0, ...props 
   )
 }
 
-useGLTF.preload(import.meta.env.BASE_URL + 'models/radio.glb')
+useGLTF.preload(import.meta.env.BASE_URL + 'models/kenney/radio.glb')

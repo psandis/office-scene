@@ -5,6 +5,7 @@ import { Box3, CanvasTexture, Float32BufferAttribute, MathUtils, MeshStandardMat
 import SceneObject from './SceneObject'
 import { cameraControlsRef } from '../systems/CameraRig'
 import useStore from '../store'
+import layout from '../data/layout.json'
 
 const COMMANDS = {
   help: [
@@ -117,8 +118,8 @@ function renderTerminal(ctx, lines, inputText, cursorOn) {
   }
 }
 
-export default function Laptop({ scale = 1.3, rotation, introDelay = 0, ...props }) {
-  const { scene } = useGLTF(import.meta.env.BASE_URL + 'models/laptop.glb')
+export default function Laptop({ scale = layout.unit, rotation, introDelay = 0, ...props }) {
+  const { scene } = useGLTF(import.meta.env.BASE_URL + 'models/kenney/laptop.glb')
   const introComplete = useStore((s) => s.introComplete)
   const canvasRef = useRef(document.createElement('canvas'))
   const ctxRef = useRef(null)
@@ -379,7 +380,6 @@ export default function Laptop({ scale = 1.3, rotation, introDelay = 0, ...props
         ref={laptopObjectRef}
         object={cloned}
         scale={scale}
-        position={[0.17, 0, -0.16]}
         onPointerDown={handlePointerDown}
         onClick={handleClick}
       />
@@ -387,4 +387,4 @@ export default function Laptop({ scale = 1.3, rotation, introDelay = 0, ...props
   )
 }
 
-useGLTF.preload(import.meta.env.BASE_URL + 'models/laptop.glb')
+useGLTF.preload(import.meta.env.BASE_URL + 'models/kenney/laptop.glb')

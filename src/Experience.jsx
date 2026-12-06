@@ -1,134 +1,59 @@
 import { useControls, button } from 'leva'
 import Atmosphere from './world/Atmosphere'
 import Level from './objects/Level'
-import Desk from './objects/Desk'
+import Furniture from './objects/Furniture'
 import Chair from './objects/Chair'
 import Laptop from './objects/Laptop'
-import Mouse from './objects/Mouse'
 import CeilingLights from './objects/CeilingLights'
 import WallPoster from './objects/WallPoster'
-import Guy from './objects/Guy'
+import Worker from './objects/Worker'
 import LightDesk from './objects/LightDesk'
-import Shelf from './objects/Shelf'
 import AndroidBot from './objects/AndroidBot'
 import Radio from './objects/Radio'
-import Puppy from './objects/Puppy'
+import Shiba from './objects/Shiba'
 import DogBowl from './objects/DogBowl'
 import TimeKeeper from './world/TimeKeeper'
 import WallClock from './objects/WallClock'
 import CameraRig from './systems/CameraRig'
 import IntroCamera from './systems/IntroCamera'
 import PostProcessing from './systems/PostProcessing'
+import layout from './data/layout.json'
 
-export default function Experience() {
-
-  const desk = useControls('Desk', {
-    x: { value: 0, min: -2, max: 2, step: 0.01 },
-    y: { value: 0, min: -1, max: 2, step: 0.01 },
-    z: { value: -1, min: -2, max: 2, step: 0.01 },
-    scale: { value: 1.5, min: 0.1, max: 5, step: 0.01 },
-    rotY: { value: 0, min: -Math.PI, max: Math.PI, step: 0.01 },
-  }, { collapsed: true })
-
-  const chair = useControls('Chair', {
-    x: { value: 0.48, min: -2, max: 2, step: 0.01 },
-    y: { value: 0, min: -1, max: 2, step: 0.01 },
-    z: { value: -0.13, min: -2, max: 2, step: 0.01 },
-    scale: { value: 1.7, min: 0.1, max: 5, step: 0.01 },
-    rotY: { value: 0, min: -Math.PI, max: Math.PI, step: 0.01 },
-  }, { collapsed: true })
-
-  const laptop = useControls('Laptop', {
-    x: { value: 0.22, min: -2, max: 2, step: 0.01 },
-    y: { value: 0.65, min: 0, max: 2, step: 0.01 },
-    z: { value: -0.81, min: -2, max: 2, step: 0.01 },
-    scale: { value: 1.3, min: 0.1, max: 5, step: 0.01 },
-    rotY: { value: Math.PI, min: -Math.PI, max: Math.PI, step: 0.01 },
-  }, { collapsed: true })
-
-  const mouse = useControls('Mouse', {
-    x: { value: 0.70, min: -2, max: 2, step: 0.01 },
-    y: { value: 0.65, min: 0, max: 2, step: 0.01 },
-    z: { value: -0.78, min: -2, max: 2, step: 0.01 },
-    scale: { value: 1.5, min: 0.1, max: 5, step: 0.01 },
-    rotY: { value: 0, min: -Math.PI, max: Math.PI, step: 0.01 },
-  }, { collapsed: true })
-
-  const guy = useControls('Guy', {
-    x: { value: 0.37, min: -2, max: 2, step: 0.01 },
-    y: { value: -0.35, min: -1, max: 2, step: 0.01 },
-    z: { value: -0.03, min: -2, max: 2, step: 0.01 },
-    scale: { value: 1, min: 0.1, max: 3, step: 0.01 },
-    rotY: { value: -Math.PI, min: -Math.PI, max: Math.PI, step: 0.01 },
-    animation: { value: 'typing', options: ['sitting', 'typing', 'walking'] },
+// The placing tool starts from the values in layout.json. "Copy values" prints a line to paste back there.
+function usePlacement(id, label, { scale = false } = {}) {
+  const item = layout.items[id]
+  const values = useControls(label, {
+    x: { value: item.position[0], min: -3, max: 3, step: 0.01 },
+    y: { value: item.position[1], min: -1, max: 3, step: 0.01 },
+    z: { value: item.position[2], min: -3, max: 3, step: 0.01 },
+    ...(scale ? { scale: { value: item.scale ?? 1, min: 0.01, max: 5, step: 0.01 } } : {}),
+    rotY: { value: item.rotY ?? 0, min: -Math.PI, max: Math.PI, step: 0.01 },
     'Copy values': button((get) => {
-      const vals = { x: get('Guy.x'), y: get('Guy.y'), z: get('Guy.z'), scale: get('Guy.scale'), rotY: get('Guy.rotY'), animation: get('Guy.animation') }
-      console.log('[Guy values]', JSON.stringify(vals))
+      const read = (key) => get(`${label}.${key}`)
+      console.log(`[${id}]`, JSON.stringify({ position: [read('x'), read('y'), read('z')], rotY: read('rotY'), ...(scale ? { scale: read('scale') } : {}) }))
     }),
   }, { collapsed: true })
+  return {
+    position: [values.x, values.y, values.z],
+    rotation: [0, values.rotY, 0],
+    scale: scale ? values.scale : undefined,
+  }
+}
 
-  const iris = useControls('Iris position', {
-    x: { value: 0.3, min: -2, max: 2, step: 0.01 },
-    y: { value: 0.6, min: -2, max: 2, step: 0.01 },
-    z: { value: 0.5, min: -2, max: 2, step: 0.01 },
-    spacing: { value: 0.6, min: 0, max: 2, step: 0.01 },
-    size: { value: 0.15, min: 0.01, max: 0.5, step: 0.01 },
-  }, { collapsed: true })
-
-  const lightDesk = useControls('LightDesk', {
-    x: { value: -0.26, min: -2, max: 2, step: 0.01 },
-    y: { value: 0.65, min: 0, max: 2, step: 0.01 },
-    z: { value: -0.97, min: -2, max: 2, step: 0.01 },
-    scale: { value: 0.7, min: 0.1, max: 5, step: 0.01 },
-    rotY: { value: 0.76, min: -Math.PI, max: Math.PI, step: 0.01 },
-  }, { collapsed: true })
-
-  const shelf = useControls('Shelf', {
-    x: { value: -1.70, min: -2, max: 2, step: 0.01 },
-    y: { value: 1.11, min: -1, max: 2, step: 0.01 },
-    z: { value: 0.01, min: -2, max: 2, step: 0.01 },
-    scale: { value: 1, min: 0.1, max: 5, step: 0.01 },
-    rotY: { value: 0, min: -Math.PI, max: Math.PI, step: 0.01 },
-  }, { collapsed: true })
-
-  const androidBot = useControls('AndroidBot', {
-    x: { value: -1.71, min: -2, max: 2, step: 0.01 },
-    y: { value: 1.80, min: -1, max: 2.7, step: 0.01 },
-    z: { value: 0.01, min: -2, max: 2, step: 0.01 },
-    scale: { value: 0.07, min: 0.01, max: 0.5, step: 0.01 },
-    rotY: { value: 1.61, min: -Math.PI, max: Math.PI, step: 0.01 },
-  }, { collapsed: true })
-
-  const poster = useControls('Poster', {
-    x: { value: 1.0, min: -2, max: 2, step: 0.01 },
-    y: { value: 1.6, min: 0, max: 2.7, step: 0.01 },
-    z: { value: -1.48, min: -2, max: 2, step: 0.01 },
-    rotY: { value: 0, min: -Math.PI, max: Math.PI, step: 0.01 },
-  }, { collapsed: true })
-
-  const radio = useControls('Radio', {
-    x: { value: 1.05, min: -2, max: 2, step: 0.01 },
-    y: { value: 0.65, min: 0, max: 2.7, step: 0.01 },
-    z: { value: -1.02, min: -2, max: 2, step: 0.01 },
-    scale: { value: 1.50, min: 0.1, max: 5, step: 0.01 },
-    rotY: { value: 2.77, min: -Math.PI, max: Math.PI, step: 0.01 },
-  }, { collapsed: true })
-
-  const puppy = useControls('Puppy', {
-    x: { value: -1.01, min: -2, max: 2, step: 0.01 },
-    y: { value: -0.08, min: -1, max: 2, step: 0.01 },
-    z: { value: -0.2, min: -2, max: 2, step: 0.01 },
-    scale: { value: 3.15, min: 0.1, max: 5, step: 0.01 },
-    rotY: { value: 1.0, min: -Math.PI, max: Math.PI, step: 0.01 },
-  }, { collapsed: true })
-
-  const dogBowl = useControls('DogBowl', {
-    x: { value: -1.3, min: -2, max: 2, step: 0.01 },
-    y: { value: 0, min: -1, max: 2, step: 0.01 },
-    z: { value: 0.2, min: -2, max: 2, step: 0.01 },
-    scale: { value: 1, min: 0.1, max: 5, step: 0.01 },
-    rotY: { value: 0, min: -Math.PI, max: Math.PI, step: 0.01 },
-  })
+export default function Experience() {
+  const desk = usePlacement('desk', 'Desk')
+  const chair = usePlacement('chair', 'Chair')
+  const laptop = usePlacement('laptop', 'Laptop')
+  const mouse = usePlacement('mouse', 'Mouse')
+  const lamp = usePlacement('lamp', 'Lamp')
+  const radio = usePlacement('radio', 'Radio')
+  const shelf = usePlacement('shelf', 'Shelf')
+  const androidBot = usePlacement('androidBot', 'AndroidBot', { scale: true })
+  const plant = usePlacement('plant', 'Plant')
+  const trash = usePlacement('trash', 'Trash can')
+  const poster = usePlacement('poster', 'Poster')
+  const dogBowl = usePlacement('dogBowl', 'DogBowl', { scale: true })
+  const { items } = layout
 
   return (
     <>
@@ -141,19 +66,21 @@ export default function Experience() {
       {/* Office room */}
       <Level />
       <CeilingLights />
-      <Desk position={[desk.x, desk.y, desk.z]} scale={desk.scale} rotation={[0, desk.rotY, 0]} introDelay={200} />
-      <Chair position={[chair.x, chair.y, chair.z]} scale={chair.scale} rotation={[0, chair.rotY, 0]} introDelay={400} />
-      <Laptop position={[laptop.x, laptop.y, laptop.z]} scale={laptop.scale} rotation={[0, laptop.rotY, 0]} introDelay={600} />
-      <Mouse position={[mouse.x, mouse.y, mouse.z]} scale={mouse.scale} rotation={[0, mouse.rotY, 0]} introDelay={650} />
-      <LightDesk position={[lightDesk.x, lightDesk.y, lightDesk.z]} scale={lightDesk.scale} rotation={[0, lightDesk.rotY, 0]} introDelay={700} />
-      <Shelf position={[shelf.x, shelf.y, shelf.z]} scale={shelf.scale} rotation={[0, shelf.rotY, 0]} introDelay={850} />
-      <AndroidBot position={[androidBot.x, androidBot.y, androidBot.z]} scale={androidBot.scale} rotation={[0, androidBot.rotY, 0]} draggable introDelay={1000} />
-      <Radio position={[radio.x, radio.y, radio.z]} scale={radio.scale} rotation={[0, radio.rotY, 0]} introDelay={750} />
-      <WallPoster position={[poster.x, poster.y, poster.z]} rotation={[0, poster.rotY, 0]} introDelay={1050} />
-      <WallClock position={[1.7, 2.1, -1.47]} />
-      <Guy position={[guy.x, guy.y, guy.z]} scale={guy.scale} rotation={[0, guy.rotY, 0]} animation={guy.animation} iris={iris} introDelay={1200} />
-      <Puppy position={[puppy.x, puppy.y, puppy.z]} scale={puppy.scale} rotation={[0, puppy.rotY, 0]} introDelay={1300} />
-      <DogBowl position={[dogBowl.x, dogBowl.y, dogBowl.z]} scale={dogBowl.scale} rotation={[0, dogBowl.rotY, 0]} introDelay={1350} />
+      <Furniture id="desk" file={items.desk.file} {...desk} introDelay={200} interactive />
+      <Chair file={items.chair.file} {...chair} introDelay={400} />
+      <Laptop {...laptop} introDelay={600} />
+      <Furniture id="mouse" file={items.mouse.file} {...mouse} scale={1.4} introDelay={650} interactive />
+      <LightDesk {...lamp} introDelay={700} />
+      <Furniture id="shelf" file={items.shelf.file} {...shelf} introDelay={850} interactive />
+      <AndroidBot {...androidBot} draggable introDelay={1000} />
+      <Radio {...radio} scale={layout.unit * items.radio.scale} introDelay={750} />
+      <Furniture id="plant" file={items.plant.file} {...plant} introDelay={900} />
+      <Furniture id="trash" file={items.trash.file} {...trash} scale={0.6} introDelay={950} />
+      <WallPoster position={poster.position} rotation={poster.rotation} introDelay={1050} />
+      <WallClock position={items.clock.position} />
+      <Worker />
+      <Shiba />
+      <DogBowl {...dogBowl} introDelay={1350} />
     </>
   )
 }

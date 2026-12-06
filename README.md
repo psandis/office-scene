@@ -11,9 +11,9 @@ An interactive 3D office scene rendered in the browser. A developer character si
 - **Dock** - Sound switch (silences the music and every effect) and a button that returns the camera to its opening view
 
 - **Interactive Terminal** - Click the laptop to zoom in and type commands. Supports ls, cat, whoami, neofetch, echo, clear, and poster commands that change the wall art in real time
-- **Animated Character** - Mixamo-rigged developer with sitting, typing, and walking animations. Click to trigger typing sounds. Custom blue eyes with positioned iris discs
+- **A Working Day** - A developer arrives in the morning, sits down and types with both hands on the laptop, stretches his legs, feeds the dog, goes out through the door in the right wall for lunch and goes home in the evening, so the room is empty at night. The chair is rolled out for him to sit down and in again once he sits. He stands up, walks and sits down again with real leg and arm movement. Click him to hear typing. Moving the clock puts him straight where the new hour wants him
 - **Radio with Music** - Plays office lounge music. Visual speaker cone animation and floating musical notes when active
-- **Puppy** - Animated dog sitting on the office floor with a food bowl and bark sound effect
+- **Shiba** - A dog that trots at the developer's heel while he walks, lies down by the bowl while he works, and barks when clicked
 - **Draggable Android Bot** - Grab and slide the robot figurine along the shelf. Plays robot sound and shows animated tone indicators
 - **Desk Lamp** - Click for a lamp click sound effect
 - **Interactive Wall Poster** - Default Linus Torvalds quote. Change it from the laptop terminal: `poster <text>`, `poster video`, `poster reset`
@@ -30,16 +30,17 @@ An interactive 3D office scene rendered in the browser. A developer character si
 
 | Object | Model | Details |
 |--------|-------|---------|
-| Developer | guy.glb + FBX animations | Typing animation, click for sound |
-| Puppy | puppy-idle.glb | Animated dog with bark sound |
+| Developer | worker.glb | Walks, sits and types by the clock, click for typing sound |
+| Shiba | shiba.glb | Follows the developer, lies down at rest, click for bark |
 | Dog Bowl | dog-bowl.glb | Bowl with clink sound |
-| Radio | radio.glb | Plays lounge music, speaker animation |
-| Desk | sitting-desk.glb | Office desk |
-| Chair | desk-chair.glb | Office chair |
-| Laptop | laptop.glb | Canvas texture terminal with camera zoom |
-| Mouse | mouse.glb | Desktop mouse |
-| Desk Lamp | light-desk.glb | Click for lamp sound |
-| Shelf | shelf.glb | Wall-mounted shelf |
+| Radio | kenney/radio.glb | Plays lounge music, speaker animation |
+| Desk | kenney/desk.glb | Office desk |
+| Chair | kenney/chairDesk.glb | Office chair |
+| Laptop | kenney/laptop.glb | Canvas texture terminal with camera zoom |
+| Mouse | kenney/computerMouse.glb | Desktop mouse |
+| Desk Lamp | kenney/lampRoundTable.glb | Click for lamp sound |
+| Shelf | kenney/bookcaseOpen.glb | Bookcase against the wall |
+| Plant, Trash can | kenney/pottedPlant.glb, kenney/trashcan.glb | Decoration |
 | Android Bot | android-bot.glb | Draggable, plays robot sound |
 | Sudo | level-react-draco.glb | Spring-animated head figurine |
 | Camera | level-react-draco.glb | Animated rotation |
@@ -58,7 +59,7 @@ An interactive 3D office scene rendered in the browser. A developer character si
 | Debug GUI | Leva (shown only with `?debug` in the address) |
 | Tests | Vitest |
 | Build | Vite |
-| 3D Models | Blender, Mixamo (GLB/FBX) |
+| 3D Models | Kenney Furniture Kit, Quaternius characters (GLB) |
 
 ## Project Structure
 
@@ -67,7 +68,7 @@ office-scene/
 ├── assets/
 │   └── screenshot.png                Picture for this README
 ├── public/
-│   ├── models/                       GLB models and FBX animations
+│   ├── models/                       GLB models (kenney/ holds the furniture)
 │   ├── sounds/                       Audio files (music, effects)
 │   └── video/                        Poster video content
 ├── src/
@@ -87,10 +88,11 @@ office-scene/
 │   ├── styles.css                    Global styles
 │   ├── objects/
 │   │   ├── SceneObject.jsx           Base wrapper (hover glow, drag, intro)
-│   │   ├── Guy.jsx                   Animated character
+│   │   ├── Worker.jsx                The developer: walks, sits and types by the clock
+│   │   ├── Shiba.jsx                 The dog: follows, lies down, barks
+│   │   ├── Furniture.jsx             A piece from the furniture kit at the shared scale
 │   │   ├── Laptop.jsx                Terminal emulator with camera zoom
 │   │   ├── Radio.jsx                 Music player with speaker animation
-│   │   ├── Puppy.jsx                 Animated dog
 │   │   ├── DogBowl.jsx              Dog food bowl
 │   │   ├── AndroidBot.jsx           Draggable robot with sound
 │   │   ├── LightDesk.jsx            Lamp with click sound
@@ -100,7 +102,7 @@ office-scene/
 │   │   ├── Cactus.jsx               Wobble material cactus
 │   │   ├── Level.jsx                Room geometry
 │   │   ├── CeilingLights.jsx        Overhead lighting
-│   │   └── ...                      Desk, Chair, Mouse, Shelf
+│   │   └── ...
 │   ├── systems/
 │   │   ├── CameraRig.jsx            Orbit camera with exported ref and reset
 │   │   ├── cameraView.js            Opening view, fitted to the screen's shape
@@ -108,6 +110,9 @@ office-scene/
 │   │   ├── IntroCamera.jsx          Moves the camera until the visitor takes over
 │   │   └── PostProcessing.jsx       Bloom + vignette
 │   └── world/
+│       ├── crew.js                  Where the developer and the dog are, from the hour
+│       ├── sitPose.js, armPose.js   Seats the legs and reaches the hands, without a sitting clip
+│       ├── gait.js, walk.js         Blends standing, walking and running by speed
 │       ├── Atmosphere.jsx           Studio lighting from light panels
 │       ├── DayLight.jsx             Sun, moon and ambient light by the clock
 │       ├── timeOfDay.js             Light, sun and moon paths and clock hands by the hour
@@ -115,11 +120,15 @@ office-scene/
 │       ├── TimeKeeper.jsx           Lets the day pass
 │       ├── skyState.js              What the light tells the window and lamps each frame
 │       ├── GroundShadow.jsx         Soft shadow under the room
+│   ├── data/people.json             The developer's day, places and limits, and the dog
+│   ├── data/layout.json             Where every piece of furniture stands
 │   ├── data/light.json              Shadow settings, the shadow under the room, the window
 │   ├── objects/WindowSky.jsx        The sky outside the window, with stars
 │   ├── objects/WallClock.jsx        The wall clock
 │       └── Particles.jsx            Floating particles
-├── tests/                            Camera view, sound, opening flight, light and time
+├── tools/
+│   └── convert-furniture.mjs        Turns furniture kit OBJ models into GLB
+├── tests/                            Camera view, sound, opening flight, light, time, the working day and the layout
 ├── CHANGELOG.md                      What changed, with dates and times
 ├── package.json
 └── vite.config.js
@@ -148,7 +157,7 @@ npm test
 
 ## Configuration
 
-The camera's opening view and limits, and the texts of the dock, are in `src/data/ui.json`. The welcome texts, the flight path and its titles are in `src/data/intro.json`. The shadows and the window are in `src/data/light.json`. The length of the day, the sun's and moon's paths and the light at each hour are in `src/data/time.json`. Colours and bloom are in `src/theme.js`.
+The camera's opening view and limits, and the texts of the dock, are in `src/data/ui.json`. The welcome texts, the flight path and its titles are in `src/data/intro.json`. The shadows and the window are in `src/data/light.json`. The length of the day, the sun's and moon's paths and the light at each hour are in `src/data/time.json`. The developer's day, the places he walks between, his speed and the dog's habits are in `src/data/people.json`. Where each piece of furniture stands is in `src/data/layout.json`; in `?debug` mode each piece has a panel whose **Copy values** button prints the line to paste there. Colours and bloom are in `src/theme.js`.
 
 ## Storage
 
@@ -160,6 +169,16 @@ The site stores nothing. It has no accounts, cookies or server.
 npm run build
 npm run preview
 ```
+
+## Credits
+
+The furniture is the [Kenney Furniture Kit](https://kenney.nl/assets/furniture-kit) by Kenney, released as CC0. The kit comes as OBJ files, which `tools/convert-furniture.mjs` turns into GLB:
+
+```bash
+node tools/convert-furniture.mjs <kit>/Models public/models/kenney desk chairDesk laptop
+```
+
+The developer and the dog are by [Quaternius](https://quaternius.com/), released as CC0 and downloaded from [Poly Pizza](https://poly.pizza/bundle/Ultimate-Modular-Men-Pack-ZiH8muWqwQ).
 
 ## License
 
