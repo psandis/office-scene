@@ -28,9 +28,11 @@ const useStore = create((set) => ({
   setPosterMode: (mode) => set({ posterMode: mode }),
   setPosterText: (text) => set({ posterText: text }),
 
-  // Intro
+  // Intro: 'loading', then 'welcome', then the 'flight', then 'explore'
+  introStage: 'loading',
   introComplete: false,
-  setIntroComplete: () => set({ introComplete: true }),
+  setIntroStage: (stage) => set(stage === 'explore' ? { introStage: stage, introComplete: true } : { introStage: stage }),
+  setIntroComplete: () => set({ introStage: 'explore', introComplete: true }),
 }))
 
 export default useStore

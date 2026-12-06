@@ -1,0 +1,26 @@
+{
+  "orbit": { "center": [0, 1.3, 0], "radius": 9.5, "height": 3.4, "baseDegrees": -30, "swayDegrees": 26, "periodSeconds": 70 },
+  "flight": {
+    "seconds": 22,
+    "easeIn": 3,
+    "easeOut": 4,
+    "eye": [[-3.6, 3.0, 6.8], [-2.2, 2.7, 6.2], [-1.0, 2.4, 5.9], [0.4, 2.25, 5.6]],
+    "look": [[-0.9, 1.6, -1.4], [-1.7, 1.9, -0.8], [-1.2, 0.4, 0.6], [0.4, 1.1, -0.8]]
+  },
+  "limits": { "speed": 1.2, "turnDegreesPerSecond": 14 },
+  "captions": [
+    { "at": 1.5, "seconds": 5, "title": "A small world", "text": "Light through the window, a quiet room" },
+    { "at": 8, "seconds": 5.5, "title": "Everything reacts", "text": "Click, drag and listen" },
+    { "at": 15, "seconds": 5.5, "title": "Sit down and type", "text": "The laptop has a terminal" }
+  ],
+  "words": {
+    "badge": "3D EXPERIENCE",
+    "title": "The",
+    "accent": "Office",
+    "subtitle": "A small interactive world. Click things, drag the robot, type on the laptop.",
+    "loading": "Building the room",
+    "enter": "Enter",
+    "skip": "Skip intro"
+  },
+  "patienceSeconds": 15
+}

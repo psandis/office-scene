@@ -38,7 +38,8 @@ export default function SceneObject({
 
   const setHoveredObject = useStore((s) => s.setHoveredObject)
   const clearHoveredObject = useStore((s) => s.clearHoveredObject)
-  const introComplete = useStore((s) => s.introComplete)
+  // The objects pop in one after another as soon as the room is ready, while the title waits.
+  const introComplete = useStore((s) => s.introStage !== 'loading')
 
   const { camera, gl } = useThree()
   const raycaster = useRef(new Raycaster())

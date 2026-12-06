@@ -5,9 +5,9 @@ export default function Window({ ...props }) {
       <mesh>
         <planeGeometry args={[1.2, 1.4]} />
         <meshStandardMaterial
-          color="#87ceeb"
-          emissive="#87ceeb"
-          emissiveIntensity={0.3}
+          color="#a9dcf3"
+          emissive="#a9dcf3"
+          emissiveIntensity={0.62}
           transparent
           opacity={0.85}
         />

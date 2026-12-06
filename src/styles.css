@@ -1,6 +1,8 @@
 /* The system's own fonts: nothing is downloaded, and the page looks at home on every device. */
 body {
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  /* A deep, soft backdrop for the room to stand out against */
+  background: radial-gradient(ellipse at 50% 38%, #3a4258 0%, #1d2233 55%, #0c0f19 100%);
 }
 
 body,

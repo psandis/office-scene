@@ -4,6 +4,16 @@ Times are the author's local time (Central European Time).
 
 ## 2026-12-06
 
+### 14:04 A new opening
+
+- The room sways slowly behind the title while it loads, with a loading bar instead of the default one
+- Entering starts a calm 22 second flight that pans across the window, the shelf, the puppy and the desk, ending exactly at the everyday view, with titles and a **Skip intro** button
+- Skipping part of the way glides the camera to the everyday view
+- The objects pop in one after another as soon as the room is ready
+- The flight is held within gentle limits for speed and turning, and tests check them from every starting point on three screen shapes
+- The room is lit by a studio built from light panels in code, so no picture is fetched from another address
+- A deep gradient backdrop replaces the grey one, and the window glows a little brighter
+
 ### 13:56 Sound switch, camera reset and a calmer first view
 
 - A dock at the bottom has a **Sound** switch that silences the music and all five sound effects at once, and a **Reset camera** button that glides back to the opening view

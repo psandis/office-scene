@@ -15,6 +15,7 @@ import Radio from './objects/Radio'
 import Puppy from './objects/Puppy'
 import DogBowl from './objects/DogBowl'
 import CameraRig from './systems/CameraRig'
+import IntroCamera from './systems/IntroCamera'
 import PostProcessing from './systems/PostProcessing'
 
 export default function Experience() {
@@ -130,6 +131,7 @@ export default function Experience() {
   return (
     <>
       <CameraRig />
+      <IntroCamera />
       <PostProcessing />
       <Atmosphere />
 

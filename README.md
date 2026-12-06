@@ -17,7 +17,7 @@ An interactive 3D office scene rendered in the browser. A developer character si
 - **Draggable Android Bot** - Grab and slide the robot figurine along the shelf. Plays robot sound and shows animated tone indicators
 - **Desk Lamp** - Click for a lamp click sound effect
 - **Interactive Wall Poster** - Default Linus Torvalds quote. Change it from the laptop terminal: `poster <text>`, `poster video`, `poster reset`
-- **Intro Overlay** - Entry screen with staggered object entrance animations
+- **Cinematic Opening** - The room sways slowly behind the title while it is built, with a loading bar. Entering starts a calm flight past the window, the shelf, the puppy and the desk, with titles, and it can be skipped. Objects pop in one after another as the room is ready
 - **Post-Processing** - Bloom with luminance threshold, vignette
 - **Hover Glow** - Emissive glow shader on interactive objects with smooth lerp transitions
 - **Sound Design** - Typing, lamp click, robot beep, dog bark, bowl clink, and background music
@@ -74,8 +74,9 @@ office-scene/
 │   ├── Dock.jsx, Dock.css            Sound switch and camera reset at the bottom
 │   ├── sound.js                      Every sound effect, with one master mute
 │   ├── data/ui.json                  Camera view and limits, button texts and icons
-│   ├── IntroOverlay.jsx              Entry screen overlay
-│   ├── IntroOverlay.css              Overlay styles
+│   ├── IntroOverlay.jsx              Welcome screen with loading bar, and the flight titles
+│   ├── IntroOverlay.css              Their styles
+│   ├── data/intro.json               Welcome texts, flight path and titles
 │   ├── store.js                      Zustand state
 │   ├── theme.js                      Shared color and effect constants
 │   ├── styles.css                    Global styles
@@ -98,11 +99,13 @@ office-scene/
 │   ├── systems/
 │   │   ├── CameraRig.jsx            Orbit camera with exported ref and reset
 │   │   ├── cameraView.js            Opening view, fitted to the screen's shape
+│   │   ├── flight.js                The welcome sway and the opening flight path
+│   │   ├── IntroCamera.jsx          Moves the camera until the visitor takes over
 │   │   └── PostProcessing.jsx       Bloom + vignette
 │   └── world/
-│       ├── Atmosphere.jsx           Environment map + ambient light
+│       ├── Atmosphere.jsx           Studio lighting from light panels, built in code
 │       └── Particles.jsx            Floating particles
-├── tests/                            Camera view and sound switch
+├── tests/                            Camera view, sound switch and the opening flight
 ├── CHANGELOG.md                      What changed, with dates and times
 ├── package.json
 └── vite.config.js
@@ -131,7 +134,7 @@ npm test
 
 ## Configuration
 
-The camera's opening view and limits, and the texts of the dock, are in `src/data/ui.json`. Colours and bloom are in `src/theme.js`.
+The camera's opening view and limits, and the texts of the dock, are in `src/data/ui.json`. The welcome texts, the flight path and its titles are in `src/data/intro.json`. Colours and bloom are in `src/theme.js`.
 
 ## Storage
 
