@@ -83,7 +83,7 @@ export default function Worker() {
       const roll = w.z - config.places.seat.z
       targets.L.set(left.x + drift(5.3, 0), left.y - tap(11, 0), left.z + drift(3.1, 1) + (roll - chairShift(w)))
       targets.R.set(right.x + drift(4.7, 2), right.y - tap(9.3, 1.3), right.z + drift(3.7, 0.4) + (roll - chairShift(w)))
-      arms.apply(w.sit, targets, config.hands.headTilt)
+      arms.apply(w.sit, targets, forward, config.hands.headTilt)
     }
   })
 

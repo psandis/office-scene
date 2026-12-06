@@ -40,7 +40,7 @@ const COMMANDS = {
     { color: '#565f89', text: '  ➜  Network: http://192.168.1.42:4444/' },
   ],
   neofetch: [
-    { color: '#7aa2f7', text: '       /\\        developer@boxinom' },
+    { color: '#7aa2f7', text: '       /\\        developer@office' },
     { color: '#7aa2f7', text: '      /  \\       ──────────────────' },
     { color: '#7aa2f7', text: '     /    \\      OS: macOS 15.0' },
     { color: '#7aa2f7', text: '    /      \\     Shell: zsh 5.9' },
@@ -92,7 +92,7 @@ function renderTerminal(ctx, lines, inputText, cursorOn) {
       ctx.fillStyle = '#7aa2f7'
       ctx.fillText('~', 8, y)
       ctx.fillStyle = '#9ece6a'
-      ctx.fillText('/boxinom', 18, y)
+      ctx.fillText('/office', 18, y)
       ctx.fillStyle = '#a9b1d6'
       ctx.fillText(' $ ' + line.text, 82, y)
     } else {
@@ -106,7 +106,7 @@ function renderTerminal(ctx, lines, inputText, cursorOn) {
   ctx.fillStyle = '#7aa2f7'
   ctx.fillText('~', 8, inputY)
   ctx.fillStyle = '#9ece6a'
-  ctx.fillText('/boxinom', 18, inputY)
+  ctx.fillText('/office', 18, inputY)
   ctx.fillStyle = '#a9b1d6'
   ctx.fillText(' $ ' + inputText, 82, inputY)
 
@@ -125,7 +125,7 @@ export default function Laptop({ scale = layout.unit, rotation, introDelay = 0, 
   const ctxRef = useRef(null)
   const texRef = useRef(null)
   const linesRef = useRef([
-    { color: '#7aa2f7', text: 'Welcome to boxinom.com terminal v1.0.0' },
+    { color: '#7aa2f7', text: 'Welcome to the office terminal v1.0.0' },
     { color: '#565f89', text: 'Type "help" for available commands.' },
     { text: '' },
   ])
