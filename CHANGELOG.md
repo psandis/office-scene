@@ -4,6 +4,15 @@ Times are the author's local time (Central European Time).
 
 ## 2026-12-06
 
+### 21:20 An open lobby, a reception in the middle and people who walk in
+
+- The ground floor is one open lobby with the reception in the middle, a wide counter facing the entrance with the clerk behind it. The walled rooms that stood in the middle are gone
+- The WC and the room of shelves moved to the north side of the ground floor, each with a door from the corridor. The WC rooms of the other floors have toilets and washbasins too
+- Sofas now fit their room and stay toward the facade, so the way from the door to the corridor is free
+- The camera starts on the entrance side, so the doors face the visitor
+- The entrance doors open for anyone who walks near them and close again
+- Three people walk up the ramp, through the doors and into the lobby, and back; the route is set by waypoints in `src/building/config/people.json`
+
 ### 21:08 Three floors, rooms to the ends, a real ground floor and a lift in glass
 
 - The building has three floors, as planned, not four

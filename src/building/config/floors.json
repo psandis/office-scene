@@ -2,12 +2,19 @@
   {
     "number": 1,
     "name": "Aula, vastaanotto ja kokoushuoneet",
-    "serviceCore": "Kulunvalvonta",
+    "serviceCore": "Vastaanotto",
     "north": [
       {
         "name": "Kokoushuone A",
         "type": "meeting",
-        "wall": "glass"
+        "wall": "glass",
+        "doorX": -11
+      },
+      {
+        "name": "WC",
+        "type": "service",
+        "wall": "solid",
+        "doorX": -7
       },
       {
         "name": "Aula",
@@ -20,23 +27,31 @@
         "type": "lobby",
         "role": "seating",
         "wall": "open"
+      },
+      {
+        "name": "Hyllyhuone",
+        "type": "storage",
+        "wall": "solid",
+        "doorX": 7
       },
       {
         "name": "Kokoushuone B",
         "type": "meeting",
-        "wall": "glass"
+        "wall": "glass",
+        "doorX": 11
       }
     ],
     "south": [
       {
         "name": "Kokoushuone C",
         "type": "meeting",
-        "wall": "glass"
+        "wall": "glass",
+        "doorX": -11
       },
       {
-        "name": "Vastaanotto",
+        "name": "Aula",
         "type": "lobby",
-        "role": "reception",
+        "role": "seating",
         "wall": "open"
       },
       {
@@ -48,9 +63,63 @@
       {
         "name": "Kokoushuone D",
         "type": "meeting",
-        "wall": "glass"
+        "wall": "glass",
+        "doorX": 11
       }
-    ]
+    ],
+    "extents": {
+      "north": [
+        [
+          -17,
+          -9
+        ],
+        [
+          -9,
+          -5
+        ],
+        [
+          -5,
+          -1.45
+        ],
+        [
+          1.45,
+          5
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          9,
+          17
+        ]
+      ],
+      "south": [
+        [
+          -17,
+          -9
+        ],
+        [
+          -9,
+          0
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          9,
+          17
+        ]
+      ]
+    },
+    "dividers": {
+      "north": [
+        -5,
+        5
+      ],
+      "south": []
+    }
   },
   {
     "number": 2,

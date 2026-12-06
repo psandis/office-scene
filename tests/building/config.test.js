@@ -7,8 +7,9 @@ describe("config-driven building", () => {
   it("keeps every floor compatible with the configured room grid", () => {
     expect(floors).toHaveLength(building.dimensions.floorCount);
     for (const floor of floors) {
-      expect(floor.north).toHaveLength(building.roomGrid.centers.length);
-      expect(floor.south).toHaveLength(building.roomGrid.centers.length);
+      const extents = floor.extents ?? building.roomGrid.extents;
+      expect(floor.north).toHaveLength(extents.north.length);
+      expect(floor.south).toHaveLength(extents.south.length);
       for (const room of [...floor.north, ...floor.south]) {
         expect(["solid", "glass", "tinted", "open"]).toContain(room.wall);
         expect(room.name).toBeTruthy();
@@ -26,10 +27,12 @@ describe("config-driven building", () => {
   it("defines valid people routes", () => {
     expect(people.people.length).toBeGreaterThan(0);
     for (const person of people.people) {
-      expect(person.from).toHaveLength(3);
-      if (person.to) {
-        expect(person.to).toHaveLength(3);
-        expect(person.duration).toBeGreaterThan(0);
+      if (person.path) {
+        expect(person.path.length).toBeGreaterThanOrEqual(2);
+        for (const point of person.path) expect(point).toHaveLength(3);
+        expect(person.speed).toBeGreaterThan(0);
+      } else {
+        expect(person.from).toHaveLength(3);
       }
     }
   });

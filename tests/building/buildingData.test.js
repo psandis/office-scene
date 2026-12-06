@@ -12,8 +12,8 @@ describe("office building plan", () => {
   it("defines three complete floors", () => {
     expect(floors).toHaveLength(FLOOR_COUNT);
     for (const floor of floors) {
-      expect(floor.north).toHaveLength(4);
-      expect(floor.south).toHaveLength(4);
+      expect(floor.north.length).toBeGreaterThanOrEqual(4);
+      expect(floor.south.length).toBeGreaterThanOrEqual(4);
       expect(floor.serviceCore).toBeTruthy();
     }
   });

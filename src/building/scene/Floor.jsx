@@ -1,6 +1,7 @@
 import building from "../config/building.json";
 import floorPlans from "../config/floors.json";
-import { RoomInterior, ServiceRooms } from "./Furniture";
+import { ReceptionDesk, RoomInterior } from "./Furniture";
+import { crowd } from "./People";
 import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 import { Box, GlassBox } from "./Primitives";
@@ -71,28 +72,13 @@ function Core({ index }) {
   const wallY = dimensions.wallHeight / 2 + 0.16;
   return (
     <group>
-      {index === 0 ? (
-        <group>
-          {/* Toward the corridor: a door into the WC and a door into the shelf room */}
-          <Box size={[0.75, dimensions.wallHeight, 0.12]} position={[-2.025, wallY, -dimensions.corridorWidth / 2]} color={palette.wall} />
-          <Box size={[1.5, dimensions.wallHeight, 0.12]} position={[0, wallY, -dimensions.corridorWidth / 2]} color={palette.wall} />
-          <Box size={[0.75, dimensions.wallHeight, 0.12]} position={[2.025, wallY, -dimensions.corridorWidth / 2]} color={palette.wall} />
-          <Box size={[0.9, 0.92, 0.12]} position={[-1.2, 2.78, -dimensions.corridorWidth / 2]} color={palette.wall} />
-          <Box size={[0.9, 0.92, 0.12]} position={[1.2, 2.78, -dimensions.corridorWidth / 2]} color={palette.wall} />
-          <Door x={-1.2} side={-1} wall="solid" />
-          <Door x={1.2} side={-1} wall="solid" />
-          <Box size={[4.8, dimensions.wallHeight, 0.12]} position={[0, wallY, -5.6]} color={palette.wall} />
-          <Box size={[0.12, dimensions.wallHeight, 4.35]} position={[0, wallY, -3.45]} color={palette.wall} />
-        </group>
-      ) : (
-        <Box size={[4.8, dimensions.wallHeight, 0.12]} position={[0, wallY, -dimensions.corridorWidth / 2]} color={palette.wall} />
-      )}
-      <Box size={[0.12, dimensions.wallHeight, 4.35]} position={[-2.4, dimensions.wallHeight / 2 + 0.16, -3.45]} color={palette.wall} />
-      <Box size={[0.12, dimensions.wallHeight, 4.35]} position={[2.4, dimensions.wallHeight / 2 + 0.16, -3.45]} color={palette.wall} />
+      {index > 0 && <Box size={[4.8, dimensions.wallHeight, 0.12]} position={[0, wallY, -dimensions.corridorWidth / 2]} color={palette.wall} />}
+      {index > 0 && <Box size={[0.12, dimensions.wallHeight, 4.35]} position={[-2.4, wallY, -3.45]} color={palette.wall} />}
+      {index > 0 && <Box size={[0.12, dimensions.wallHeight, 4.35]} position={[2.4, wallY, -3.45]} color={palette.wall} />}
       {/* The rooms beside the lift reach the glass of the shaft; the lobby wall runs from the shaft to the next room */}
       {[-1, 1].map((side) => (
         <group key={side}>
-          <Box size={[3.35, dimensions.wallHeight, 0.12]} position={[side * 3.125, dimensions.wallHeight / 2 + 0.16, dimensions.corridorWidth / 2]} color={palette.wall} />
+          {index > 0 && <Box size={[3.35, dimensions.wallHeight, 0.12]} position={[side * 3.125, wallY, dimensions.corridorWidth / 2]} color={palette.wall} />}
           <Box size={[0.12, dimensions.wallHeight, dimensions.depth / 2 - (elevator.z + 1.55)]} position={[side * 1.45, dimensions.wallHeight / 2 + 0.16, (elevator.z + 1.55 + dimensions.depth / 2) / 2]} color={palette.wall} />
         </group>
       ))}
@@ -115,7 +101,7 @@ function DoorLeaf({ doorRef, x }) {
   );
 }
 
-// Two large glass doors that slide apart for a while and close again, a podium level with the lobby floor, and a
+// Two large glass doors that slide apart for anyone who comes near and close again, a podium level with the lobby floor, and a
 // ramp up to it from the path.
 function Entrance() {
   const { palette } = building;
@@ -123,7 +109,12 @@ function Entrance() {
   const right = useRef();
   const open = useRef(0);
   useFrame(({ clock }, delta) => {
-    const wanted = clock.elapsedTime % 12 < 6 ? 1 : 0;
+    // Open while anyone who walks is within three metres of the doors.
+    let near = false;
+    crowd.forEach((body) => {
+      if (Math.hypot(body.position.x, body.position.z + dimensions.depth / 2 + 0.1) < 3) near = true;
+    });
+    const wanted = near ? 1 : 0;
     open.current += (wanted - open.current) * Math.min(1, delta * 2.5);
     if (left.current) left.current.position.x = -(0.72 + 1.32 * open.current);
     if (right.current) right.current.position.x = 0.72 + 1.32 * open.current;
@@ -208,7 +199,20 @@ export function Floor({ index }) {
         </group>
       ))}
 
-      {roomGrid.centers.map((x, roomIndex) => {
+      {(plan.dividers?.north ?? []).map((x) => (
+        <Box key={x} size={[0.12, dimensions.wallHeight, dimensions.depth / 2 - dimensions.corridorWidth / 2]} position={[x, dimensions.wallHeight / 2 + 0.16, 4.12]} color={palette.wall} />
+      ))}
+      {[["north", 1], ["south", -1]].flatMap(([name, side]) => plan[name].map((room, i) => {
+        const extent = (plan.extents ?? roomGrid.extents)[name][i];
+        const doorX = room.doorX ?? roomGrid.centers[i];
+        return (
+          <group key={`${name}${i}`}>
+            <CorridorWall room={room} x={doorX} side={side} />
+            <RoomInterior room={room} x={(extent[0] + extent[1]) / 2} side={side} width={extent[1] - extent[0]} />
+          </group>
+        );
+      }))}
+      {false && roomGrid.centers.map((x, roomIndex) => {
         const middle = (side) => roomGrid.extents[side === 1 ? "north" : "south"][roomIndex].reduce((a, b) => a + b) / 2;
         return (
           <group key={x}>
@@ -220,7 +224,7 @@ export function Floor({ index }) {
         );
       })}
       <Core index={index} />
-      {index === 0 && <ServiceRooms />}
+      {index === 0 && <ReceptionDesk />}
       <StairHall index={index} />
       {index === 0 && <Entrance />}
       {roomGrid.centers.map((x) => (

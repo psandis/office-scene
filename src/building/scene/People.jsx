@@ -5,6 +5,28 @@ import * as THREE from "three";
 import { clone as cloneSkeleton } from "three/examples/jsm/utils/SkeletonUtils.js";
 import peopleConfig from "../config/people.json";
 
+// Everyone who is walking, so that the entrance doors can open for them.
+export const crowd = new Set();
+
+// Where someone is on a route that is walked there and back at a steady pace.
+export function positionOnRoute(points, distance) {
+  const lengths = points.slice(1).map((p, i) => p.distanceTo(points[i]));
+  const total = lengths.reduce((a, b) => a + b, 0);
+  const lap = ((distance % (2 * total)) + 2 * total) % (2 * total);
+  const forward = lap <= total;
+  let remaining = forward ? lap : 2 * total - lap;
+  let segment = 0;
+  while (segment < lengths.length - 1 && remaining > lengths[segment]) {
+    remaining -= lengths[segment];
+    segment += 1;
+  }
+  const from = points[segment];
+  const to = points[segment + 1];
+  const position = new THREE.Vector3().lerpVectors(from, to, lengths[segment] ? remaining / lengths[segment] : 0);
+  const heading = forward ? Math.atan2(to.x - from.x, to.z - from.z) : Math.atan2(from.x - to.x, from.z - to.z);
+  return { position, heading };
+}
+
 export function Person({ modelFile, scale, config }) {
   const group = useRef();
   const { scene, animations } = useGLTF(`${import.meta.env.BASE_URL}models/${modelFile}.glb`);
@@ -22,8 +44,7 @@ export function Person({ modelFile, scale, config }) {
     return clone;
   }, [config.accent, scene]);
   const { actions } = useAnimations(animations, group);
-  const start = useMemo(() => new THREE.Vector3(...config.from), [config.from]);
-  const end = useMemo(() => config.to ? new THREE.Vector3(...config.to) : null, [config.to]);
+  const route = useMemo(() => (config.path ? config.path.map((p) => new THREE.Vector3(...p)) : null), [config.path]);
 
   useEffect(() => {
     const wanted = config.action.toLowerCase();
@@ -33,19 +54,23 @@ export function Person({ modelFile, scale, config }) {
     return () => clip?.fadeOut(0.2);
   }, [actions, config.action]);
 
+  useEffect(() => {
+    if (!route) return undefined;
+    const body = group.current;
+    crowd.add(body);
+    return () => crowd.delete(body);
+  }, [route]);
+
   useFrame(({ clock }) => {
-    if (!group.current || !end) return;
-    const loop = ((clock.elapsedTime / config.duration) + config.offset) % 2;
-    const forward = loop <= 1;
-    const progress = forward ? loop : 2 - loop;
-    group.current.position.lerpVectors(start, end, progress);
-    const dx = forward ? end.x - start.x : start.x - end.x;
-    const dz = forward ? end.z - start.z : start.z - end.z;
-    group.current.rotation.y = Math.atan2(dx, dz);
+    if (!group.current || !route) return;
+    const distance = clock.elapsedTime * (config.speed ?? 1.3) + (config.offset ?? 0) * 10;
+    const { position, heading } = positionOnRoute(route, distance);
+    group.current.position.copy(position);
+    group.current.rotation.y = heading;
   });
 
   return (
-    <group ref={group} position={config.from} rotation={[0, config.rotation ?? 0, 0]} scale={scale}>
+    <group ref={group} position={config.path ? config.path[0] : config.from} rotation={[0, config.rotation ?? 0, 0]} scale={scale}>
       <primitive object={model} />
     </group>
   );
