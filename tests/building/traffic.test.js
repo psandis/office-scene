@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import surroundings from "../../src/building/config/surroundings.json";
-import { carsOut, trafficDensity } from "../../src/building/trafficDensity";
+import { carsOut, clockJumped, trafficDensity } from "../../src/building/trafficDensity";
 
 describe("the traffic of the street", () => {
   it("has a value for every hour between 0 and 1", () => {
@@ -24,5 +24,20 @@ describe("the traffic of the street", () => {
     expect(carsOut(8, most)).toBeGreaterThanOrEqual(8);
     expect(carsOut(3, most)).toBeLessThanOrEqual(1);
     expect(carsOut(12, most)).toBeGreaterThan(carsOut(3, most));
+  });
+});
+
+describe("a moved clock", () => {
+  const limit = surroundings.traffic.jumpHours;
+  it("is not mistaken for a clock that runs, at any speed it can run", () => {
+    // 300x for a long frame: a tenth of a second is half a minute of the world.
+    expect(clockJumped(8, 8 + (0.1 * 300) / 3600, limit)).toBe(false);
+    expect(clockJumped(8, 8, limit)).toBe(false);
+    expect(clockJumped(23.999, 0.001, limit)).toBe(false);
+  });
+  it("is noticed when it is moved by hand, forward or back, across midnight too", () => {
+    expect(clockJumped(8.75, 7.58, limit)).toBe(true);
+    expect(clockJumped(7.58, 15.27, limit)).toBe(true);
+    expect(clockJumped(23.9, 3, limit)).toBe(true);
   });
 });

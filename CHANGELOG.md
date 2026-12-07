@@ -4,6 +4,14 @@ Times are the author's local time (Central European Time).
 
 ## 2026-12-07
 
+### 14:16 Car lights, turn signals, a street without convoys and waiting for room
+
+- The cars have lights. At dusk, and by the same measure that lights the street lamps, the headlights of a moving car glow and put a pool of light on the road in front of it (a flat soft shape, not a real light, so that many cars cost nothing). The tail lights glow and are brighter when the car brakes. A parked car has its lights off
+- The cars of the people who come to work use their turn signal: to the right while they turn into the bay, to the left while they wait in the lane to pull out. They wait at the edge of the lane until no vehicle is coming from behind within sixteen metres (`laneBusy` in `safety.js`, with its distances in `surroundings.json`); a test checks the rule
+- The cars of the street no longer come in a bunch. At the start they are spread evenly along the lanes (`startPositions` in `trafficLayout.js`, tested with several random seeds to keep every gap within half to one and a half times the even one), and when the street wants more cars they come onto the map one at a time, some seconds apart. Up to twelve are out at once
+- When the clock is moved by hand, the street is filled again for the new hour at once with the right number of cars (`clockJumped` in `trafficDensity.js`, tested not to mistake a running clock, even at 300x, for a moved one). A first version of this test was wrong and reset all cars on every frame; it was fixed before this entry
+- The Arrive button is at 07:34 and the Leave button at 15:16, a minute before the first person comes and before the first leaves
+
 ### 14:11 A slider for the time, a crossing that does not flicker and brighter lamps
 
 - The clock has a slider for the time of day, so that the clock can be moved to any minute, for example to watch the people come to work or go home. The buttons jump to Arrive (07:40, when the first people come), Day (12:00), Leave (16:10, when the first go home), Evening (19:30) and Night (23:30). Checked in the browser, on a wide and a narrow screen: the slider and the buttons set the clock (07:59, 16:29, 07:40, 16:10), nothing overlaps and there are no errors. On a narrow screen only the slider is shown

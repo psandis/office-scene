@@ -109,7 +109,7 @@ describe("the kitchen", () => {
   });
 });
 
-import { blocked } from "../../src/building/brain/safety";
+import { blocked, laneBusy } from "../../src/building/brain/safety";
 
 describe("vehicles and people", () => {
   it("stop for anyone close or in the way ahead, and for no one behind", () => {
@@ -118,5 +118,17 @@ describe("vehicles and people", () => {
     expect(blocked([{ x: -6, z: 0 }], 0, 0, 1, 0)).toBe(false);
     expect(blocked([{ x: 3, z: 6 }], 0, 0, 1, 0)).toBe(false);
     expect(blocked([], 0, 0, 1, 0)).toBe(false);
+  });
+});
+
+describe("pulling out into a lane", () => {
+  const lane = -24.6;
+  it("waits for a vehicle coming along the lane from behind and goes when there is room", () => {
+    const near = new Map([["a", { x: 8, z: lane }]]);
+    expect(laneBusy(near, "me", 0, lane)).toBe(true);
+    expect(laneBusy(new Map([["a", { x: 30, z: lane }]]), "me", 0, lane)).toBe(false);
+    expect(laneBusy(new Map([["a", { x: -20, z: lane }]]), "me", 0, lane)).toBe(false);
+    expect(laneBusy(new Map([["a", { x: 8, z: -20.2 }]]), "me", 0, lane)).toBe(false);
+    expect(laneBusy(new Map([["me", { x: 1, z: lane }]]), "me", 0, lane)).toBe(false);
   });
 });

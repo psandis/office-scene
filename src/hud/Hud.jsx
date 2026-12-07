@@ -174,7 +174,7 @@ function Drawer() {
 // The clock of the world at the top: the hour, the part of the day, pause, speed and a jump to any part of the day.
 function ClockBar() {
   useSyncExternalStore(timeStore.subscribe, timeStore.version)
-  const jumps = [['Arrive', 7.67], ['Day', 12], ['Leave', 16.17], ['Evening', 19.5], ['Night', 23.5]]
+  const jumps = [['Arrive', 7.575], ['Day', 12], ['Leave', 15.27], ['Evening', 19.5], ['Night', 23.5]]
   const phase = phaseOf(timeStore.hour)
   return (
     <div className="clockbar">

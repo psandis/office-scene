@@ -2,6 +2,8 @@ import { useFrame } from '@react-three/fiber'
 import { useRef } from 'react'
 import * as THREE from 'three'
 import cars from '../config/cars.json'
+import surroundings from '../config/surroundings.json'
+import { atmosphere } from '../world/atmosphere'
 import { doorLayout, getCarModel, recolored } from '../carModels'
 
 function Box({ size, position, color, roughness = 0.55, metalness = 0.05, transparent = false, opacity = 1 }) {
@@ -89,7 +91,91 @@ function Door({ side, model, openness, openRef }) {
   )
 }
 
-function Body({ model }) {
+// How dark it is, from 0 in the day to 1 at night: the lamps and the lights of the cars come on by it.
+const { from: DUSK, full: DARK } = surroundings.lamps.light
+const darkness = () => Math.max(0, Math.min(1, (atmosphere.dark.value - DUSK) / (DARK - DUSK)))
+
+// The headlights and the tail lights: they glow at night while the car is moving, and the tail lights are brighter
+// when the car brakes. `lightsRef.current` is { moving: 0 or 1, brake: 0 or 1 }; a parked car has none.
+function CarLights({ model, lightsRef }) {
+  const front = useRef()
+  const rear = useRef()
+  const blinkers = useRef([])
+  const halfLength = model.length / 2
+  useFrame(() => {
+    const state = lightsRef?.current
+    const level = darkness() * (state?.moving ?? 0)
+    if (front.current) front.current.material.emissiveIntensity = level * 3
+    if (rear.current) rear.current.material.emissiveIntensity = level * 1.2 + (state?.brake ?? 0) * 2.6
+    // The turn signal blinks about twice a second on the side the car is turning to: +1 to the right, -1 to the left.
+    const on = Math.sin(performance.now() / 160) > 0
+    blinkers.current.forEach((mesh) => {
+      if (!mesh) return
+      const wanted = state?.signal ?? 0
+      mesh.material.emissiveIntensity = wanted !== 0 && Math.sign(mesh.userData.side) === (wanted > 0 ? -1 : 1) && on ? 4 : 0
+    })
+  })
+  return (
+    <>
+      {[[-1, 1], [1, 1], [-1, -1], [1, -1]].map(([side, end], k) => (
+        <mesh key={k} ref={(el) => { blinkers.current[k] = el; if (el) el.userData.side = side }} position={[side * (model.width / 2 - 0.2), 0.9, end * (halfLength + 0.06)]}>
+          <boxGeometry args={[0.2, 0.09, 0.04]} />
+          <meshStandardMaterial color="#c98a1a" roughness={0.3} emissive="#ffa21a" emissiveIntensity={0} />
+        </mesh>
+      ))}
+      <mesh ref={front} position={[0, 0.88, halfLength + 0.075]}>
+        <boxGeometry args={[model.width * 0.5, 0.1, 0.035]} />
+        <meshStandardMaterial color="#e7edf0" roughness={0.2} emissive="#fff0c8" emissiveIntensity={0} />
+      </mesh>
+      <mesh ref={rear} position={[0, 0.88, -halfLength - 0.075]}>
+        <boxGeometry args={[model.width * 0.54, 0.1, 0.035]} />
+        <meshStandardMaterial color="#b83f38" roughness={0.25} emissive="#ff2418" emissiveIntensity={0} />
+      </mesh>
+    </>
+  )
+}
+
+// A pool of light on the road in front of a moving car at night, as a flat soft shape, so that no real light is needed.
+let poolTexture
+function pool() {
+  if (!poolTexture) {
+    const canvas = document.createElement('canvas')
+    canvas.width = 128
+    canvas.height = 256
+    const g = canvas.getContext('2d')
+    const fade = g.createLinearGradient(0, 0, 0, 256)
+    fade.addColorStop(0, 'rgba(255, 238, 190, 0.95)')
+    fade.addColorStop(1, 'rgba(255, 238, 190, 0)')
+    g.fillStyle = fade
+    g.beginPath()
+    g.moveTo(40, 0)
+    g.lineTo(88, 0)
+    g.lineTo(128, 256)
+    g.lineTo(0, 256)
+    g.closePath()
+    g.fill()
+    poolTexture = new THREE.CanvasTexture(canvas)
+  }
+  return poolTexture
+}
+
+function LightPool({ model, lightsRef }) {
+  const mesh = useRef()
+  useFrame(() => {
+    if (!mesh.current) return
+    const level = darkness() * (lightsRef?.current?.moving ?? 0)
+    mesh.current.visible = level > 0.02
+    mesh.current.material.opacity = level * 0.55
+  })
+  return (
+    <mesh ref={mesh} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.04, model.length / 2 + 4.2]} visible={false}>
+      <planeGeometry args={[3.6, 8.4]} />
+      <meshBasicMaterial map={pool()} transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+    </mesh>
+  )
+}
+
+function Body({ model, lightsRef }) {
   const { front: doorFront, rear: doorRear } = doorLayout(model)
   const halfLength = model.length / 2
   const frontLength = halfLength - doorFront
@@ -116,8 +202,7 @@ function Body({ model }) {
       <Box size={[model.width * 0.75, model.roofHeight - 1.13, 0.055]} position={[0, (model.roofHeight + 1.13) / 2, cabinRear]} color="#90b8c2" roughness={0.12} transparent opacity={0.4} />
       <Box size={[model.width * 0.78, 0.19, 0.1]} position={[0, 0.73, halfLength + 0.02]} color="#252a2c" />
       <Box size={[model.width * 0.78, 0.19, 0.1]} position={[0, 0.73, -halfLength - 0.02]} color="#252a2c" />
-      <Box size={[model.width * 0.5, 0.1, 0.035]} position={[0, 0.88, halfLength + 0.075]} color="#e7edf0" roughness={0.2} />
-      <Box size={[model.width * 0.54, 0.1, 0.035]} position={[0, 0.88, -halfLength - 0.075]} color="#b83f38" roughness={0.25} />
+      <CarLights model={model} lightsRef={lightsRef} />
       {[-1, 1].flatMap((side) => [-1, 1].map((end) => <Wheel key={`${side}-${end}`} x={side * (model.width / 2 + 0.015)} z={end * model.wheelbase / 2} radius={wheelRadius} />))}
     </group>
   )
@@ -125,12 +210,13 @@ function Body({ model }) {
 
 // A car with a door that opens. `openRef.current`, from 0 to 1, says how far; its nose points toward +z, its driver's
 // door is on the -x side, and its ground is at its feet.
-export function CarModel({ model: modelId, color, openRef, openness = 0 }) {
+export function CarModel({ model: modelId, color, openRef, openness = 0, lightsRef }) {
   const model = recolored(getCarModel(modelId), color);
   return (
     <group>
       <Interior model={model} />
-      <Body model={model} />
+      <Body model={model} lightsRef={lightsRef} />
+      <LightPool model={model} lightsRef={lightsRef} />
       <Door side={-1} model={model} openness={openness} openRef={openRef} />
       <Door side={1} model={model} openness={0} />
     </group>

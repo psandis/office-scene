@@ -126,11 +126,11 @@ export function carWays(person) {
   const turned = Math.PI * 1.5;
   return {
     park: [x, y, clearance.bayZ],
-    in: [drive([[clearance.entryX, y, clearance.lane], [x + 4, y, clearance.lane]], clearance.laneSpeed), drive([[x + 4, y, clearance.lane], [x, y, -28.3], [x, y, clearance.bayZ]], clearance.lotSpeed, { easeOut: true, ease: clearance.ease })],
+    in: [drive([[clearance.entryX, y, clearance.lane], [x + 4, y, clearance.lane]], clearance.laneSpeed), drive([[x + 4, y, clearance.lane], [x, y, -28.3], [x, y, clearance.bayZ]], clearance.lotSpeed, { easeOut: true, ease: clearance.ease, signal: 1 })],
     out: [
       { kind: "walk", points: back.points, speed: clearance.lotSpeed, reverse: true, easeIn: true, easeOut: true, ease: clearance.ease },
-      { kind: "stay", at: back.end, seconds: clearance.gearPause, heading: turned },
-      { kind: "walk", points: [back.end, [clearance.exitX, y, clearance.lane]], speed: clearance.laneSpeed, easeIn: true, ease: clearance.ease },
+      { kind: "stay", at: back.end, seconds: clearance.gearPause, heading: turned, gear: true, signal: -1 },
+      { kind: "walk", points: [back.end, [clearance.exitX, y, clearance.lane]], speed: clearance.laneSpeed, easeIn: true, ease: clearance.ease, signal: -1 },
     ],
     back,
   };

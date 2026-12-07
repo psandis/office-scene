@@ -27,3 +27,15 @@ export function blocked(people, x, z, dirX, dirZ) {
   }
   return false;
 }
+
+// A car at (x, z) that wants to pull out into a lane that runs toward -x waits while another vehicle is coming along that
+// lane from behind it: within `behind` metres on the +x side, or still beside it.
+export function laneBusy(vehicles, self, x, z) {
+  for (const [id, v] of vehicles) {
+    if (id === self) continue;
+    if (Math.abs(v.z - z) > safety.laneWidth) continue;
+    const behind = v.x - x;
+    if (behind > -safety.alongside && behind < safety.mergeGap) return true;
+  }
+  return false;
+}
