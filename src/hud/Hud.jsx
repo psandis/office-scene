@@ -4,7 +4,7 @@ import building from '../building/config/building.json'
 import floors from '../building/config/floors.json'
 import time from '../building/config/time.json'
 import ui from '../data/ui.json'
-import { people, statusOf } from '../building/brain/story'
+import { dayMarks, people, statusOf } from '../building/brain/story'
 import { formatClock, phaseOf } from '../building/world/timeOfDay'
 import { timeStore } from '../building/world/timeStore'
 import './Hud.css'
@@ -172,9 +172,12 @@ function Drawer() {
 }
 
 // The clock of the world at the top: the hour, the part of the day, pause, speed and a jump to any part of the day.
+// A button is lit while the clock is at the time it jumps to, give or take a quarter of an hour.
+const near = (hour, target) => Math.abs(((hour - target + 36) % 24) - 12) < 0.25
+
 function ClockBar() {
   useSyncExternalStore(timeStore.subscribe, timeStore.version)
-  const jumps = [['Arrive', 7.575], ['Day', 12], ['Leave', 15.27], ['Evening', 19.5], ['Night', 23.5]]
+  const jumps = [['Arrive', dayMarks.arrive], ['Day', 12], ['Leave', dayMarks.leave], ['Evening', 19.5], ['Night', 23.5]]
   const phase = phaseOf(timeStore.hour)
   return (
     <div className="clockbar">
@@ -198,7 +201,7 @@ function ClockBar() {
         aria-label="Time of day"
       />
       <div className="clock-jumps">
-        {jumps.map(([name, hour]) => <button type="button" key={name} className={`chip ${phase === name ? 'on' : ''}`} onClick={() => timeStore.set(hour)}>{name}</button>)}
+        {jumps.map(([name, hour]) => <button type="button" key={name} className={`chip ${near(timeStore.hour, hour) ? 'on' : ''}`} onClick={() => timeStore.set(hour)}>{name}</button>)}
       </div>
     </div>
   )

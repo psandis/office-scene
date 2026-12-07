@@ -4,6 +4,14 @@ Times are the author's local time (Central European Time).
 
 ## 2026-12-07
 
+### 14:29 All traffic is a function of the time of day, like the ducks, and the buttons of the clock land where something happens
+
+- The cars of the street are no longer simulated. A plan of the traffic of the whole day is made once (`src/building/traffic/`): which cars drive along which lane at which time follows the hour (busy at the start and the end of the working day, quiet at night), and a car is only part of the plan if it has room. At every moment the cars are where the plan says, from the time of the day alone, so they are right when the clock is moved, run fast or stopped, and nothing hops. The same holds for the vehicles of the people (their cars and the bus), which no longer wait or give way as they go; the plan leaves room for them
+- A car stops before the crossing while someone is on it and goes when it is clear, braking and starting at a rate a car can (at most 4 metres a second each second); at most one car waits at the line. The people's crossing times are taken from their own timelines, so a car and a person are never on the crossing together. Tests check this for the whole day, and that cars keep at least twelve metres between them, that the lanes are left alone while the vehicles of the people use them, that the vehicles of the people are never near anyone on foot, and that the same moment gives the same cars every time
+- The dynamic checks that made vehicles wait for people and each other, and their tests, were removed
+- The Arrive and Leave buttons land ten seconds before the first person comes to work and before the first goes home (workers only; the two visitors do not count); the times are worked out from the schedule. Checked in the browser: after Arrive, one person was walking in half a minute, and after Leave, one was walking out in less than a minute (the arrivals are spread over the morning, so at normal speed one comes at a time; at 10x they follow each other quickly)
+- The button of the clock that is lit is now the one nearest to the time shown (within a quarter of an hour), not the one of the part of the day, which lit Day after a jump to Leave
+
 ### 14:20 The lamps of the parking lot are drawn, and its lines match its bays
 
 - The lamps along the street and in the parking lot were in the configuration but the drawing still used an old fixed list of six, so the parking lot had no lamps. The drawing now takes every lamp from `lamps` in `surroundings.json` (five in the lot, behind its bays). Tests check that the lot has lamps spread along it, that every bay is within the reach of a lamp, and that the drawing reads the configuration instead of a list of its own

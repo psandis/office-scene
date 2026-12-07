@@ -260,17 +260,7 @@
     }
   },
   "traffic": {
-    "cars": 12,
     "speed": 7,
-    "colors": [
-      "#c94b3c",
-      "#3c6fc9",
-      "#e0c34a",
-      "#d9dde0",
-      "#2f343a",
-      "#4aa36b"
-    ],
-    "gap": 8,
     "density": [
       0.03,
       0.02,
@@ -297,8 +287,18 @@
       0.1,
       0.05
     ],
-    "spawnGap": 7,
-    "jumpHours": 0.05
+    "slotSeconds": 6,
+    "fill": 0.9,
+    "brake": 2.2,
+    "maxWait": 90,
+    "stopOffset": 6,
+    "margins": {
+      "before": 1,
+      "pass": 2.5,
+      "restart": 4.8
+    },
+    "crossHalf": 2.4,
+    "vehicleMargin": 7
   },
   "nearLots": [
     {
@@ -444,18 +444,7 @@
     "doorReach": 4.2,
     "noseMargin": 0.3,
     "arcPoints": 14,
-    "gearPause": 0.5,
-    "maxHold": 120
-  },
-  "safety": {
-    "around": 2.2,
-    "ahead": 7,
-    "cone": 0.7,
-    "carsAround": 3.2,
-    "carsAhead": 6.5,
-    "laneWidth": 1.6,
-    "alongside": 4,
-    "mergeGap": 16
+    "gearPause": 0.5
   },
   "bus": {
     "stopX": -16,

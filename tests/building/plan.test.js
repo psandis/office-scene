@@ -5,7 +5,7 @@ import { planDay } from "../../src/building/brain/plan";
 import schedule from "../../src/building/config/schedule.json";
 import { DAY_SECONDS, toHour } from "../../src/building/brain/clockTime";
 import { lobbyObstacles } from "../../src/building/lobby";
-import { people as story } from "../../src/building/brain/story";
+import { dayMarks, people as story } from "../../src/building/brain/story";
 
 const graph = buildGraph();
 const days = schedule.people.map((person) => ({ person, day: planDay(person, graph, DAY_SECONDS) }));
@@ -195,5 +195,21 @@ describe("the working day follows the clock of the world", () => {
     for (const hour of [0, 2, 4, 21, 23]) {
       for (const { person, day } of days) expect(stateAt(day, (hour / 24) * DAY_SECONDS).hidden, `${person.id} at ${hour}:00`).toBe(true);
     }
+  });
+});
+
+describe("the buttons of the clock", () => {
+  const present = (hour) => story.filter((p) => !stateAt(p.timeline, hour * 3600).hidden);
+  const walking = (hour) => story.filter((p) => stateAt(p.timeline, hour * 3600).mode === "walk");
+
+  it("Arrive lands just before the first person comes, and one comes within half a minute", () => {
+    expect(present(dayMarks.arrive - 0.01).filter((p) => !p.visitor)).toHaveLength(0);
+    expect(present(dayMarks.arrive + 30 / 3600).length).toBeGreaterThan(0);
+  });
+
+  it("Leave lands just before the first person goes home, and someone is leaving within a minute", () => {
+    const sitting = (hour) => story.filter((p) => stateAt(p.timeline, hour * 3600).mode === "sit" && !p.visitor).length;
+    expect(sitting(dayMarks.leave)).toBeGreaterThan(sitting(dayMarks.leave + 60 / 3600) - 1);
+    expect(walking(dayMarks.leave + 45 / 3600).filter((p) => !p.visitor).length).toBeGreaterThan(0);
   });
 });

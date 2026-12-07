@@ -10,13 +10,3 @@ export function trafficDensity(hour) {
   const t = h - low;
   return density[low] * (1 - t) + density[(low + 1) % 24] * t;
 }
-
-// How many of the cars of the street are out at this hour.
-export const carsOut = (hour, most) => Math.round(trafficDensity(hour) * most);
-
-// Whether the clock was moved by hand between two moments: it moved further than it can run in a frame, the turn of
-// midnight counted as a small step.
-export function clockJumped(before, now, limit) {
-  const step = ((now - before + 36) % 24) - 12;
-  return Math.abs(step) > limit;
-}

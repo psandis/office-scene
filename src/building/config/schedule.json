@@ -208,7 +208,8 @@
         }
       ],
       "bus": true,
-      "from": "08:55"
+      "from": "08:55",
+      "visitor": true
     },
     {
       "id": "lena",
@@ -258,7 +259,8 @@
         }
       ],
       "vehicle": true,
-      "from": "09:50"
+      "from": "09:50",
+      "visitor": true
     },
     {
       "id": "otto",

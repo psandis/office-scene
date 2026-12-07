@@ -68,3 +68,17 @@ export function statusOf(person, elapsed) {
   if (person.vehicle && state.position[2] < -27) return { text: "Walking to the crossing" };
   return { text: "Walking" };
 }
+
+// The first moment someone comes to work and the first moment someone goes home from work, in hours of the day, from the
+// schedule: the buttons of the clock jump to just before them. Visitors do not count.
+export const dayMarks = (() => {
+  const workers = people.filter((person) => !person.visitor);
+  const present = (person) => person.timeline.legs.filter((leg) => leg.kind !== "away");
+  const first = Math.min(...workers.map((person) => present(person)[0].start));
+  const leaving = Math.min(...workers.map((person) => {
+    const sits = person.timeline.legs.filter((leg) => leg.kind === "sit");
+    const last = sits.at(-1);
+    return last.start + last.seconds;
+  }));
+  return { arrive: (first - 10) / 3600, leave: (leaving - 10) / 3600 };
+})();

@@ -7,7 +7,7 @@ import useStore from "../../store";
 import { createArms } from "../../world/armPose";
 import { createSitter } from "../../world/sitPose";
 import { stateAt } from "../brain/itinerary";
-import { chairOut, positions, vehicleHolds } from "../brain/registry";
+import { chairOut, positions } from "../brain/registry";
 import { people, storyTime } from "../brain/story";
 import time from "../config/time.json";
 import { timeStore } from "../world/timeStore";
@@ -82,7 +82,7 @@ function Walker({ person }) {
     // The people keep the pace of the clock: faster when it is sped up, still when it is paused.
     const pace = timeStore.paused ? 0 : timeStore.speed;
     const step = Math.min(delta, 0.05) * Math.min(pace, time.maxMotion);
-    const state = stateAt(person.timeline, storyTime() - (vehicleHolds.get(`${person.id}-car`) ?? vehicleHolds.get(`${person.id}-bus`) ?? 0));
+    const state = stateAt(person.timeline, storyTime());
     body.visible = !state.hidden;
     if (state.hidden) {
       crowd.delete(body);
