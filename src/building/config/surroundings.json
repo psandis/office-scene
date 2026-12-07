@@ -347,5 +347,27 @@
     "cone": 0.7,
     "carsAround": 3.2,
     "carsAhead": 6.5
+  },
+  "bus": {
+    "stopX": -16,
+    "lane": -20.2,
+    "entryX": -88,
+    "exitX": 88,
+    "speed": 8,
+    "slowSpeed": 2.6,
+    "slowFrom": 14,
+    "doorWait": 7,
+    "doorSide": -1,
+    "doorAt": 2.8,
+    "length": 9.6,
+    "width": 2.5,
+    "height": 2.9,
+    "colors": {
+      "body": "#2f7f8f",
+      "stripe": "#f2f2ee",
+      "glass": "#1d2a32",
+      "sign": "#ffb23c",
+      "roof": "#c9ced1"
+    }
   }
 }

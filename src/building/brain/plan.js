@@ -108,12 +108,24 @@ export function carWays(person) {
   };
 }
 
+// The way of a bus along the lane to the stop and away from it, slowing before the stop and speeding up after it.
+export function busWays() {
+  const { bus } = surroundings;
+  const y = surroundings.tops.road;
+  const drive = (points, speed) => ({ kind: "walk", points, speed });
+  return {
+    in: [drive([[bus.entryX, y, bus.lane], [bus.stopX - bus.slowFrom, y, bus.lane]], bus.speed), drive([[bus.stopX - bus.slowFrom, y, bus.lane], [bus.stopX, y, bus.lane]], bus.slowSpeed)],
+    out: [drive([[bus.stopX, y, bus.lane], [bus.stopX + bus.slowFrom, y, bus.lane]], bus.slowSpeed), drive([[bus.stopX + bus.slowFrom, y, bus.lane], [bus.exitX, y, bus.lane]], bus.speed)],
+    stop: [bus.stopX, y, bus.lane],
+  };
+}
+
 export function planDay(person, graph, cycle) {
   const speed = person.speed ?? 1.3;
   const start = person.start;
-  const arrival = person.vehicle ? carWays(person).in.reduce((sum, leg) => sum + legLength(leg.points) / leg.speed, 0) : 0;
+  const arrival = person.bus ? busWays().in.reduce((sum, leg) => sum + legLength(leg.points) / leg.speed, 0) : person.vehicle ? carWays(person).in.reduce((sum, leg) => sum + legLength(leg.points) / leg.speed, 0) : 0;
   // Someone who comes by car starts to walk once the car has parked and the door has opened.
-  const lead = (person.delay ?? 0) + (person.vehicle ? arrival + clearance.doorWait : 0);
+  const lead = (person.delay ?? 0) + (person.bus ? arrival + surroundings.bus.doorWait / 2 : person.vehicle ? arrival + clearance.doorWait : 0);
   const legs = [{ kind: "away", seconds: lead }];
   let here = start;
   let first = true;
@@ -161,6 +173,23 @@ export function planCar(person, day, cycle) {
     ...ways.in,
     { kind: "stay", at: ways.park, seconds: Math.max(1, leaves - arrives), heading: Math.PI },
     ...ways.out,
+  ];
+  return buildTimeline(legs, cycle);
+}
+
+// A bus comes for its passenger twice: to bring them, and, at the end of the day, to take them home from the stop.
+export function planBus(person, day, cycle) {
+  const ways = busWays();
+  const driveIn = ways.in.reduce((sum, leg) => sum + legLength(leg.points) / leg.speed, 0);
+  const wait = surroundings.bus.doorWait;
+  const first = (person.delay ?? 0) + driveIn;
+  const home = day.used + 2;
+  const heading = Math.PI / 2;
+  const legs = [
+    { kind: "away", seconds: person.delay ?? 0 }, ...ways.in,
+    { kind: "stay", at: ways.stop, seconds: wait, heading }, ...ways.out,
+    { kind: "away", seconds: Math.max(1, home - 4 - driveIn - (first + wait + ways.out.reduce((sum, leg) => sum + legLength(leg.points) / leg.speed, 0))) }, ...ways.in,
+    { kind: "stay", at: ways.stop, seconds: wait, heading }, ...ways.out,
   ];
   return buildTimeline(legs, cycle);
 }

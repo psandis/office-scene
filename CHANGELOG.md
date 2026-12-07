@@ -4,6 +4,11 @@ Times are the author's local time (Central European Time).
 
 ## 2026-12-07
 
+### 01:06 A bus to the bus stop
+
+- A city bus, built from solids because no free bus model was found, drives along the lane to the stop, waits with its doors on the sidewalk side and drives away. Mika comes to work by it, and at the end of the day a second bus brings him to the stop and takes him home. The bus stops for people and other cars like every other vehicle. Its size and colours, its speeds and the stop are under `bus` in `surroundings.json`
+- Jari walks to work again, so that his talk with Aino at their desks takes place when both are there
+
 ### 01:04 Lights at night, named desks and the park settings in the configuration
 
 - The building lights up as it grows dark: bars along the ceilings of the corridor and the rooms, and lamps that light the floors, so it glows through its glass at night. When they come on and how strong they are is under `lights` in `building.json`

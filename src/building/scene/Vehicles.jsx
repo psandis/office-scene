@@ -4,6 +4,7 @@ import { stateAt } from "../brain/itinerary";
 import { positions, vehiclePositions } from "../brain/registry";
 import { blocked, blockedByVehicles } from "../brain/safety";
 import { storyTime, vehicles } from "../brain/story";
+import { BusModel } from "./Bus";
 import { CarModel } from "./Car";
 
 const TURN_RATE = 2.2;
@@ -51,7 +52,7 @@ function Vehicle({ vehicle }) {
   });
   return (
     <group ref={group} visible={false}>
-      <CarModel model={vehicle.model} />
+      {vehicle.bus ? <BusModel /> : <CarModel model={vehicle.model} />}
     </group>
   );
 }

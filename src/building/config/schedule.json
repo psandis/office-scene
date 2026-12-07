@@ -165,7 +165,7 @@
       "id": "mika",
       "name": "Mika",
       "accent": "#6b4a8a",
-      "start": "edgeE",
+      "start": "bus.door",
       "delay": 4,
       "speed": 1.3,
       "errands": [
@@ -173,7 +173,7 @@
           "go": "sofaW.0",
           "sit": 26,
           "notes": {
-            "start": "Mika arrives and waits in the lobby",
+            "start": "Mika steps off the bus and waits in the lobby",
             "arrive": "Mika sits down to wait"
           },
           "say": [
@@ -203,7 +203,8 @@
             "leave": "Mika leaves"
           }
         }
-      ]
+      ],
+      "bus": true
     },
     {
       "id": "lena",
