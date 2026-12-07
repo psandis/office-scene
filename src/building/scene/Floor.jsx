@@ -7,6 +7,8 @@ import { useRef } from "react";
 import { Box, GlassBox } from "./Primitives";
 import { StairHall } from "./Stairs";
 import NightLights from "./NightLights";
+import time from "../config/time.json";
+import { timeStore } from "../world/timeStore";
 import { facadePanes, facadePosts, glassBottom, glassTop } from "../facade";
 
 function Door({ x, side, wall }) {
@@ -145,7 +147,8 @@ function Entrance() {
   const left = useRef();
   const right = useRef();
   const open = useRef(0);
-  useFrame(({ clock }, delta) => {
+  useFrame(({ clock }, realDelta) => {
+    const delta = realDelta * Math.min(timeStore.pace, time.maxMotion);
     // Open while anyone who walks is within three metres of the doors.
     let near = false;
     crowd.forEach((body) => {

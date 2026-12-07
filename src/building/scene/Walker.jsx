@@ -9,6 +9,8 @@ import { createSitter } from "../../world/sitPose";
 import { stateAt } from "../brain/itinerary";
 import { chairOut, positions, vehicleHolds } from "../brain/registry";
 import { people, storyTime } from "../brain/story";
+import time from "../config/time.json";
+import { timeStore } from "../world/timeStore";
 import peopleConfig from "../config/people.json";
 import { crowd } from "./People";
 import "./Bubble.css";
@@ -77,8 +79,10 @@ function Walker({ person }) {
   useFrame(({ clock }, delta) => {
     const body = group.current;
     if (!body) return;
-    const step = Math.min(delta, 0.05);
-    const state = stateAt(person.timeline, storyTime(clock.elapsedTime) - (vehicleHolds.get(`${person.id}-car`) ?? vehicleHolds.get(`${person.id}-bus`) ?? 0));
+    // The people keep the pace of the clock: faster when it is sped up, still when it is paused.
+    const pace = timeStore.paused ? 0 : timeStore.speed;
+    const step = Math.min(delta, 0.05) * Math.min(pace, time.maxMotion);
+    const state = stateAt(person.timeline, storyTime() - (vehicleHolds.get(`${person.id}-car`) ?? vehicleHolds.get(`${person.id}-bus`) ?? 0));
     body.visible = !state.hidden;
     if (state.hidden) {
       crowd.delete(body);

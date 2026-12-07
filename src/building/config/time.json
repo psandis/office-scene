@@ -1,10 +1,10 @@
 {
-  "dayMinutes": 12,
   "startHour": 8.75,
   "speeds": [
     1,
-    4,
-    12
+    10,
+    60,
+    300
   ],
   "evening": {
     "from": 19.5,
@@ -202,5 +202,6 @@
     "play": "Play",
     "atFire": "At the fire",
     "title": "Time of day"
-  }
+  },
+  "maxMotion": 6
 }

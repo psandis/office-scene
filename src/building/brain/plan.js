@@ -4,6 +4,8 @@ import nav from "../config/navigation.json";
 import surroundings from "../config/surroundings.json";
 import building from "../config/building.json";
 import { findRoute, floorY, pointOf } from "./graph";
+import { carModels, getCarModel } from "../carModels";
+import { toSeconds } from "./clockTime";
 import { SIT_RISE, buildTimeline, sitPrep } from "./itinerary";
 import { MEETING_CHAIR } from "../meeting";
 
@@ -97,16 +99,40 @@ export function rounded(points, radius) {
   return out;
 }
 
+// Backing out of a bay: straight back until the nose is clear of the cars on both sides, then in a curve that turns the
+// car until its nose points along the lane, a short stop, and straight ahead. `arc` gives the points of the curve.
+export function backingOut(x, y, noseClear, lane, turns) {
+  const radius = lane - noseClear;
+  const points = [[x, y, clearance.bayZ], [x, y, noseClear]];
+  for (let k = 1; k <= turns; k++) {
+    const angle = (k / turns) * (Math.PI / 2);
+    points.push([x + radius - radius * Math.cos(angle), y, noseClear + radius * Math.sin(angle)]);
+  }
+  // A short straight at the end, so that the nose points exactly along the lane.
+  const end = [x + radius + 0.4, y, lane];
+  points.push(end);
+  return { points, radius, end };
+}
+
 export function carWays(person) {
-  const { lot } = surroundings;
   const x = bayX(person);
   const y = surroundings.tops.road;
   const drive = (points, speed, extra = {}) => ({ kind: "walk", points: rounded(points, clearance.turnRadius), speed, ...extra });
-  const [turnX, turnZ] = clearance.turnTo;
+  const model = getCarModel(nav.carSlots[person.start].model);
+  // The longest car there is stands in the next bay, so its tail reaches this far; the nose must be past it before turning.
+  const neighbourTail = clearance.bayZ + Math.max(...carModels.map((m) => m.length)) / 2;
+  const noseClear = neighbourTail + model.length / 2 + clearance.noseMargin;
+  const back = backingOut(x, y, noseClear, clearance.lane, clearance.arcPoints);
+  const turned = Math.PI * 1.5;
   return {
     park: [x, y, clearance.bayZ],
     in: [drive([[clearance.entryX, y, clearance.lane], [x + 4, y, clearance.lane]], clearance.laneSpeed), drive([[x + 4, y, clearance.lane], [x, y, -28.3], [x, y, clearance.bayZ]], clearance.lotSpeed, { easeOut: true, ease: clearance.ease })],
-    out: [drive([[x, y, clearance.bayZ], [x, y, clearance.backTo]], clearance.lotSpeed, { reverse: true, easeIn: true, ease: clearance.ease }), drive([[x, y, clearance.backTo], [x + turnX, y, turnZ], [clearance.exitX, y, clearance.lane]], clearance.laneSpeed)],
+    out: [
+      { kind: "walk", points: back.points, speed: clearance.lotSpeed, reverse: true, easeIn: true, easeOut: true, ease: clearance.ease },
+      { kind: "stay", at: back.end, seconds: clearance.gearPause, heading: turned },
+      { kind: "walk", points: [back.end, [clearance.exitX, y, clearance.lane]], speed: clearance.laneSpeed, easeIn: true, ease: clearance.ease },
+    ],
+    back,
   };
 }
 
@@ -125,9 +151,10 @@ export function busWays() {
 export function planDay(person, graph, cycle) {
   const speed = person.speed ?? 1.3;
   const start = person.start;
+  const delay = toSeconds(person.from);
   const arrival = person.bus ? busWays().in.reduce((sum, leg) => sum + legLength(leg.points) / leg.speed, 0) : person.vehicle ? carWays(person).in.reduce((sum, leg) => sum + legLength(leg.points) / leg.speed, 0) : 0;
   // Someone who comes by car starts to walk once the car has parked and the door has opened.
-  const lead = (person.delay ?? 0) + (person.bus ? arrival + surroundings.bus.doorWait / 2 : person.vehicle ? arrival + clearance.doorWait : 0);
+  const lead = (toSeconds(person.from)) + (person.bus ? arrival + surroundings.bus.doorWait / 2 : person.vehicle ? arrival + clearance.doorWait : 0);
   const legs = [{ kind: "away", seconds: lead }];
   const doorFacing = person.vehicle ? Math.atan2(bayX(person) - graph.nodes[person.start][0], clearance.bayZ - graph.nodes[person.start][1]) : person.bus ? Math.PI : null;
   const door = (seconds) => ({ kind: "stay", at: pointOf(graph, person.start), seconds, heading: doorFacing });
@@ -152,11 +179,11 @@ export function planDay(person, graph, cycle) {
       const approach = pointOf(graph, seat.node);
       const at = [seat.at[0], approach[1], seat.at[1]];
       legs.push({
-        kind: "sit", label: nav.labels[seat.id.split(".")[0]], from: approach, at, heading: seat.heading, hip: seat.hip, seconds: errand.sit, chair: seat.chair, pull: MEETING_CHAIR.pull, seatId: seat.id, hands: seat.hands, stand: seat.stand ? [seat.stand[0], approach[1], seat.stand[1]] : undefined,
-        events: [...note(notes.arrive, person.id, prep), ...says, ...note(notes.leave, person.id, errand.sit - prep)],
+        kind: "sit", label: nav.labels[seat.id.split(".")[0]], from: approach, at, heading: seat.heading, hip: seat.hip, seconds: errand.sit * 60, chair: seat.chair, pull: MEETING_CHAIR.pull, seatId: seat.id, hands: seat.hands, stand: seat.stand ? [seat.stand[0], approach[1], seat.stand[1]] : undefined,
+        events: [...note(notes.arrive, person.id, prep), ...says, ...note(notes.leave, person.id, errand.sit * 60 - prep)],
       });
     } else {
-      legs.push({ kind: "stay", label: nav.labels[errand.go], at: pointOf(graph, target), seconds: errand.stay ?? 5, heading: errand.face, events: [...note(notes.arrive, person.id), ...says.map((s) => ({ ...s, at: s.at - prep }))] });
+      legs.push({ kind: "stay", label: nav.labels[errand.go], at: pointOf(graph, target), seconds: (errand.stay ?? 0.1) * 60, heading: errand.face, events: [...note(notes.arrive, person.id), ...says.map((s) => ({ ...s, at: s.at - prep }))] });
     }
     here = target;
   }
@@ -172,10 +199,10 @@ export function planDay(person, graph, cycle) {
 export function planCar(person, day, cycle) {
   const ways = carWays(person);
   const driveIn = ways.in.reduce((sum, leg) => sum + legLength(leg.points) / leg.speed, 0);
-  const arrives = (person.delay ?? 0) + driveIn;
+  const arrives = (toSeconds(person.from)) + driveIn;
   const leaves = day.used + clearance.doorWait;
   const legs = [
-    { kind: "away", seconds: person.delay ?? 0 },
+    { kind: "away", seconds: toSeconds(person.from) },
     ...ways.in,
     { kind: "stay", at: ways.park, seconds: Math.max(1, leaves - arrives), heading: Math.PI },
     ...ways.out,
@@ -188,11 +215,11 @@ export function planBus(person, day, cycle) {
   const ways = busWays();
   const driveIn = ways.in.reduce((sum, leg) => sum + legLength(leg.points) / leg.speed, 0);
   const wait = surroundings.bus.doorWait;
-  const first = (person.delay ?? 0) + driveIn;
+  const first = (toSeconds(person.from)) + driveIn;
   const home = day.used + 2;
   const heading = Math.PI / 2;
   const legs = [
-    { kind: "away", seconds: person.delay ?? 0 }, ...ways.in,
+    { kind: "away", seconds: toSeconds(person.from) }, ...ways.in,
     { kind: "stay", at: ways.stop, seconds: wait, heading }, ...ways.out,
     { kind: "away", seconds: Math.max(1, home - 4 - driveIn - (first + wait + ways.out.reduce((sum, leg) => sum + legLength(leg.points) / leg.speed, 0))) }, ...ways.in,
     { kind: "stay", at: ways.stop, seconds: wait, heading }, ...ways.out,

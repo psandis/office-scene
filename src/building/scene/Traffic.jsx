@@ -3,6 +3,8 @@ import { useFrame } from "@react-three/fiber";
 import { positions, vehiclePositions } from "../brain/registry";
 import surroundings from "../config/surroundings.json";
 import { blocked, blockedByVehicles } from "../brain/safety";
+import time from "../config/time.json";
+import { timeStore } from "../world/timeStore";
 import { CarModel } from "./Car";
 
 const { road, traffic, tops, crosswalkX, extent } = surroundings;
@@ -16,7 +18,7 @@ export default function Traffic() {
   }), []);
 
   useFrame((_, delta) => {
-    const dt = Math.min(delta, 0.05);
+    const dt = Math.min(delta, 0.05) * Math.min(timeStore.pace, time.maxMotion);
     cars.forEach((car, i) => {
       const dir = car.east ? 1 : -1;
       // The car in front in the same lane, and the crossing ahead.

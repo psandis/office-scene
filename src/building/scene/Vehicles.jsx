@@ -4,6 +4,7 @@ import { stateAt } from "../brain/itinerary";
 import { positions, vehicleHolds, vehiclePositions } from "../brain/registry";
 import { blocked, blockedByVehicles } from "../brain/safety";
 import { storyTime, vehicles } from "../brain/story";
+import { timeStore } from "../world/timeStore";
 import { BusModel } from "./Bus";
 import surroundings from "../config/surroundings.json";
 import { CarModel } from "./Car";
@@ -27,7 +28,7 @@ function Vehicle({ vehicle }) {
     const car = group.current;
     if (!car) return;
     const step = Math.min(delta, 0.05);
-    let state = stateAt(vehicle.timeline, storyTime(clock.elapsedTime) - held.current);
+    let state = stateAt(vehicle.timeline, storyTime() - held.current);
     // Look where the car is going; if someone is close or in the way it stands still.
     if (!state.hidden && last.current) {
       const dx = state.position[0] - last.current[0];
@@ -35,9 +36,10 @@ function Vehicle({ vehicle }) {
       const length = Math.hypot(dx, dz);
       const ahead = [dx / length, dz / length];
       if (length > 1e-4 && (blocked(positions.values(), state.position[0], state.position[2], ahead[0], ahead[1]) || blockedByVehicles(vehiclePositions, vehicle.id, state.position[0], state.position[2], ahead[0], ahead[1]))) {
-        held.current += step;
+        // The wait counts in the world's seconds, which run faster than real ones when the clock is sped up.
+        held.current += timeStore.paused ? 0 : step * timeStore.speed;
         vehicleHolds.set(vehicle.id, held.current);
-        state = stateAt(vehicle.timeline, storyTime(clock.elapsedTime) - held.current);
+        state = stateAt(vehicle.timeline, storyTime() - held.current);
         state.position = last.current;
       }
     }

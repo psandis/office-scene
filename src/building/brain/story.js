@@ -4,12 +4,14 @@ import nav from "../config/navigation.json";
 import schedule from "../config/schedule.json";
 import { buildGraph } from "./graph";
 import { eventsOf, sitPrep, stateAt } from "./itinerary";
+import { DAY_SECONDS } from "./clockTime";
 import { planBus, planCar, planDay } from "./plan";
+import { timeStore } from "../world/timeStore";
 
 const graph = buildGraph();
-export const cycle = schedule.cycle;
-// The day is already under way when the page opens: the story's time is the running time plus this.
-export const storyTime = (elapsed) => elapsed + schedule.startAt;
+export const cycle = DAY_SECONDS;
+// The time of the story is the time of the day of the world's clock, in seconds from midnight.
+export const storyTime = () => (timeStore.hour / 24) * cycle;
 export const people = schedule.people.map((person) => ({ ...person, timeline: planDay(person, graph, cycle) }));
 // A line meant for someone else is said once both of them are seated: after the later of the two sit down.
 for (const person of people) {
@@ -57,7 +59,7 @@ export function clockText(seconds) {
 
 // What a person is doing at a moment of the running time, in a few words.
 export function statusOf(person, elapsed) {
-  const state = stateAt(person.timeline, storyTime(elapsed));
+  const state = stateAt(person.timeline, storyTime());
   const leg = state.leg;
   if (state.hidden) return { text: "Not here", away: true };
   if (leg.kind === "ride") return { text: "In the lift" };

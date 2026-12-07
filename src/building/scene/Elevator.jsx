@@ -4,6 +4,8 @@ import * as THREE from "three";
 import building from "../config/building.json";
 import floors from "../config/floors.json";
 import { elevatorTargetY } from "../elevatorMotion";
+import time from "../config/time.json";
+import { timeStore } from "../world/timeStore";
 import { Box, GlassBox, GradientGlass } from "./Primitives";
 
 function GlassDoor({ doorRef = undefined, x }) {
@@ -33,7 +35,8 @@ export function Elevator({ floor, onArrive }) {
     phase.current = "closing";
   }, [floor]);
 
-  useFrame((_, delta) => {
+  useFrame((_, realDelta) => {
+    const delta = realDelta * Math.min(timeStore.pace, time.maxMotion);
     if (!cabin.current || !leftDoor.current || !rightDoor.current) return;
     const opening = phase.current === "open" || phase.current === "opening";
     const offset = opening ? elevator.doorOpenOffset : 0;

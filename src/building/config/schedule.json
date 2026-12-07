@@ -1,5 +1,4 @@
 {
-  "cycle": 450,
   "clock": {
     "start": "08:45",
     "secondsPerMinute": 4
@@ -10,13 +9,12 @@
       "name": "Aino",
       "accent": "#355f73",
       "start": "car.A",
-      "delay": 3,
       "speed": 1.3,
       "errands": [
         {
           "go": "A.0",
           "avoid": "stairs",
-          "sit": 55,
+          "sit": 215,
           "notes": {
             "start": "Aino takes the lift to floor 2",
             "arrive": "Aino sits down at her desk in Team A"
@@ -43,9 +41,9 @@
         {
           "go": "P.4",
           "avoid": "stairs",
-          "sit": 34,
+          "sit": 40,
           "notes": {
-            "arrive": "Aino goes to the project room to wait for the review",
+            "arrive": "Aino goes to the project room for the review",
             "leave": "Aino heads home"
           },
           "say": [
@@ -54,22 +52,31 @@
               "text": "I have the room until eleven."
             }
           ]
+        },
+        {
+          "go": "A.0",
+          "avoid": "stairs",
+          "sit": 195,
+          "notes": {
+            "arrive": "Aino is back at her desk",
+            "leave": "Aino heads home"
+          }
         }
       ],
-      "vehicle": true
+      "vehicle": true,
+      "from": "08:10"
     },
     {
       "id": "jari",
       "name": "Jari",
       "accent": "#8a4f3a",
       "start": "edgeW",
-      "delay": 6,
       "speed": 1.25,
       "errands": [
         {
           "go": "A.1",
           "avoid": "lift",
-          "sit": 40,
+          "sit": 220,
           "notes": {
             "start": "Jari walks up the stairs to floor 2",
             "arrive": "Jari sits down at his desk in Team A"
@@ -78,8 +85,7 @@
         {
           "go": "k.coffee",
           "avoid": "lift",
-          "stay": 10,
-          "face": 3.1416,
+          "stay": 8,
           "notes": {
             "arrive": "Jari fetches a coffee in the kitchen"
           },
@@ -88,31 +94,32 @@
               "after": 4,
               "text": "Strong enough to wake the dead."
             }
-          ]
+          ],
+          "face": 3.141592653589793
         },
         {
           "go": "A.1",
           "avoid": "lift",
-          "sit": 40,
+          "sit": 230,
           "notes": {
             "arrive": "Jari is back at his desk",
             "leave": "Jari leaves for the day"
           }
         }
-      ]
+      ],
+      "from": "07:55"
     },
     {
       "id": "sanna",
       "name": "Sanna",
       "accent": "#5d7a3a",
       "start": "car.B",
-      "delay": 30,
       "speed": 1.3,
       "errands": [
         {
           "go": "T.0",
           "avoid": "lift",
-          "sit": 34,
+          "sit": 210,
           "notes": {
             "start": "Sanna climbs the stairs to floor 3",
             "arrive": "Sanna sits down in the project team room"
@@ -138,34 +145,36 @@
           ]
         },
         {
-          "go": "L.0",
+          "go": "N.5",
           "avoid": "lift",
-          "sit": 30,
+          "sit": 40,
           "notes": {
-            "arrive": "Sanna takes a break on the sofa in the lounge",
-            "leave": "Sanna goes back down"
-          },
-          "say": [
-            {
-              "after": 5,
-              "text": "Nice view from up here."
-            }
-          ]
+            "arrive": "Sanna moves to the meeting room to think"
+          }
+        },
+        {
+          "go": "T.0",
+          "avoid": "lift",
+          "sit": 190,
+          "notes": {
+            "arrive": "Sanna is back at her desk",
+            "leave": "Sanna goes home"
+          }
         }
       ],
-      "vehicle": true
+      "vehicle": true,
+      "from": "08:40"
     },
     {
       "id": "mika",
       "name": "Mika",
       "accent": "#6b4a8a",
       "start": "bus.door",
-      "delay": 4,
       "speed": 1.3,
       "errands": [
         {
           "go": "sofaW.0",
-          "sit": 26,
+          "sit": 25,
           "notes": {
             "start": "Mika steps off the bus and waits in the lobby",
             "arrive": "Mika sits down to wait"
@@ -184,34 +193,33 @@
         },
         {
           "go": "wcIn",
-          "stay": 9,
+          "stay": 4,
           "notes": {
             "arrive": "Mika steps into the restroom"
           }
         },
         {
           "go": "sofaW.0",
-          "sit": 30,
+          "sit": 20,
           "notes": {
             "arrive": "Mika sits down again",
             "leave": "Mika leaves"
           }
         }
       ],
-      "bus": true
+      "bus": true,
+      "from": "08:55"
     },
     {
       "id": "lena",
       "name": "Lena",
       "accent": "#a0643a",
       "start": "car.C",
-      "delay": 18,
       "speed": 1.3,
       "errands": [
         {
           "go": "recFront",
-          "stay": 9,
-          "face": 0,
+          "stay": 6,
           "notes": {
             "start": "Lena arrives for a visit",
             "arrive": "Lena speaks to the reception"
@@ -226,11 +234,12 @@
               "who": "clerk",
               "text": "Please take a seat, I will call you."
             }
-          ]
+          ],
+          "face": 0
         },
         {
           "go": "sofaE.0",
-          "sit": 60,
+          "sit": 45,
           "notes": {
             "arrive": "Lena sits down in the lobby",
             "leave": "Lena is called in and leaves"
@@ -248,21 +257,21 @@
           ]
         }
       ],
-      "vehicle": true
+      "vehicle": true,
+      "from": "09:50"
     },
     {
       "id": "otto",
       "name": "Otto",
       "accent": "#2f6f8a",
       "start": "car.D",
-      "delay": 8,
       "speed": 1.3,
       "vehicle": true,
       "errands": [
         {
           "go": "B.0",
           "avoid": "lift",
-          "sit": 190,
+          "sit": 240,
           "notes": {
             "start": "Otto drives to work and climbs to floor 2",
             "arrive": "Otto sits down at his desk in Team B",
@@ -281,22 +290,38 @@
               "text": "Morning. Long night?"
             }
           ]
+        },
+        {
+          "go": "k.coffee",
+          "avoid": "lift",
+          "stay": 8,
+          "notes": {
+            "arrive": "Otto fetches a coffee"
+          }
+        },
+        {
+          "go": "B.0",
+          "avoid": "lift",
+          "sit": 230,
+          "notes": {
+            "leave": "Otto leaves for the day"
+          }
         }
-      ]
+      ],
+      "from": "07:45"
     },
     {
       "id": "pekka",
       "name": "Pekka",
       "accent": "#8a7a2f",
       "start": "car.E",
-      "delay": 14,
       "speed": 1.3,
       "vehicle": true,
       "errands": [
         {
           "go": "B.1",
           "avoid": "lift",
-          "sit": 170,
+          "sit": 250,
           "notes": {
             "arrive": "Pekka sits down at his desk in Team B",
             "leave": "Pekka drives home"
@@ -314,42 +339,74 @@
               "text": "Almost. One test left."
             }
           ]
+        },
+        {
+          "go": "k.coffee",
+          "avoid": "lift",
+          "stay": 8,
+          "notes": {
+            "arrive": "Pekka fetches a coffee"
+          }
+        },
+        {
+          "go": "B.1",
+          "avoid": "lift",
+          "sit": 220,
+          "notes": {
+            "leave": "Pekka drives home"
+          }
         }
-      ]
+      ],
+      "from": "08:25"
     },
     {
       "id": "liisa",
       "name": "Liisa",
       "accent": "#8a2f5d",
       "start": "car.F",
-      "delay": 2,
       "speed": 1.3,
       "vehicle": true,
       "errands": [
         {
           "go": "S.0",
           "avoid": "lift",
-          "sit": 200,
+          "sit": 230,
           "notes": {
             "start": "Liisa arrives and takes the stairs to floor 3",
             "arrive": "Liisa sits down in the studio",
             "leave": "Liisa drives home"
           }
+        },
+        {
+          "go": "L.0",
+          "avoid": "lift",
+          "sit": 30,
+          "notes": {
+            "arrive": "Liisa takes a break on the lounge sofa"
+          }
+        },
+        {
+          "go": "S.0",
+          "avoid": "lift",
+          "sit": 200,
+          "notes": {
+            "leave": "Liisa drives home"
+          }
         }
-      ]
+      ],
+      "from": "07:35"
     },
     {
       "id": "eero",
       "name": "Eero",
       "accent": "#3f8a5a",
       "start": "edgeE",
-      "delay": 12,
       "speed": 1.3,
       "errands": [
         {
           "go": "S.1",
           "avoid": "lift",
-          "sit": 180,
+          "sit": 240,
           "notes": {
             "start": "Eero walks to work and climbs to floor 3",
             "arrive": "Eero sits down in the studio",
@@ -368,9 +425,25 @@
               "text": "Sure, at ten."
             }
           ]
+        },
+        {
+          "go": "N.4",
+          "avoid": "lift",
+          "sit": 30,
+          "notes": {
+            "arrive": "Eero goes to the meeting room for a call"
+          }
+        },
+        {
+          "go": "S.1",
+          "avoid": "lift",
+          "sit": 210,
+          "notes": {
+            "leave": "Eero walks home"
+          }
         }
-      ]
+      ],
+      "from": "08:05"
     }
-  ],
-  "startAt": 150
+  ]
 }

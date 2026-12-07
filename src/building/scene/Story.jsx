@@ -1,7 +1,7 @@
 import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 import useStore from "../../store";
-import { eventsBetween, names, storyTime } from "../brain/story";
+import { cycle, eventsBetween, names, storyTime } from "../brain/story";
 import { formatClock } from "../world/timeOfDay";
 import { timeStore } from "../world/timeStore";
 
@@ -14,18 +14,21 @@ export function Story() {
   const tick = useRef(0);
 
   useFrame(({ clock }) => {
-    const now = storyTime(clock.elapsedTime);
+    const now = storyTime();
     // The interface reads what people are doing about once a second.
-    if (now - tick.current >= 1) {
+    if (Math.abs(now - tick.current) >= 1) {
       tick.current = now;
       useStore.getState().setElapsed(clock.elapsedTime);
     }
     const before = last.current;
     last.current = now;
-    // After a long pause (a hidden tab) nothing is replayed.
-    if (before === null || now - before > 3) return;
+    // Nothing is replayed when the clock was moved by hand, and the turn of midnight carries on from the start of the day.
+    if (before === null) return;
+    const wrapped = now < before - cycle / 2;
+    if (!wrapped && (now < before || now - before > cycle / 48)) return;
+    if (wrapped && now + cycle - before > cycle / 48) return;
     const { say, hush, callElevator, elevatorFloor } = useStore.getState();
-    for (const event of eventsBetween(before, now)) {
+    for (const event of eventsBetween(before, wrapped ? now + cycle : now)) {
       if (event.kind === "lift") {
         if (elevatorFloor !== event.floor) callElevator(event.floor);
         continue;

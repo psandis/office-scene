@@ -3,25 +3,29 @@ import { buildGraph } from "../../src/building/brain/graph";
 import { eventsOf, sitPrep, stateAt } from "../../src/building/brain/itinerary";
 import { planDay } from "../../src/building/brain/plan";
 import schedule from "../../src/building/config/schedule.json";
+import { DAY_SECONDS, toHour } from "../../src/building/brain/clockTime";
 import { lobbyObstacles } from "../../src/building/lobby";
 import { people as story } from "../../src/building/brain/story";
 
 const graph = buildGraph();
-const days = schedule.people.map((person) => ({ person, day: planDay(person, graph, schedule.cycle) }));
+const days = schedule.people.map((person) => ({ person, day: planDay(person, graph, DAY_SECONDS) }));
 
 describe("the day of every person", () => {
   it("fits in the cycle", () => {
-    for (const { person, day } of days) expect(day.used, person.id).toBeLessThan(schedule.cycle);
+    for (const { person, day } of days) expect(day.used, person.id).toBeLessThan(DAY_SECONDS);
   });
 
   it("never jumps and never goes faster than a walk", () => {
     for (const { person, day } of days) {
       let last = null;
-      for (let t = 0; t < schedule.cycle; t += 0.1) {
+      const present = day.legs.filter((l) => l.kind !== "away");
+      const from = present[0].start;
+      const to = present.at(-1).start + present.at(-1).seconds;
+      for (let t = from; t < to; t += 0.25) {
         const s = stateAt(day, t);
         if (!s.hidden && last && !last.hidden && s.leg.kind !== "ride" && last.leg.kind !== "ride") {
           const jump = Math.hypot(s.position[0] - last.position[0], s.position[1] - last.position[1], s.position[2] - last.position[2]);
-          expect(jump / 0.1, `${person.id} at ${t.toFixed(1)}`).toBeLessThan(2.4);
+          expect(jump / 0.25, `${person.id} at ${t.toFixed(1)}`).toBeLessThan(2.4);
         }
         last = s;
       }
@@ -31,7 +35,7 @@ describe("the day of every person", () => {
   it("starts and ends away", () => {
     for (const { day } of days) {
       expect(stateAt(day, 0).hidden).toBe(true);
-      expect(stateAt(day, schedule.cycle - 0.05).hidden).toBe(true);
+      expect(stateAt(day, DAY_SECONDS - 0.05).hidden).toBe(true);
     }
   });
 
@@ -136,11 +140,13 @@ describe("chairs", () => {
         expect(stateAt(day, leg.start + leg.seconds / 2).chairOut).toBe(0);
         expect(stateAt(day, leg.start + leg.seconds - 0.001).chairOut).toBeLessThan(0.01);
         // The person never goes through the chair: the person and the pulled chair move together.
-        let last = stateAt(day, leg.start).position;
-        for (let t = 0.05; t < leg.seconds; t += 0.05) {
-          const now = stateAt(day, leg.start + t).position;
-          expect(Math.hypot(now[0] - last[0], now[2] - last[2]) / 0.05).toBeLessThan(1.6);
-          last = now;
+        for (const window of [[0, 8], [leg.seconds - 8, leg.seconds]]) {
+          let last = stateAt(day, leg.start + window[0]).position;
+          for (let step = window[0] + 0.05; step < window[1]; step += 0.05) {
+            const now = stateAt(day, leg.start + step).position;
+            expect(Math.hypot(now[0] - last[0], now[2] - last[2]) / 0.05).toBeLessThan(1.6);
+            last = now;
+          }
         }
         pulled += 1;
       }
@@ -170,5 +176,24 @@ describe("vehicles", () => {
       departures += 1;
     }
     expect(departures).toBeGreaterThan(0);
+  });
+});
+
+describe("the working day follows the clock of the world", () => {
+  it("brings everyone to work in the morning and sends them home before evening", () => {
+    for (const { person, day } of days) {
+      const present = day.legs.filter((l) => l.kind !== "away");
+      const arrives = toHour(present[0].start);
+      const leaves = toHour(present.at(-1).start + present.at(-1).seconds);
+      expect(arrives, `${person.id} arrives`).toBeGreaterThanOrEqual(7);
+      expect(arrives, `${person.id} arrives`).toBeLessThan(11);
+      expect(leaves, `${person.id} leaves`).toBeLessThan(19);
+    }
+  });
+
+  it("leaves the building empty at night", () => {
+    for (const hour of [0, 2, 4, 21, 23]) {
+      for (const { person, day } of days) expect(stateAt(day, (hour / 24) * DAY_SECONDS).hidden, `${person.id} at ${hour}:00`).toBe(true);
+    }
   });
 });

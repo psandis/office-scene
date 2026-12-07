@@ -4,6 +4,14 @@ Times are the author's local time (Central European Time).
 
 ## 2026-12-07
 
+### 14:04 The day of the people follows the clock, in real minutes, and cars back out in a curve
+
+- The clock of the world now runs in real time at 1x: a second of the world is a second of the clock. The speeds are 1x, 10x, 60x and 300x, and the clock bar still pauses and jumps to morning, day, evening and night. Checked in the browser: at 60x five seconds moved the clock five minutes, a pause stopped it, and Night jumped to 23:30
+- The people no longer run a separate loop of their own. Where a person is, is decided by the hour of the clock, so everything stays in step when the clock is sped up, paused or moved. Each person has a time of coming (`from`, as HH:MM) in `schedule.json`, and their errands are in minutes: a few hours at a desk, a few minutes for a coffee. Tests check that everyone arrives between 07:00 and 11:00, leaves before 19:00, and that the building is empty at night. They had been arriving at 20:00 because their loop was not tied to the clock
+- The walking of the people, the lift, the doors and the cars follow the pace of the clock, up to six times faster, so that they do not look wrong at the high speeds; the people themselves move as fast as the clock says
+- A car backs out of its bay as a real car does: straight back until its nose is clear of the cars on both sides, then in a curve that turns it until the nose points along the lane, a short stop, and straight ahead. Tests check the turning, that the car does not touch the cars beside it and that it ends in the lane
+- The long tests of the days look only where something moves
+
 ### 13:54 Cars with a door that opens
 
 - The cars are now the ones of the car door demo, built in code and in real sizes (four models: sedan, hatchback, SUV and van), in any colour. The driver's door is its own part on a hinge. The Kenney car models and their files were removed. The sizes, colours and the opening of the door are in `src/building/config/cars.json`

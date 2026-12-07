@@ -23,6 +23,10 @@ export const timeStore = {
   get paused() {
     return paused
   },
+  // How fast the world runs next to the real clock: 0 when paused. Everything that moves with the day multiplies by it.
+  get pace() {
+    return paused ? 0 : speed
+  },
   subscribe(listener) {
     listeners.add(listener)
     return () => listeners.delete(listener)
@@ -31,7 +35,8 @@ export const timeStore = {
   version: () => version,
   advance(seconds) {
     if (paused) return
-    hour = (hour + (seconds * speed * 24) / (time.dayMinutes * 60)) % 24
+    // One second of the real clock is one second of the world's at 1x, and many more when sped up.
+    hour = (hour + (seconds * speed) / 3600) % 24
     if (Math.floor(hour * 60) !== minute) {
       minute = Math.floor(hour * 60)
       changed()

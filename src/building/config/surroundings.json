@@ -394,11 +394,6 @@
     "laneSpeed": 7,
     "lotSpeed": 2.6,
     "doorWait": 1.5,
-    "backTo": -28,
-    "turnTo": [
-      -3.5,
-      -25.2
-    ],
     "bayZ": -32.1,
     "exitX": -88,
     "cars": "cars",
@@ -408,7 +403,10 @@
     "doorSide": 1,
     "doorGap": 0.5,
     "aisleZ": -29,
-    "doorReach": 4.2
+    "doorReach": 4.2,
+    "noseMargin": 0.3,
+    "arcPoints": 14,
+    "gearPause": 0.5
   },
   "safety": {
     "around": 2.2,
