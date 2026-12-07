@@ -1,3 +1,4 @@
+import { useFrame } from "@react-three/fiber";
 import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import surroundings from "../config/surroundings.json";
@@ -6,6 +7,7 @@ import { createBirch, createBush, createFlower, createFlowerHeart, createRock, c
 import { Box } from "./Primitives";
 import { ParkedCar } from "./Car";
 import Traffic from "./Traffic";
+import { atmosphere } from "../world/atmosphere";
 import Pond from "./Pond";
 import Water from "./Water";
 
@@ -44,7 +46,7 @@ function Road() {
   );
 }
 
-const { cars } = surroundings;
+const { cars, lamps } = surroundings;
 const modelAt = (i) => cars.models[i % cars.models.length];
 
 // The parking in front of the building: bays side by side, with cars in some of them.
@@ -76,12 +78,22 @@ function FarCars() {
   ));
 }
 
-function Lamp({ x, z }) {
+// A street lamp that lights up as it grows dark: the lamp head glows and, near the middle of the scene, throws light.
+function Lamp({ x, z, y = tops.sidewalk, lit = true }) {
+  const head = useRef();
+  const lamp = useRef();
+  const { light } = lamps;
+  useFrame(() => {
+    const level = Math.max(0, Math.min(1, (atmosphere.dark.value - light.from) / (light.full - light.from)));
+    if (head.current) head.current.material.emissiveIntensity = 0.15 + level * 4;
+    if (lamp.current) lamp.current.intensity = level * light.intensity;
+  });
   return (
-    <group position={[x, tops.sidewalk, z]}>
+    <group position={[x, y, z]}>
       <mesh position={[0, 2.2, 0]} castShadow><cylinderGeometry args={[0.05, 0.07, 4.4, 8]} /><meshStandardMaterial color="#3a4248" roughness={0.6} metalness={0.4} /></mesh>
       <mesh position={[0.45, 4.3, 0]}><boxGeometry args={[1, 0.1, 0.22]} /><meshStandardMaterial color="#3a4248" /></mesh>
-      <mesh position={[0.85, 4.22, 0]}><boxGeometry args={[0.4, 0.06, 0.2]} /><meshStandardMaterial color="#fff2c4" emissive="#ffe9a6" emissiveIntensity={0.6} /></mesh>
+      <mesh ref={head} position={[0.85, 4.22, 0]}><boxGeometry args={[0.4, 0.06, 0.2]} /><meshStandardMaterial color="#fff2c4" emissive="#ffe9a6" emissiveIntensity={0.15} /></mesh>
+      {lit && Math.abs(x) <= light.within && <pointLight ref={lamp} position={[0.85, 4.0, 0]} intensity={0} distance={light.reach} color={light.color} />}
     </group>
   );
 }

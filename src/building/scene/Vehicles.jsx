@@ -1,10 +1,11 @@
 import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 import { stateAt } from "../brain/itinerary";
-import { positions, vehiclePositions } from "../brain/registry";
+import { positions, vehicleHolds, vehiclePositions } from "../brain/registry";
 import { blocked, blockedByVehicles } from "../brain/safety";
 import { storyTime, vehicles } from "../brain/story";
 import { BusModel } from "./Bus";
+import surroundings from "../config/surroundings.json";
 import { CarModel } from "./Car";
 
 const TURN_RATE = 2.2;
@@ -33,6 +34,7 @@ function Vehicle({ vehicle }) {
       const ahead = [dx / length, dz / length];
       if (length > 1e-4 && (blocked(positions.values(), state.position[0], state.position[2], ahead[0], ahead[1]) || blockedByVehicles(vehiclePositions, vehicle.id, state.position[0], state.position[2], ahead[0], ahead[1]))) {
         held.current += step;
+        vehicleHolds.set(vehicle.id, held.current);
         state = stateAt(vehicle.timeline, storyTime(clock.elapsedTime) - held.current);
         state.position = last.current;
       }

@@ -12,6 +12,7 @@ import { PLANT, RECEPTION, SOFA, TABLE, seatingPlan, wallSofaZ } from "../lobby"
 import { MEETING_CHAIR, MEETING_TABLE, meetingLayout } from "../meeting";
 import { workLayout } from "../work";
 import decor from "../config/decor.json";
+import { loungeDecor, meetingDecor, workDecor } from "../decorPlan";
 import { Art, Cups, FloorLamp, Flipchart, Mug, Rug, Seasonal } from "./Decor";
 
 const FURNITURE_SCALE = 0.2;
@@ -115,30 +116,29 @@ function MeetingRoom({ z, prefix, width, seed }) {
   const sign = Math.sign(z);
   return (
     <group>
-      {decor.rugs.meeting.map((rug, i) => <Rug key={i} {...rug} z={z + rug.z} />)}
+      {decor.rugs.meeting.map((rug, i) => <Rug key={i} {...rug} w={Math.min(rug.w, width - 0.6)} z={z + rug.z} />)}
       {tables.map((table) => <FurnitureModel key={table.x} file="tableRound" position={[table.x, 0, table.z]} scale={MEETING_TABLE.scale} />)}
       {tables.map((table, i) => <Cups key={i} x={table.x} z={table.z} top={0.59} seed={seed + i} spread={0.38} />)}
       {chairs.map((chair, index) => <SeatChair key={index} seat={prefix ? `${prefix}.${index}` : null} position={[chair.x, 0, chair.z]} rotation={chair.rotation} />)}
       <Art position={[0, 1.55, z + sign * 2.45]} rotation={[0, z > 0 ? Math.PI : 0, 0]} seed={seed} size={[1.5, 0.95]} />
       <WallArt width={width} z={z} seed={seed + 1} />
-      <Flipchart position={[width / 2 - 0.65, 0, z + sign * 1.6]} rotation={-Math.PI / 2} />
+      <Flipchart position={[meetingDecor(width, z).flipchart.x, 0, meetingDecor(width, z).flipchart.z]} rotation={-Math.PI / 2} />
     </group>
   );
 }
 
 function Lounge({ z, width, seed }) {
   const toward = Math.sign(z);
-  const back = wallSofaZ(toward, 1.12);
+  const { back, plants, lamp, seasonal } = loungeDecor(width, z);
   return (
     <group>
-      {decor.rugs.lounge.map((rug, i) => <Rug key={i} {...rug} z={back - toward * 1.2 + rug.z * 0} />)}
+      {decor.rugs.lounge.map((rug, i) => <Rug key={i} {...rug} w={Math.min(rug.w, width - 0.6)} z={back - toward * 1.2} />)}
       <FurnitureModel file="loungeSofa" position={[0, 0, back]} rotation={toward > 0 ? 0 : Math.PI} scale={1.12} />
       <FurnitureModel file="tableRound" position={[0, 0, back - toward * 1.85]} scale={0.72} />
       <Cups x={0} z={back - toward * 1.85} top={0.52} count={2} spread={0.3} seed={seed} />
-      <Plant position={[1.5, 0, back]} />
-      <Plant position={[-1.5, 0, back]} />
-      <FloorLamp position={[2.4, 0, back]} />
-      <Seasonal position={[-2.5, 0, back]} seed={seed} />
+      {plants.map((p) => <Plant key={p.x} position={[p.x, 0, p.z]} />)}
+      {lamp && <FloorLamp position={[lamp.x, 0, lamp.z]} />}
+      <Seasonal position={[seasonal.x, 0, seasonal.z]} seed={seed} />
       <WallArt width={width} z={z} seed={seed} />
       <WallArt width={width} z={z} seed={seed + 2} east />
     </group>
@@ -208,8 +208,8 @@ function WorkRoom({ z, prefix, names = [], width, seed }) {
   const sign = Math.sign(z);
   return (
     <group>
-      {decor.rugs.work.map((rug, i) => <Rug key={i} {...rug} z={z + sign * 0.3 + rug.z * 0} />)}
-      <FloorLamp position={[width / 2 - 0.45, 0, z + sign * 2.4]} />
+      {decor.rugs.work.map((rug, i) => <Rug key={i} {...rug} w={Math.min(rug.w, width - 0.6)} z={z + sign * 0.3} />)}
+      <FloorLamp position={[workDecor(width, z).lamp.x, 0, workDecor(width, z).lamp.z]} />
       <WallArt width={width} z={z} seed={seed} />
       {desks.map((desk, index) => <Desk key={desk.x} position={[desk.x, 0, desk.z]} rotation={desk.rotation} name={names[index]} />)}
       {chairs.map((chair, index) => <SeatChair key={index} seat={prefix ? `${prefix}.${index}` : null} position={[chair.x, 0, chair.z]} rotation={chair.rotation} />)}

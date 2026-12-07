@@ -2,11 +2,9 @@ import { useState, useEffect } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Leva } from 'leva'
 import BuildingScene from './building/BuildingScene'
-import BuildingPanel from './building/BuildingPanel'
-import StoryPanel from './building/StoryPanel'
+import Hud from './hud/Hud'
 import IntroOverlay from './IntroOverlay'
 import AudioManager from './AudioManager'
-import Dock from './Dock'
 import useStore from './store'
 import ui from './data/ui.json'
 
@@ -31,9 +29,7 @@ export default function App() {
       </Canvas>
       <IntroOverlay />
       <AudioManager />
-      <Dock />
-      {introComplete && <BuildingPanel />}
-      {introComplete && <StoryPanel />}
+      {introComplete && <Hud />}
     </>
   )
 }

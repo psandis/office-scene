@@ -217,36 +217,6 @@
       -27.9,
       0
     ],
-    "car.A": [
-      -7,
-      -29.4,
-      0
-    ],
-    "car.B": [
-      -1.4,
-      -29.4,
-      0
-    ],
-    "car.C": [
-      4.2,
-      -29.4,
-      0
-    ],
-    "car.D": [
-      7,
-      -29.4,
-      0
-    ],
-    "car.E": [
-      9.8,
-      -29.4,
-      0
-    ],
-    "car.F": [
-      15.4,
-      -29.4,
-      0
-    ],
     "sw.-12.8": [
       -12.8,
       -14.8,
@@ -416,30 +386,6 @@
       "cw.far"
     ],
     [
-      "cw.far",
-      "car.A"
-    ],
-    [
-      "cw.far",
-      "car.B"
-    ],
-    [
-      "cw.far",
-      "car.C"
-    ],
-    [
-      "cw.far",
-      "car.D"
-    ],
-    [
-      "cw.far",
-      "car.E"
-    ],
-    [
-      "cw.far",
-      "car.F"
-    ],
-    [
       "sw.-6",
       "sw.-12.8"
     ],
@@ -589,5 +535,40 @@
       "doorX": 11,
       "enterFrom": "f2.corE"
     }
-  ]
+  ],
+  "labels": {
+    "A": "Team A",
+    "B": "Team B",
+    "T": "the project team room",
+    "S": "the studio",
+    "P": "the project room",
+    "N": "the meeting room",
+    "L": "the lounge",
+    "C": "meeting room C",
+    "sofaW": "the lobby",
+    "sofaE": "the lobby",
+    "wcIn": "the restroom",
+    "k.coffee": "the kitchen",
+    "recFront": "the reception"
+  },
+  "carSlots": {
+    "car.A": {
+      "bay": 2
+    },
+    "car.B": {
+      "bay": 4
+    },
+    "car.C": {
+      "bay": 6
+    },
+    "car.D": {
+      "bay": 7
+    },
+    "car.E": {
+      "bay": 8
+    },
+    "car.F": {
+      "bay": 10
+    }
+  }
 }

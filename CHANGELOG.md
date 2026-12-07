@@ -4,6 +4,16 @@ Times are the author's local time (Central European Time).
 
 ## 2026-12-07
 
+### 13:24 A new interface, street lamps at night, and people who stand at the door of their car
+
+- The interface was redesigned in `src/hud/`. The three boxes in the corners are gone. At the top is the clock with the part of the day, pause, speed and a jump to morning, day, evening or night. On the left is a rail with Building, People, Chat, sound and a button that hides everything (the key H does the same); each opens a drawer. On the right is a quick choice of floor. The newest event shows for a few seconds at the bottom. Everything starts closed, so the scene is free
+- The People drawer lists everyone with a colour, what they are doing now (for example "Sitting in Team A") and a button to follow them. The Chat drawer has the log and the switch for the speech bubbles; a mark on its button shows messages not yet read
+- On a narrow screen the rail moves to the bottom and the drawer rises above it. Buttons were tested at 1200 by 750, 820 by 1180 and 390 by 844 pixels: none overlap, none are cut off, none are outside the screen
+- The street lamps light up as it grows dark, and the parking lot has lamps of its own. A test checks that no lamp stands on a way people walk, in a lane of the street or on the route of a car or the bus
+- The cut-out door of the cars was removed: it opened like a wing. The cars are smaller (scale 1.35 instead of 1.65) and the parking places wider, so there is room beside every car; the owner now stands at the side of the car, level with its door, and walks out along the gap between the cars. Tests check this. The car has no door that opens
+- A car or bus that has to wait for someone makes its passenger wait too, so that they no longer step out before the bus has stopped
+- Car and bus routes and the lots no longer repeat bay numbers: the bay of each car is set once, in `carSlots` in `navigation.json`
+
 ### 11:54 Cars that pull away, people who step into them, and a homier office
 
 - Cars and buses now speed up and brake smoothly at the ends of their routes instead of sliding off at full speed or stopping at once. A test checks that they are nearly still when they stop and when they set off

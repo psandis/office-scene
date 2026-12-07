@@ -57,8 +57,7 @@
         }
       ],
       "vehicle": {
-        "model": "suv",
-        "bay": 2
+        "model": "suv"
       }
     },
     {
@@ -157,8 +156,7 @@
         }
       ],
       "vehicle": {
-        "model": "sedan-sports",
-        "bay": 4
+        "model": "sedan-sports"
       }
     },
     {
@@ -255,8 +253,7 @@
         }
       ],
       "vehicle": {
-        "model": "taxi",
-        "bay": 6
+        "model": "taxi"
       }
     },
     {
@@ -267,8 +264,7 @@
       "delay": 8,
       "speed": 1.3,
       "vehicle": {
-        "model": "hatchback-sports",
-        "bay": 7
+        "model": "hatchback-sports"
       },
       "errands": [
         {
@@ -304,8 +300,7 @@
       "delay": 14,
       "speed": 1.3,
       "vehicle": {
-        "model": "sedan",
-        "bay": 8
+        "model": "sedan"
       },
       "errands": [
         {
@@ -340,8 +335,7 @@
       "delay": 2,
       "speed": 1.3,
       "vehicle": {
-        "model": "suv-luxury",
-        "bay": 10
+        "model": "suv-luxury"
       },
       "errands": [
         {

@@ -7,7 +7,7 @@ import useStore from "../../store";
 import { createArms } from "../../world/armPose";
 import { createSitter } from "../../world/sitPose";
 import { stateAt } from "../brain/itinerary";
-import { chairOut, positions } from "../brain/registry";
+import { chairOut, positions, vehicleHolds } from "../brain/registry";
 import { people, storyTime } from "../brain/story";
 import peopleConfig from "../config/people.json";
 import { crowd } from "./People";
@@ -78,7 +78,7 @@ function Walker({ person }) {
     const body = group.current;
     if (!body) return;
     const step = Math.min(delta, 0.05);
-    const state = stateAt(person.timeline, storyTime(clock.elapsedTime));
+    const state = stateAt(person.timeline, storyTime(clock.elapsedTime) - (vehicleHolds.get(`${person.id}-car`) ?? vehicleHolds.get(`${person.id}-bus`) ?? 0));
     body.visible = !state.hidden;
     if (state.hidden) {
       crowd.delete(body);

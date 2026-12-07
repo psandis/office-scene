@@ -30,6 +30,16 @@ const useStore = create((set) => ({
   callElevator: (floor) => set({ elevatorFloor: floor, elevatorStatus: `Lift on its way to floor ${floor + 1}` }),
   elevatorArrived: (floor) => set({ elevatorStatus: `Lift at floor ${floor + 1}` }),
 
+  // The interface: the drawer that is open (building, people or chat) and whether the whole thing is shown
+  drawer: null,
+  setDrawer: (name) => set((state) => ({ drawer: state.drawer === name ? null : name, unread: name === 'chat' ? 0 : state.unread })),
+  unread: 0,
+  // The running time of the story in seconds, updated about once a second, for what people are doing now
+  elapsed: 0,
+  setElapsed: (seconds) => set({ elapsed: seconds }),
+  hud: true,
+  toggleHud: () => set((state) => ({ hud: !state.hud })),
+
   // The story: what people say, the chat log, and whom the camera follows
   bubbles: true,
   setBubbles: (on) => set({ bubbles: on }),
@@ -39,6 +49,7 @@ const useStore = create((set) => ({
   chat: [],
   say: (entry) => set((state) => ({
     chat: [...state.chat, entry].slice(-80),
+    unread: state.drawer === 'chat' ? 0 : state.unread + 1,
     speaking: entry.kind === 'say' ? { ...state.speaking, [entry.who]: entry.text } : state.speaking,
   })),
   hush: (who) => set((state) => {

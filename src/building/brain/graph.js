@@ -3,6 +3,7 @@
 // furniture itself, so a seat exists exactly where a chair does. Stairs are edges that carry their own climb.
 import building from "../config/building.json";
 import nav from "../config/navigation.json";
+import surroundings from "../config/surroundings.json";
 import { LANDING, RISER, STEPS_PER_FLIGHT, floorLevel } from "../stairsGeometry";
 import { seatingPlan, SOFA, wallSofaZ } from "../lobby";
 import { meetingLayout, seatOnChair } from "../meeting";
@@ -109,6 +110,16 @@ export function buildGraph() {
     nodes[`${room.id}.0.approach`] = [...approach, room.floor];
     seats[`${room.id}.0`] = { id: `${room.id}.0`, node: `${room.id}.0.approach`, floor: room.floor, hands: "lap", heading: Math.atan2(0, forwardZ), at, hip: nav.sofaHip };
     edges.push({ a: door, b: `${room.id}.0.approach` });
+  }
+
+  // A person who comes by car stands at the side of the car, by its door, and walks along the gap between the cars.
+  for (const [id, slot] of Object.entries(nav.carSlots)) {
+    const { lot, cars, vehicles } = surroundings;
+    const x = lot.bayX0 + slot.bay * lot.bayStep;
+    const doorX = x + vehicles.doorSide * (0.75 * cars.scale + vehicles.doorGap);
+    nodes[id] = [doorX, vehicles.bayZ, 0];
+    nodes[`${id}.out`] = [doorX, vehicles.aisleZ, 0];
+    edges.push({ a: id, b: `${id}.out` }, { a: `${id}.out`, b: "cw.far" });
   }
 
   for (const stair of nav.stairs) edges.push({ a: stair.from, b: stair.to, kind: "stairs", via: climb(stair.side, stair.level) });

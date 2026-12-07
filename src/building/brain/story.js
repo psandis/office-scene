@@ -2,7 +2,7 @@
 // the moment of the cycle they belong to.
 import schedule from "../config/schedule.json";
 import { buildGraph } from "./graph";
-import { eventsOf, sitPrep } from "./itinerary";
+import { eventsOf, sitPrep, stateAt } from "./itinerary";
 import { planBus, planCar, planDay } from "./plan";
 
 const graph = buildGraph();
@@ -25,7 +25,7 @@ for (const person of people) {
 
 // The cars of the people who come by car.
 export const vehicles = [
-  ...people.filter((person) => person.vehicle).map((person) => ({ id: `${person.id}-car`, model: person.vehicle.model, timeline: planCar(person, person.timeline, cycle) })),
+  ...people.filter((person) => person.vehicle).map((person) => ({ id: `${person.id}-car`, owner: person.id, model: person.vehicle.model, timeline: planCar(person, person.timeline, cycle) })),
   ...people.filter((person) => person.bus).map((person) => ({ id: `${person.id}-bus`, bus: true, timeline: planBus(person, person.timeline, cycle) })),
 ];
 
@@ -52,4 +52,16 @@ export function clockText(seconds) {
   const [h, m] = schedule.clock.start.split(":").map(Number);
   const minutes = h * 60 + m + Math.floor(seconds / schedule.clock.secondsPerMinute);
   return `${String(Math.floor(minutes / 60) % 24).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
+}
+
+// What a person is doing at a moment of the running time, in a few words.
+export function statusOf(person, elapsed) {
+  const state = stateAt(person.timeline, storyTime(elapsed));
+  const leg = state.leg;
+  if (state.hidden) return { text: "Not here", away: true };
+  if (leg.kind === "ride") return { text: "In the lift" };
+  if (leg.kind === "sit") return { text: leg.label ? `Sitting in ${leg.label}` : "Sitting", sitting: true };
+  if (leg.kind === "stay") return { text: leg.label ? `In ${leg.label}` : "Standing" };
+  if (person.vehicle && state.position[2] < -27) return { text: "Walking to the crossing" };
+  return { text: "Walking" };
 }

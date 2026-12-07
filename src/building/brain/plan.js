@@ -70,7 +70,8 @@ const legLength = (points) => points.slice(1).reduce((sum, q, i) => sum + Math.h
 const note = (text, who, at = 0) => (text ? [{ at, kind: "note", who, text }] : []);
 
 const clearance = surroundings.vehicles;
-const bayX = (person) => surroundings.lot.bayX0 + person.vehicle.bay * surroundings.lot.bayStep;
+const bayOf = (person) => nav.carSlots[person.start].bay;
+const bayX = (person) => surroundings.lot.bayX0 + bayOf(person) * surroundings.lot.bayStep;
 
 // The way of a car from the edge of the map into its bay, and out of it again.
 // Rounds the corners of a polyline with curves, so that a car turns instead of pivoting.
@@ -98,7 +99,7 @@ export function rounded(points, radius) {
 
 export function carWays(person) {
   const { lot } = surroundings;
-  const x = lot.bayX0 + person.vehicle.bay * lot.bayStep;
+  const x = bayX(person);
   const y = surroundings.tops.road;
   const drive = (points, speed, extra = {}) => ({ kind: "walk", points: rounded(points, clearance.turnRadius), speed, ...extra });
   const [turnX, turnZ] = clearance.turnTo;
@@ -151,11 +152,11 @@ export function planDay(person, graph, cycle) {
       const approach = pointOf(graph, seat.node);
       const at = [seat.at[0], approach[1], seat.at[1]];
       legs.push({
-        kind: "sit", from: approach, at, heading: seat.heading, hip: seat.hip, seconds: errand.sit, chair: seat.chair, pull: MEETING_CHAIR.pull, seatId: seat.id, hands: seat.hands, stand: seat.stand ? [seat.stand[0], approach[1], seat.stand[1]] : undefined,
+        kind: "sit", label: nav.labels[seat.id.split(".")[0]], from: approach, at, heading: seat.heading, hip: seat.hip, seconds: errand.sit, chair: seat.chair, pull: MEETING_CHAIR.pull, seatId: seat.id, hands: seat.hands, stand: seat.stand ? [seat.stand[0], approach[1], seat.stand[1]] : undefined,
         events: [...note(notes.arrive, person.id, prep), ...says, ...note(notes.leave, person.id, errand.sit - prep)],
       });
     } else {
-      legs.push({ kind: "stay", at: pointOf(graph, target), seconds: errand.stay ?? 5, heading: errand.face, events: [...note(notes.arrive, person.id), ...says.map((s) => ({ ...s, at: s.at - prep }))] });
+      legs.push({ kind: "stay", label: nav.labels[errand.go], at: pointOf(graph, target), seconds: errand.stay ?? 5, heading: errand.face, events: [...note(notes.arrive, person.id), ...says.map((s) => ({ ...s, at: s.at - prep }))] });
     }
     here = target;
   }

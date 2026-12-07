@@ -11,9 +11,15 @@ const BUBBLE_SECONDS = 4.5;
 export function Story() {
   const last = useRef(null);
   const timers = useRef({});
+  const tick = useRef(0);
 
   useFrame(({ clock }) => {
     const now = storyTime(clock.elapsedTime);
+    // The interface reads what people are doing about once a second.
+    if (now - tick.current >= 1) {
+      tick.current = now;
+      useStore.getState().setElapsed(clock.elapsedTime);
+    }
     const before = last.current;
     last.current = now;
     // After a long pause (a hidden tab) nothing is replayed.
