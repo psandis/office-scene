@@ -4,6 +4,17 @@ Times are the author's local time (Central European Time).
 
 ## 2026-12-07
 
+### 14:11 A slider for the time, a crossing that does not flicker and brighter lamps
+
+- The clock has a slider for the time of day, so that the clock can be moved to any minute, for example to watch the people come to work or go home. The buttons jump to Arrive (07:40, when the first people come), Day (12:00), Leave (16:10, when the first go home), Evening (19:30) and Night (23:30). Checked in the browser, on a wide and a narrow screen: the slider and the buttons set the clock (07:59, 16:29, 07:40, 16:10), nothing overlaps and there are no errors. On a narrow screen only the slider is shown
+- The crossing flickered because its bars ran from the road toward the building, over the bike lane, the sidewalk and the forecourt at different heights, and shared planes with them. It now crosses the whole street, from the far sidewalk over the road and the bike lane to the near sidewalk, with every bar on the surface it crosses and a little clear of it
+- The street lamps and the lamps of the parking lot are brighter and come on earlier, at dusk, and the head of a lamp glows more. How bright and from when is under `lamps.light` in `surroundings.json`
+
+### 14:09 The traffic of the street follows the hour
+
+- The street is busy by the hour: quiet at night, busy when people go to work and come home, calmer at midday. Ten cars drive at most; the number out is set from the hour (`traffic.density`, one value for each hour, in `surroundings.json`). The cars that are not wanted finish their way across the map and stay away until it is busy again. A test checks the numbers of the hours and that more cars are out at eight than at three
+- The waiting of a car that stopped for someone is now at most two minutes and is forgotten when neither the car nor its owner is in sight. At high speeds the waits had grown so long that they moved the day of the owner and people vanished when the clock was moved
+
 ### 14:04 The day of the people follows the clock, in real minutes, and cars back out in a curve
 
 - The clock of the world now runs in real time at 1x: a second of the world is a second of the clock. The speeds are 1x, 10x, 60x and 300x, and the clock bar still pauses and jumps to morning, day, evening and night. Checked in the browser: at 60x five seconds moved the clock five minutes, a pause stopped it, and Night jumped to 23:30

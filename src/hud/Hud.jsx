@@ -174,7 +174,7 @@ function Drawer() {
 // The clock of the world at the top: the hour, the part of the day, pause, speed and a jump to any part of the day.
 function ClockBar() {
   useSyncExternalStore(timeStore.subscribe, timeStore.version)
-  const jumps = [['Morning', 6.5], ['Day', 12], ['Evening', 19.5], ['Night', 23.5]]
+  const jumps = [['Arrive', 7.67], ['Day', 12], ['Leave', 16.17], ['Evening', 19.5], ['Night', 23.5]]
   const phase = phaseOf(timeStore.hour)
   return (
     <div className="clockbar">
@@ -187,6 +187,16 @@ function ClockBar() {
           <button type="button" key={speed} className={`chip ${timeStore.speed === speed ? 'on' : ''}`} onClick={() => timeStore.setSpeed(speed)}>{speed}x</button>
         ))}
       </div>
+      <input
+        className="clock-slider"
+        type="range"
+        min="0"
+        max="23.99"
+        step="0.0167"
+        value={timeStore.hour}
+        onChange={(event) => timeStore.set(Number(event.target.value))}
+        aria-label="Time of day"
+      />
       <div className="clock-jumps">
         {jumps.map(([name, hour]) => <button type="button" key={name} className={`chip ${phase === name ? 'on' : ''}`} onClick={() => timeStore.set(hour)}>{name}</button>)}
       </div>

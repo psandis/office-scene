@@ -37,7 +37,7 @@ function Vehicle({ vehicle }) {
       const ahead = [dx / length, dz / length];
       if (length > 1e-4 && (blocked(positions.values(), state.position[0], state.position[2], ahead[0], ahead[1]) || blockedByVehicles(vehiclePositions, vehicle.id, state.position[0], state.position[2], ahead[0], ahead[1]))) {
         // The wait counts in the world's seconds, which run faster than real ones when the clock is sped up.
-        held.current += timeStore.paused ? 0 : step * timeStore.speed;
+        held.current = Math.min(surroundings.vehicles.maxHold, held.current + (timeStore.paused ? 0 : step * timeStore.speed));
         vehicleHolds.set(vehicle.id, held.current);
         state = stateAt(vehicle.timeline, storyTime() - held.current);
         state.position = last.current;
@@ -45,6 +45,11 @@ function Vehicle({ vehicle }) {
     }
     last.current = state.hidden ? null : state.position;
     const owner = vehicle.owner ? positions.get(vehicle.owner) : null;
+    // Nobody to wait for and nothing in sight: the waits of the day are forgotten, so a moved clock cannot make them linger.
+    if (state.hidden && !owner && held.current > 0) {
+      held.current = 0;
+      vehicleHolds.delete(vehicle.id);
+    }
     openRef.current = owner && !state.hidden && Math.hypot(owner.x - state.position[0], owner.z - state.position[2]) < surroundings.vehicles.doorReach ? 1 : 0;
     if (state.hidden) vehiclePositions.delete(vehicle.id);
     else vehiclePositions.set(vehicle.id, { x: state.position[0], z: state.position[2] });

@@ -21,14 +21,19 @@ function Strip({ z, top, color, thickness = 0.06, roughness = 0.95 }) {
 }
 
 function Mark({ x, z, w, d, top, color = "#f1f1ec" }) {
-  return <Box size={[w, 0.008, d]} position={[x, top + 0.004, z]} color={color} roughness={0.8} castShadow={false} />;
+  return <Box size={[w, 0.02, d]} position={[x, top + 0.012, z]} color={color} roughness={0.8} castShadow={false} />;
 }
 
 function Road() {
   const { road, bike, sidewalk, farSidewalk, lot, crosswalkX } = surroundings;
   const dashes = useMemo(() => Array.from({ length: 38 }, (_, i) => -extent.x + 3 + i * 4.8), []);
   const bays = Array.from({ length: lot.bays + 1 }, (_, i) => lot.bayX0 - lot.bayStep / 2 + i * lot.bayStep);
-  const stripes = Array.from({ length: 9 }, (_, i) => road.z[1] + 0.5 + i * 1.0);
+  // One bar every metre, each on the surface it crosses, from the far sidewalk to the near one.
+  const crossing = [
+    ...Array.from({ length: Math.floor(farSidewalk.z[1] - farSidewalk.z[0]) }, (_, i) => ({ z: farSidewalk.z[0] + 0.5 + i, top: tops.sidewalk })),
+    ...Array.from({ length: Math.floor(road.z[1] - road.z[0]) }, (_, i) => ({ z: road.z[0] + 0.5 + i, top: tops.road })),
+    ...Array.from({ length: Math.floor(bike.z[1] - bike.z[0]) }, (_, i) => ({ z: bike.z[0] + 0.5 + i, top: tops.bike })),
+  ];
   return (
     <group>
       <Strip z={sidewalk.z} top={tops.sidewalk} color={sidewalk.color} />
@@ -39,7 +44,7 @@ function Road() {
       {dashes.map((x) => <Mark key={x} x={x} z={road.dashZ} w={2.4} d={0.14} top={tops.road} />)}
       <Mark x={0} z={road.z[1] + 0.12} w={WIDTH} d={0.12} top={tops.road} />
       <Mark x={0} z={road.z[0] - 0.12} w={WIDTH} d={0.12} top={tops.road} />
-      {stripes.map((z) => <Mark key={z} x={crosswalkX} z={z} w={3.2} d={0.5} top={tops.road} />)}
+      {crossing.map(({ z, top }) => <Mark key={z} x={crosswalkX} z={z} w={3.2} d={0.5} top={top} />)}
       {bays.map((x) => <Mark key={x} x={x} z={(lot.bayZ[0] + lot.bayZ[1]) / 2} w={0.1} d={lot.bayZ[1] - lot.bayZ[0]} top={tops.lot} />)}
       <Mark x={0} z={lot.bayZ[0]} w={lot.bayStep * lot.bays} d={0.1} top={tops.lot} />
     </group>
@@ -85,14 +90,14 @@ function Lamp({ x, z, y = tops.sidewalk, lit = true }) {
   const { light } = lamps;
   useFrame(() => {
     const level = Math.max(0, Math.min(1, (atmosphere.dark.value - light.from) / (light.full - light.from)));
-    if (head.current) head.current.material.emissiveIntensity = 0.15 + level * 4;
+    if (head.current) head.current.material.emissiveIntensity = 0.15 + level * 6;
     if (lamp.current) lamp.current.intensity = level * light.intensity;
   });
   return (
     <group position={[x, y, z]}>
       <mesh position={[0, 2.2, 0]} castShadow><cylinderGeometry args={[0.05, 0.07, 4.4, 8]} /><meshStandardMaterial color="#3a4248" roughness={0.6} metalness={0.4} /></mesh>
       <mesh position={[0.45, 4.3, 0]}><boxGeometry args={[1, 0.1, 0.22]} /><meshStandardMaterial color="#3a4248" /></mesh>
-      <mesh ref={head} position={[0.85, 4.22, 0]}><boxGeometry args={[0.4, 0.06, 0.2]} /><meshStandardMaterial color="#fff2c4" emissive="#ffe9a6" emissiveIntensity={0.15} /></mesh>
+      <mesh ref={head} position={[0.85, 4.2, 0]}><boxGeometry args={[0.6, 0.08, 0.3]} /><meshStandardMaterial color="#fff2c4" emissive="#ffe9a6" emissiveIntensity={0.15} /></mesh>
       {lit && Math.abs(x) <= light.within && <pointLight ref={lamp} position={[0.85, 4.0, 0]} intensity={0} distance={light.reach} color={light.color} />}
     </group>
   );
