@@ -7,7 +7,7 @@ Times are the author's local time (Central European Time).
 ### 11:54 Cars that pull away, people who step into them, and a homier office
 
 - Cars and buses now speed up and brake smoothly at the ends of their routes instead of sliding off at full speed or stopping at once. A test checks that they are nearly still when they stop and when they set off
-- A person who comes by car or bus stands by the door for a moment and grows out of the vehicle, and at the end of the day stands by it and shrinks into it. The cars have no door that opens
+- A person who comes by car or bus stands by it for a moment before walking to work, and at the end of the day stands by it for a moment before leaving. The cars have no door that opens: the person simply appears beside the car and disappears beside it
 - The rooms are decorated from `src/building/config/decor.json`: rugs under the meeting tables and in the work rooms and lounges, paintings on the side walls and on the board of the meeting rooms, cups of coffee on the tables, mugs on the desks and in the kitchen, a flipchart in every meeting room and a standing lamp in the work rooms and lounges
 - The time of year, taken from the date, changes what is in the lobby and the lounges: a Christmas tree in winter and a vase of flowers in the other seasons. Add `?season=summer` (or spring, autumn, winter) to the address to see another
 - The look of the decoration has not been checked close up
