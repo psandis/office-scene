@@ -56,9 +56,7 @@
           ]
         }
       ],
-      "vehicle": {
-        "model": "suv"
-      }
+      "vehicle": true
     },
     {
       "id": "jari",
@@ -155,9 +153,7 @@
           ]
         }
       ],
-      "vehicle": {
-        "model": "sedan-sports"
-      }
+      "vehicle": true
     },
     {
       "id": "mika",
@@ -252,9 +248,7 @@
           ]
         }
       ],
-      "vehicle": {
-        "model": "taxi"
-      }
+      "vehicle": true
     },
     {
       "id": "otto",
@@ -263,9 +257,7 @@
       "start": "car.D",
       "delay": 8,
       "speed": 1.3,
-      "vehicle": {
-        "model": "hatchback-sports"
-      },
+      "vehicle": true,
       "errands": [
         {
           "go": "B.0",
@@ -299,9 +291,7 @@
       "start": "car.E",
       "delay": 14,
       "speed": 1.3,
-      "vehicle": {
-        "model": "sedan"
-      },
+      "vehicle": true,
       "errands": [
         {
           "go": "B.1",
@@ -334,9 +324,7 @@
       "start": "car.F",
       "delay": 2,
       "speed": 1.3,
-      "vehicle": {
-        "model": "suv-luxury"
-      },
+      "vehicle": true,
       "errands": [
         {
           "go": "S.0",

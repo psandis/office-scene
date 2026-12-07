@@ -1,5 +1,6 @@
 // The plans of everyone, built once from the schedule, and the story they tell: lines, notes and lift calls with
 // the moment of the cycle they belong to.
+import nav from "../config/navigation.json";
 import schedule from "../config/schedule.json";
 import { buildGraph } from "./graph";
 import { eventsOf, sitPrep, stateAt } from "./itinerary";
@@ -25,7 +26,7 @@ for (const person of people) {
 
 // The cars of the people who come by car.
 export const vehicles = [
-  ...people.filter((person) => person.vehicle).map((person) => ({ id: `${person.id}-car`, owner: person.id, model: person.vehicle.model, timeline: planCar(person, person.timeline, cycle) })),
+  ...people.filter((person) => person.vehicle).map((person) => ({ id: `${person.id}-car`, owner: person.id, model: nav.carSlots[person.start].model, color: nav.carSlots[person.start].color, timeline: planCar(person, person.timeline, cycle) })),
   ...people.filter((person) => person.bus).map((person) => ({ id: `${person.id}-bus`, bus: true, timeline: planBus(person, person.timeline, cycle) })),
 ];
 

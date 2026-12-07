@@ -4,6 +4,7 @@
 import building from "../config/building.json";
 import nav from "../config/navigation.json";
 import surroundings from "../config/surroundings.json";
+import { doorStand, getCarModel } from "../carModels";
 import { LANDING, RISER, STEPS_PER_FLIGHT, floorLevel } from "../stairsGeometry";
 import { seatingPlan, SOFA, wallSofaZ } from "../lobby";
 import { meetingLayout, seatOnChair } from "../meeting";
@@ -114,10 +115,12 @@ export function buildGraph() {
 
   // A person who comes by car stands at the side of the car, by its door, and walks along the gap between the cars.
   for (const [id, slot] of Object.entries(nav.carSlots)) {
-    const { lot, cars, vehicles } = surroundings;
+    const { lot, vehicles } = surroundings;
     const x = lot.bayX0 + slot.bay * lot.bayStep;
-    const doorX = x + vehicles.doorSide * (0.75 * cars.scale + vehicles.doorGap);
-    nodes[id] = [doorX, vehicles.bayZ, 0];
+    // The car stands nose toward -z, so its door side is +x and "along" runs the other way.
+    const stand = doorStand(getCarModel(slot.model), vehicles.doorGap);
+    const doorX = x + stand.out;
+    nodes[id] = [doorX, vehicles.bayZ - stand.along, 0];
     nodes[`${id}.out`] = [doorX, vehicles.aisleZ, 0];
     edges.push({ a: id, b: `${id}.out` }, { a: `${id}.out`, b: "cw.far" });
   }

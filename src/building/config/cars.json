@@ -1,0 +1,68 @@
+{
+  "doorAngle": 1.12,
+  "doorSpeed": 6,
+  "colors": [
+    "#b94f39",
+    "#397f70",
+    "#344f74",
+    "#d8a53d",
+    "#7a5a8a",
+    "#c9ced1",
+    "#2f343a",
+    "#c98a3d"
+  ],
+  "models": [
+    {
+      "id": "sedan",
+      "label": "Sedan",
+      "length": 4.65,
+      "width": 1.86,
+      "roofHeight": 1.52,
+      "wheelbase": 2.82,
+      "doorLength": 1.28,
+      "cabinLength": 2.35,
+      "color": "#b94f39",
+      "accent": "#e17b5f",
+      "interior": "#242729"
+    },
+    {
+      "id": "hatchback",
+      "label": "Hatchback",
+      "length": 4.05,
+      "width": 1.8,
+      "roofHeight": 1.58,
+      "wheelbase": 2.55,
+      "doorLength": 1.16,
+      "cabinLength": 2.3,
+      "color": "#397f70",
+      "accent": "#65aa98",
+      "interior": "#252a2b"
+    },
+    {
+      "id": "suv",
+      "label": "SUV",
+      "length": 4.72,
+      "width": 2,
+      "roofHeight": 1.82,
+      "wheelbase": 2.88,
+      "doorLength": 1.3,
+      "cabinLength": 2.55,
+      "color": "#344f74",
+      "accent": "#587aa8",
+      "interior": "#24282c"
+    },
+    {
+      "id": "van",
+      "label": "Pakettiauto",
+      "length": 5.05,
+      "width": 2.02,
+      "roofHeight": 2.05,
+      "wheelbase": 3.08,
+      "doorLength": 1.22,
+      "cabinLength": 2.75,
+      "color": "#d8a53d",
+      "accent": "#efc76f",
+      "interior": "#292a2b"
+    }
+  ]
+}

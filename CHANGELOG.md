@@ -4,6 +4,12 @@ Times are the author's local time (Central European Time).
 
 ## 2026-12-07
 
+### 13:54 Cars with a door that opens
+
+- The cars are now the ones of the car door demo, built in code and in real sizes (four models: sedan, hatchback, SUV and van), in any colour. The driver's door is its own part on a hinge. The Kenney car models and their files were removed. The sizes, colours and the opening of the door are in `src/building/config/cars.json`
+- The door opens while its owner stands by the car and closes when they have gone, and the owner stands behind the rear edge of the door, outside the side of the car. Tests check, at every angle of the swing, that the door never reaches the owner; that the owner stands beside the car and walks out along the gap without touching the neighbouring cars; and that the bays leave room for them
+- Which car stands in which bay, in which model and colour, is set once, in `carSlots` in `navigation.json`
+
 ### 13:24 A new interface, street lamps at night, and people who stand at the door of their car
 
 - The interface was redesigned in `src/hud/`. The three boxes in the corners are gone. At the top is the clock with the part of the day, pause, speed and a jump to morning, day, evening or night. On the left is a rail with Building, People, Chat, sound and a button that hides everything (the key H does the same); each opens a drawer. On the right is a quick choice of floor. The newest event shows for a few seconds at the bottom. Everything starts closed, so the scene is free

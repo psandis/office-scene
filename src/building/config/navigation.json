@@ -553,22 +553,34 @@
   },
   "carSlots": {
     "car.A": {
-      "bay": 2
+      "bay": 2,
+      "model": "suv",
+      "color": "#344f74"
     },
     "car.B": {
-      "bay": 4
+      "bay": 4,
+      "model": "sedan",
+      "color": "#b94f39"
     },
     "car.C": {
-      "bay": 6
+      "bay": 6,
+      "model": "hatchback",
+      "color": "#397f70"
     },
     "car.D": {
-      "bay": 7
+      "bay": 7,
+      "model": "hatchback",
+      "color": "#c9ced1"
     },
     "car.E": {
-      "bay": 8
+      "bay": 8,
+      "model": "sedan",
+      "color": "#2f343a"
     },
     "car.F": {
-      "bay": 10
+      "bay": 10,
+      "model": "van",
+      "color": "#d8a53d"
     }
   }
 }

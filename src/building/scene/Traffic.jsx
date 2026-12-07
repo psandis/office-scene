@@ -12,7 +12,7 @@ export default function Traffic() {
   const refs = useRef([]);
   const cars = useMemo(() => Array.from({ length: traffic.cars }, (_, i) => {
     const east = i % 2 === 0;
-    return { east, lane: road.lanes[east ? 0 : 1], x: (east ? -1 : 1) * (LIMIT - ((i >> 1) * 38 + 10 + (i * 7) % 11)), speed: traffic.speed, model: surroundings.cars.models[i % surroundings.cars.models.length] };
+    return { east, lane: road.lanes[east ? 0 : 1], x: (east ? -1 : 1) * (LIMIT - ((i >> 1) * 38 + 10 + (i * 7) % 11)), speed: traffic.speed, model: surroundings.cars.models[i % surroundings.cars.models.length], color: surroundings.cars.colors[(i * 3) % surroundings.cars.colors.length] };
   }), []);
 
   useFrame((_, delta) => {
@@ -39,7 +39,7 @@ export default function Traffic() {
 
   return cars.map((car, i) => (
     <group key={i} ref={(el) => { refs.current[i] = el; }}>
-      <CarModel model={car.model} />
+      <CarModel model={car.model} color={car.color} />
     </group>
   ));
 }

@@ -64,7 +64,7 @@ function NearLots() {
         <Box size={[width, 0.05, depth]} position={[(area.x[0] + area.x[1]) / 2, top - 0.025, centreZ]} color={lot.color} roughness={0.98} castShadow={false} />
         {Array.from({ length: count + 1 }, (_, i) => <Mark key={i} x={x0 + i * lot.bayStep} z={centreZ} w={0.1} d={depth - 0.4} top={top} />)}
         {parkedNear[side].map((i) => i < count && (
-          <ParkedCar key={i} x={x0 + (i + 0.5) * lot.bayStep} z={centreZ} top={top} turn={Math.PI} model={modelAt(i * 3 + side * 5)} />
+          <ParkedCar key={i} x={x0 + (i + 0.5) * lot.bayStep} z={centreZ} top={top} turn={Math.PI} model={modelAt(i * 3 + side * 5)} color={cars.colors[(i + side) % cars.colors.length]} />
         ))}
       </group>
     );
@@ -74,7 +74,7 @@ function NearLots() {
 function FarCars() {
   const { lot, parkedFar } = surroundings;
   return parkedFar.map((i) => (
-    <ParkedCar key={i} x={lot.bayX0 + i * lot.bayStep} z={(lot.bayZ[0] + lot.bayZ[1]) / 2} top={tops.lot} turn={0} model={modelAt(i * 2 + 1)} />
+    <ParkedCar key={i} x={lot.bayX0 + i * lot.bayStep} z={(lot.bayZ[0] + lot.bayZ[1]) / 2} top={tops.lot} turn={0} model={modelAt(i * 2 + 1)} color={cars.colors[i % cars.colors.length]} />
   ));
 }
 

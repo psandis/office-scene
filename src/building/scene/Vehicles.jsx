@@ -21,6 +21,8 @@ function Vehicle({ vehicle }) {
   // How long the car has stood still for someone; its day is that much later.
   const held = useRef(0);
   const last = useRef(null);
+  // How far the owner's door is to be open: 1 while the owner stands by the car, 0 otherwise.
+  const openRef = useRef(0);
   useFrame(({ clock }, delta) => {
     const car = group.current;
     if (!car) return;
@@ -40,6 +42,8 @@ function Vehicle({ vehicle }) {
       }
     }
     last.current = state.hidden ? null : state.position;
+    const owner = vehicle.owner ? positions.get(vehicle.owner) : null;
+    openRef.current = owner && !state.hidden && Math.hypot(owner.x - state.position[0], owner.z - state.position[2]) < surroundings.vehicles.doorReach ? 1 : 0;
     if (state.hidden) vehiclePositions.delete(vehicle.id);
     else vehiclePositions.set(vehicle.id, { x: state.position[0], z: state.position[2] });
     car.visible = !state.hidden;
@@ -54,7 +58,7 @@ function Vehicle({ vehicle }) {
   });
   return (
     <group ref={group} visible={false}>
-      {vehicle.bus ? <BusModel /> : <CarModel model={vehicle.model} />}
+      {vehicle.bus ? <BusModel /> : <CarModel model={vehicle.model} color={vehicle.color} openRef={openRef} />}
     </group>
   );
 }

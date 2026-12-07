@@ -302,16 +302,20 @@
   "cars": {
     "models": [
       "sedan",
+      "hatchback",
       "suv",
-      "hatchback-sports",
-      "van",
-      "taxi",
-      "sedan-sports",
-      "suv-luxury",
-      "delivery"
+      "van"
     ],
-    "scale": 1.35,
-    "dir": "models/building/cars/"
+    "colors": [
+      "#b94f39",
+      "#397f70",
+      "#344f74",
+      "#d8a53d",
+      "#7a5a8a",
+      "#c9ced1",
+      "#2f343a",
+      "#c98a3d"
+    ]
   },
   "cameraFloor": 1.2,
   "lamps": {
@@ -402,8 +406,9 @@
     "ease": 2.2,
     "doorPause": 2.2,
     "doorSide": 1,
-    "doorGap": 0.55,
-    "aisleZ": -29
+    "doorGap": 0.5,
+    "aisleZ": -29,
+    "doorReach": 4.2
   },
   "safety": {
     "around": 2.2,
