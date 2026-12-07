@@ -268,8 +268,7 @@ export function Floor({ index }) {
       {index === 0 && <Entrance />}
       {roomGrid.centers.map((x) => (
         <group key={x}>
-          <Box size={[1.8, 0.06, 0.34]} position={[x, 3.12, 0]} color="#fff6d0" metalness={0.05} roughness={0.35} />
-          <pointLight position={[x, 2.95, 0]} intensity={0.35} distance={5} color="#fff2c2" />
+          <mesh position={[x, 3.12, 0]}><boxGeometry args={[1.8, 0.06, 0.34]} /><meshStandardMaterial color="#fff6d0" emissive="#ffeeb8" emissiveIntensity={0.55} metalness={0.05} roughness={0.35} /></mesh>
         </group>
       ))}
     </group>

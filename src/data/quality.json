@@ -1,0 +1,33 @@
+{
+  "default": "light",
+  "storageKey": "office-scene-quality",
+  "levels": {
+    "light": {
+      "label": "Light",
+      "note": "Easier on the computer: softer pictures, simple shadows, and glows instead of real lamps.",
+      "dpr": [
+        1,
+        1.25
+      ],
+      "softShadows": null,
+      "shadowMap": 1024,
+      "shadowMinimum": 0.9,
+      "realLamps": false
+    },
+    "full": {
+      "label": "Full",
+      "note": "Everything: the finest picture, soft shadows from small things too, and real light from every lamp. Needs a good graphics card.",
+      "dpr": [
+        1,
+        2
+      ],
+      "softShadows": {
+        "size": 12,
+        "samples": 10
+      },
+      "shadowMap": 2048,
+      "shadowMinimum": 0.3,
+      "realLamps": true
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import quality from './data/quality.json'
 
 const useStore = create((set) => ({
   // Camera
@@ -29,6 +30,15 @@ const useStore = create((set) => ({
   elevatorStatus: 'Lift at floor 1',
   callElevator: (floor) => set({ elevatorFloor: floor, elevatorStatus: `Lift on its way to floor ${floor + 1}` }),
   elevatorArrived: (floor) => set({ elevatorStatus: `Lift at floor ${floor + 1}` }),
+
+  // How fine the picture is: 'light' (the default) or 'full'. The choice is kept in the browser.
+  quality: (() => {
+    try { return localStorage.getItem(quality.storageKey) ?? quality.default } catch { return quality.default }
+  })(),
+  setQuality: (level) => {
+    try { localStorage.setItem(quality.storageKey, level) } catch { /* no storage: the choice lasts for this visit */ }
+    set({ quality: level })
+  },
 
   // The interface: the drawer that is open (building, people or chat) and whether the whole thing is shown
   drawer: null,

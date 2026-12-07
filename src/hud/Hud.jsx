@@ -4,6 +4,7 @@ import building from '../building/config/building.json'
 import floors from '../building/config/floors.json'
 import time from '../building/config/time.json'
 import ui from '../data/ui.json'
+import quality from '../data/quality.json'
 import { dayMarks, people, statusOf } from '../building/brain/story'
 import { formatClock, phaseOf } from '../building/world/timeOfDay'
 import { timeStore } from '../building/world/timeStore'
@@ -15,6 +16,7 @@ const ICONS = {
   chat: 'M4 4h16v12H8l-4 4V4Z',
   soundOn: ui.icons.soundOn,
   soundOff: ui.icons.soundOff,
+  settings: 'M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-1.7-1L15 3.4h-4l-.4 2.6a7.5 7.5 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.4 1 2-3.4-2-1.6ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z',
   eye: 'M12 5C7 5 3 9 1 12c2 3 6 7 11 7s9-4 11-7c-2-3-6-7-11-7Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z',
   play: 'M8 5v14l11-7L8 5Z',
   pause: 'M6 5h4v14H6V5Zm8 0h4v14h-4V5Z',
@@ -51,6 +53,7 @@ function Rail() {
       <RailButton name="building" label="Building" active={drawer === 'building'} onClick={() => setDrawer('building')} />
       <RailButton name="people" label="People" active={drawer === 'people'} onClick={() => setDrawer('people')} />
       <RailButton name="chat" label="Chat" active={drawer === 'chat'} onClick={() => setDrawer('chat')} badge={drawer === 'chat' ? 0 : unread} />
+      <RailButton name="settings" label="Settings" active={drawer === 'settings'} onClick={() => setDrawer('settings')} />
       <span className="rail-gap" />
       <RailButton name={muted ? 'soundOff' : 'soundOn'} label={muted ? 'Sound off' : 'Sound on'} active={!muted} onClick={toggleMuted} />
       <RailButton name="eye" label="Hide the interface (H)" onClick={toggleHud} />
@@ -157,6 +160,21 @@ function ChatTab() {
   )
 }
 
+function SettingsTab() {
+  const level = useStore((s) => s.quality)
+  const setQuality = useStore((s) => s.setQuality)
+  const options = Object.entries(quality.levels).map(([value, entry]) => ({ value, label: entry.label }))
+  return (
+    <div className="tab">
+      <h2>Settings</h2>
+      <h3>Picture quality</h3>
+      <Segmented label="Picture quality" options={options} value={level} onChange={setQuality} />
+      <p className="note">{quality.levels[level].note}</p>
+      <p className="note">The choice is kept in this browser.</p>
+    </div>
+  )
+}
+
 function Drawer() {
   const drawer = useStore((s) => s.drawer)
   const setDrawer = useStore((s) => s.setDrawer)
@@ -167,6 +185,7 @@ function Drawer() {
       {drawer === 'building' && <BuildingTab />}
       {drawer === 'people' && <PeopleTab />}
       {drawer === 'chat' && <ChatTab />}
+      {drawer === 'settings' && <SettingsTab />}
     </aside>
   )
 }

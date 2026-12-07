@@ -133,8 +133,6 @@
     "from": 0.25,
     "full": 0.7,
     "glow": 5,
-    "lamp": 45,
-    "lampReach": 15,
     "lampX": [
       -10,
       -3,
@@ -150,6 +148,11 @@
       4,
       9,
       14
-    ]
+    ],
+    "floorGlow": 0.5,
+    "glowSize": 12,
+    "glowColor": "#ffd9a0",
+    "lamp": 45,
+    "lampReach": 15
   }
 }

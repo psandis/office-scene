@@ -1,4 +1,6 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
+import useStore from '../../store'
+import quality from '../../data/quality.json'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { lightingAt, sunDirection, moonDirection } from '../world/timeOfDay'
@@ -12,10 +14,18 @@ const away = new THREE.Vector3()
 
 // Sun by day, moon by night: the lights, the fog and the sky all follow the clock.
 export default function Lighting() {
+  const level = useStore((s) => s.quality)
+  const mapSize = quality.levels[level].shadowMap
   const sun = useRef()
   const moon = useRef()
   const ambient = useRef()
   const hemisphere = useRef()
+
+  // A new size needs a new shadow map.
+  useEffect(() => {
+    sun.current.shadow.map?.dispose()
+    sun.current.shadow.map = null
+  }, [mapSize])
 
   useFrame(({ scene, clock }) => {
     const hour = timeStore.hour
@@ -60,8 +70,8 @@ export default function Lighting() {
       <directionalLight
         ref={sun}
         castShadow
-        shadow-mapSize-width={light.shadow.map}
-        shadow-mapSize-height={light.shadow.map}
+        shadow-mapSize-width={mapSize}
+        shadow-mapSize-height={mapSize}
         shadow-camera-far={light.shadow.far}
         shadow-camera-left={-light.shadow.reach}
         shadow-camera-right={light.shadow.reach}

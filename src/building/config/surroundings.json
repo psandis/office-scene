@@ -419,10 +419,12 @@
     ],
     "light": {
       "color": "#ffd9a0",
-      "intensity": 150,
-      "reach": 26,
       "from": 0.12,
       "full": 0.5,
+      "pool": 11,
+      "strength": 0.7,
+      "intensity": 150,
+      "reach": 26,
       "within": 40
     }
   },

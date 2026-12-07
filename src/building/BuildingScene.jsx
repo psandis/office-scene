@@ -1,7 +1,7 @@
 import { ContactShadows, OrbitControls, SoftShadows } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
 import { Suspense, useEffect, useRef } from 'react'
-import { ACESFilmicToneMapping, NoToneMapping, Vector3 } from 'three'
+import { ACESFilmicToneMapping, Box3, NoToneMapping, Vector3 } from 'three'
 import useStore from '../store'
 import Building from './Building'
 import { FLOOR_HEIGHT } from './buildingData'
@@ -12,6 +12,7 @@ import SkyDome from './scene/SkyDome'
 import TimeKeeper from './scene/TimeKeeper'
 import surroundings from './config/surroundings.json'
 import building from './config/building.json'
+import quality from '../data/quality.json'
 
 const { camera: view, palette } = building
 
@@ -61,9 +62,42 @@ function PersonCamera() {
   return null
 }
 
+// Shadows cost a draw of everything that casts one, and thousands of small things (cups, boxes, parts of cars) cast shadows
+// too small to see. Only what is large, and the people, keeps its shadow. Models arrive late, so it is looked at again.
+function ShadowBudget() {
+  const scene = useThree((s) => s.scene)
+  const level = useStore((s) => s.quality)
+  useEffect(() => {
+    const limit = quality.levels[level].shadowMinimum
+    const box = new Box3()
+    const size = new Vector3()
+    const scale = new Vector3()
+    const trim = () => {
+      scene.traverse((object) => {
+        if (!object.isMesh || object.isSkinnedMesh) return
+        // What the mesh did before this looked at it, kept so that a finer level can give shadows back.
+        if (object.userData.shadowOriginal === undefined) object.userData.shadowOriginal = object.castShadow
+        if (!object.userData.shadowOriginal) return
+        if (!object.geometry.boundingBox) object.geometry.computeBoundingBox()
+        box.copy(object.geometry.boundingBox)
+        box.getSize(size)
+        object.getWorldScale(scale)
+        const longest = Math.max(size.x * scale.x, size.y * scale.y, size.z * scale.z)
+        object.castShadow = longest >= limit
+      })
+    }
+    trim()
+    const timer = setInterval(trim, 2000)
+    return () => clearInterval(timer)
+  }, [scene, level])
+  return null
+}
+
 // The whole building seen from outside, with light and fog of its own.
 export default function BuildingScene() {
   const { gl, camera } = useThree()
+  const level = useStore((s) => s.quality)
+  const soft = quality.levels[level].softShadows
   const floor = useStore((s) => s.buildingFloor)
   const stage = useStore((s) => s.introStage)
   const elevatorFloor = useStore((s) => s.elevatorFloor)
@@ -95,7 +129,8 @@ export default function BuildingScene() {
       <SkyDome />
       <TimeKeeper />
       <Lighting />
-      <SoftShadows size={20} samples={18} focus={0.45} />
+      {soft && <SoftShadows key={level} size={soft.size} samples={soft.samples} focus={0.45} />}
+      <ShadowBudget />
       <Suspense fallback={null}>
         <Building inspectedFloor={floor} elevatorFloor={elevatorFloor} onElevatorArrive={elevatorArrived} />
         <ContactShadows position={[0, -0.02, 0]} scale={58} opacity={0.32} blur={3.2} far={28} color="#334044" />

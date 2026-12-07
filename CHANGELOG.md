@@ -4,6 +4,13 @@ Times are the author's local time (Central European Time).
 
 ## 2026-12-07
 
+### 14:37 Much lighter to run, and a picture quality setting (Light by default, Full)
+
+- The page was slow. Measured in the browser, there was no leak (the memory stayed at 120 to 145 MB for minutes) but the picture was heavy: 42 real point lights that every pixel had to count (the lamps of the rooms and of the streets), about 1 700 draws a frame, about 2 000 things casting shadows, and a soft shadow of 18 samples. It ran at 11 frames a second. Now it runs at about 40 to 46
+- Lamps no longer cast real light by default. The ceiling bars of the rooms glow themselves, a soft warm glow is added to the floor at night, and every street lamp puts a pool of light on the ground (flat soft shapes, as for the headlights of the cars). The glows are in `glow.js`
+- Only large things, and the people, cast shadows; the small ones (cups, parts of cars, boxes) were drawn into the shadow for nothing. How small is set by the picture quality
+- A new Settings drawer (the gear in the rail) has the picture quality. Light, the default, draws at up to 1.25 pixels per screen pixel, with simple shadows and glows for lamps. Full draws at up to 2, with soft shadows from small things too and real light from every lamp: 17 frames a second in the same test. The choice is kept in the browser. The levels and their numbers are in `src/data/quality.json`
+
 ### 14:29 All traffic is a function of the time of day, like the ducks, and the buttons of the clock land where something happens
 
 - The cars of the street are no longer simulated. A plan of the traffic of the whole day is made once (`src/building/traffic/`): which cars drive along which lane at which time follows the hour (busy at the start and the end of the working day, quiet at night), and a car is only part of the plan if it has room. At every moment the cars are where the plan says, from the time of the day alone, so they are right when the clock is moved, run fast or stopped, and nothing hops. The same holds for the vehicles of the people (their cars and the bus), which no longer wait or give way as they go; the plan leaves room for them

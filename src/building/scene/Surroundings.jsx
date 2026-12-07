@@ -8,6 +8,9 @@ import { Box } from "./Primitives";
 import { ParkedCar } from "./Car";
 import Traffic from "./Traffic";
 import { atmosphere } from "../world/atmosphere";
+import quality from "../../data/quality.json";
+import useStore from "../../store";
+import { glowTexture } from "./glow";
 import Pond from "./Pond";
 import Water from "./Water";
 
@@ -87,18 +90,25 @@ function FarCars() {
 function Lamp({ x, z, y = tops.sidewalk, lit = true }) {
   const head = useRef();
   const lamp = useRef();
+  const spot = useRef();
   const { light } = lamps;
+  const real = quality.levels[useStore((s) => s.quality)].realLamps && Math.abs(x) <= light.within;
   useFrame(() => {
     const level = Math.max(0, Math.min(1, (atmosphere.dark.value - light.from) / (light.full - light.from)));
     if (head.current) head.current.material.emissiveIntensity = 0.15 + level * 6;
-    if (lamp.current) lamp.current.intensity = level * light.intensity;
+    if (spot.current) spot.current.intensity = level * light.intensity;
+    if (lamp.current) {
+      lamp.current.visible = level > 0.02;
+      lamp.current.material.opacity = level * light.strength;
+    }
   });
   return (
     <group position={[x, y, z]}>
       <mesh position={[0, 2.2, 0]} castShadow><cylinderGeometry args={[0.05, 0.07, 4.4, 8]} /><meshStandardMaterial color="#3a4248" roughness={0.6} metalness={0.4} /></mesh>
       <mesh position={[0.45, 4.3, 0]}><boxGeometry args={[1, 0.1, 0.22]} /><meshStandardMaterial color="#3a4248" /></mesh>
       <mesh ref={head} position={[0.85, 4.2, 0]}><boxGeometry args={[0.6, 0.08, 0.3]} /><meshStandardMaterial color="#fff2c4" emissive="#ffe9a6" emissiveIntensity={0.15} /></mesh>
-      {lit && Math.abs(x) <= light.within && <pointLight ref={lamp} position={[0.85, 4.0, 0]} intensity={0} distance={light.reach} color={light.color} />}
+      {lit && real && <pointLight ref={spot} position={[0.85, 4.0, 0]} intensity={0} distance={light.reach} color={light.color} />}
+      {lit && <mesh ref={lamp} rotation={[-Math.PI / 2, 0, 0]} position={[0.85, 0.04, 0]} visible={false}><planeGeometry args={[light.pool, light.pool]} /><meshBasicMaterial map={glowTexture()} transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} color={light.color} toneMapped={false} /></mesh>}
     </group>
   );
 }
