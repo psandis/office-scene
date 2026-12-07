@@ -70,6 +70,7 @@ const legLength = (points) => points.slice(1).reduce((sum, q, i) => sum + Math.h
 const note = (text, who, at = 0) => (text ? [{ at, kind: "note", who, text }] : []);
 
 const clearance = surroundings.vehicles;
+const bayX = (person) => surroundings.lot.bayX0 + person.vehicle.bay * surroundings.lot.bayStep;
 
 // The way of a car from the edge of the map into its bay, and out of it again.
 // Rounds the corners of a polyline with curves, so that a car turns instead of pivoting.
@@ -103,8 +104,8 @@ export function carWays(person) {
   const [turnX, turnZ] = clearance.turnTo;
   return {
     park: [x, y, clearance.bayZ],
-    in: [drive([[clearance.entryX, y, clearance.lane], [x + 4, y, clearance.lane]], clearance.laneSpeed), drive([[x + 4, y, clearance.lane], [x, y, -28.3], [x, y, clearance.bayZ]], clearance.lotSpeed)],
-    out: [drive([[x, y, clearance.bayZ], [x, y, clearance.backTo]], clearance.lotSpeed, { reverse: true }), drive([[x, y, clearance.backTo], [x + turnX, y, turnZ], [clearance.exitX, y, clearance.lane]], clearance.laneSpeed)],
+    in: [drive([[clearance.entryX, y, clearance.lane], [x + 4, y, clearance.lane]], clearance.laneSpeed), drive([[x + 4, y, clearance.lane], [x, y, -28.3], [x, y, clearance.bayZ]], clearance.lotSpeed, { easeOut: true, ease: clearance.ease })],
+    out: [drive([[x, y, clearance.bayZ], [x, y, clearance.backTo]], clearance.lotSpeed, { reverse: true, easeIn: true, ease: clearance.ease }), drive([[x, y, clearance.backTo], [x + turnX, y, turnZ], [clearance.exitX, y, clearance.lane]], clearance.laneSpeed)],
   };
 }
 
@@ -114,8 +115,8 @@ export function busWays() {
   const y = surroundings.tops.road;
   const drive = (points, speed) => ({ kind: "walk", points, speed });
   return {
-    in: [drive([[bus.entryX, y, bus.lane], [bus.stopX - bus.slowFrom, y, bus.lane]], bus.speed), drive([[bus.stopX - bus.slowFrom, y, bus.lane], [bus.stopX, y, bus.lane]], bus.slowSpeed)],
-    out: [drive([[bus.stopX, y, bus.lane], [bus.stopX + bus.slowFrom, y, bus.lane]], bus.slowSpeed), drive([[bus.stopX + bus.slowFrom, y, bus.lane], [bus.exitX, y, bus.lane]], bus.speed)],
+    in: [drive([[bus.entryX, y, bus.lane], [bus.stopX - bus.slowFrom, y, bus.lane]], bus.speed), { ...drive([[bus.stopX - bus.slowFrom, y, bus.lane], [bus.stopX, y, bus.lane]], bus.slowSpeed), easeOut: true, ease: bus.ease }],
+    out: [{ ...drive([[bus.stopX, y, bus.lane], [bus.stopX + bus.slowFrom, y, bus.lane]], bus.slowSpeed), easeIn: true, ease: bus.ease }, drive([[bus.stopX + bus.slowFrom, y, bus.lane], [bus.exitX, y, bus.lane]], bus.speed)],
     stop: [bus.stopX, y, bus.lane],
   };
 }
@@ -127,6 +128,9 @@ export function planDay(person, graph, cycle) {
   // Someone who comes by car starts to walk once the car has parked and the door has opened.
   const lead = (person.delay ?? 0) + (person.bus ? arrival + surroundings.bus.doorWait / 2 : person.vehicle ? arrival + clearance.doorWait : 0);
   const legs = [{ kind: "away", seconds: lead }];
+  const doorFacing = person.vehicle ? Math.atan2(bayX(person) - graph.nodes[person.start][0], clearance.bayZ - graph.nodes[person.start][1]) : person.bus ? Math.PI : null;
+  const door = (seconds) => ({ kind: "stay", at: pointOf(graph, person.start), seconds, heading: doorFacing });
+  if (doorFacing !== null) legs.push(door(clearance.doorPause));
   let here = start;
   let first = true;
 
@@ -158,6 +162,7 @@ export function planDay(person, graph, cycle) {
 
   const home = findRoute(graph, here, start, { avoid: person.errands.at(-1)?.avoid });
   legs.push(...legsAlong(graph, home, speed));
+  if (doorFacing !== null) legs.push(door(clearance.doorPause));
   return buildTimeline(legs, cycle);
 }
 

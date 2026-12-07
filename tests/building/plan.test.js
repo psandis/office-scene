@@ -148,3 +148,27 @@ describe("chairs", () => {
     expect(pulled).toBeGreaterThan(0);
   });
 });
+
+import { vehicles } from "../../src/building/brain/story";
+
+describe("vehicles", () => {
+  const speedAt = (timeline, t) => {
+    const a = stateAt(timeline, t).position;
+    const b = stateAt(timeline, t + 0.05).position;
+    return Math.hypot(b[0] - a[0], b[2] - a[2]) / 0.05;
+  };
+
+  it("pull away and come to a stop smoothly instead of sliding off at full speed", () => {
+    let departures = 0;
+    for (const vehicle of vehicles) {
+      const stay = vehicle.timeline.legs.find((l) => l.kind === "stay");
+      const arrival = stay.start;
+      const departure = stay.start + stay.seconds;
+      expect(speedAt(vehicle.timeline, arrival - 0.1), `${vehicle.id} arriving`).toBeLessThan(0.8);
+      expect(speedAt(vehicle.timeline, departure + 0.1), `${vehicle.id} leaving`).toBeLessThan(0.8);
+      expect(speedAt(vehicle.timeline, departure + 2.5), `${vehicle.id} a little later`).toBeGreaterThan(speedAt(vehicle.timeline, departure + 0.1));
+      departures += 1;
+    }
+    expect(departures).toBeGreaterThan(0);
+  });
+});

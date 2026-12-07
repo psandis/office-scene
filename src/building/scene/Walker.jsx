@@ -80,6 +80,9 @@ function Walker({ person }) {
     const step = Math.min(delta, 0.05);
     const state = stateAt(person.timeline, storyTime(clock.elapsedTime));
     body.visible = !state.hidden;
+    // Stepping out of a car or bus, or into one, is the person growing out of it or shrinking into it.
+    const grow = person.vehicle || person.bus ? state.fade ?? 1 : 1;
+    body.scale.setScalar(peopleConfig.scale * Math.max(0.001, grow));
     if (state.hidden) {
       crowd.delete(body);
       positions.delete(person.id);

@@ -11,6 +11,8 @@ import { Bubble } from "./Walker";
 import { PLANT, RECEPTION, SOFA, TABLE, seatingPlan, wallSofaZ } from "../lobby";
 import { MEETING_CHAIR, MEETING_TABLE, meetingLayout } from "../meeting";
 import { workLayout } from "../work";
+import decor from "../config/decor.json";
+import { Art, Cups, FloorLamp, Flipchart, Mug, Rug, Seasonal } from "./Decor";
 
 const FURNITURE_SCALE = 0.2;
 // The carpet of a room lies 0.1625 above its floor group; the furniture stands on it, not in it.
@@ -93,6 +95,7 @@ function Desk({ position, rotation = 0, name }) {
       <FurnitureModel file="desk" position={[0, 0, 0]} />
       <FurnitureModel file="computerScreen" position={[0, 0.78, -0.08]} scale={0.78} />
       {name && <NamePlate name={name} />}
+      <Mug position={[0.5, 0.77, 0.12]} />
     </group>
   );
 }
@@ -101,26 +104,43 @@ function Plant({ position }) {
   return <FurnitureModel file="pottedPlant" position={position} scale={1.1} />;
 }
 
-function MeetingRoom({ z, prefix }) {
+// Art on the side wall of a room, facing in.
+function WallArt({ width, z, seed, east = false, height = decor.art.height }) {
+  const x = (east ? 1 : -1) * (width / 2 - 0.1);
+  return <Art position={[x, height, z]} rotation={[0, east ? -Math.PI / 2 : Math.PI / 2, 0]} seed={seed} />;
+}
+
+function MeetingRoom({ z, prefix, width, seed }) {
   const { tables, chairs } = meetingLayout(z);
+  const sign = Math.sign(z);
   return (
     <group>
+      {decor.rugs.meeting.map((rug, i) => <Rug key={i} {...rug} z={z + rug.z} />)}
       {tables.map((table) => <FurnitureModel key={table.x} file="tableRound" position={[table.x, 0, table.z]} scale={MEETING_TABLE.scale} />)}
+      {tables.map((table, i) => <Cups key={i} x={table.x} z={table.z} top={0.59} seed={seed + i} spread={0.38} />)}
       {chairs.map((chair, index) => <SeatChair key={index} seat={prefix ? `${prefix}.${index}` : null} position={[chair.x, 0, chair.z]} rotation={chair.rotation} />)}
-      <Box size={[1.7, 0.85, 0.07]} position={[0, 1.55, z + (z > 0 ? 2.45 : -2.45)]} color="#ecf1f0" />
+      <Art position={[0, 1.55, z + sign * 2.45]} rotation={[0, z > 0 ? Math.PI : 0, 0]} seed={seed} size={[1.5, 0.95]} />
+      <WallArt width={width} z={z} seed={seed + 1} />
+      <Flipchart position={[width / 2 - 0.65, 0, z + sign * 1.6]} rotation={-Math.PI / 2} />
     </group>
   );
 }
 
-function Lounge({ z }) {
+function Lounge({ z, width, seed }) {
   const toward = Math.sign(z);
   const back = wallSofaZ(toward, 1.12);
   return (
     <group>
+      {decor.rugs.lounge.map((rug, i) => <Rug key={i} {...rug} z={back - toward * 1.2 + rug.z * 0} />)}
       <FurnitureModel file="loungeSofa" position={[0, 0, back]} rotation={toward > 0 ? 0 : Math.PI} scale={1.12} />
       <FurnitureModel file="tableRound" position={[0, 0, back - toward * 1.85]} scale={0.72} />
+      <Cups x={0} z={back - toward * 1.85} top={0.52} count={2} spread={0.3} seed={seed} />
       <Plant position={[1.5, 0, back]} />
       <Plant position={[-1.5, 0, back]} />
+      <FloorLamp position={[2.4, 0, back]} />
+      <Seasonal position={[-2.5, 0, back]} seed={seed} />
+      <WallArt width={width} z={z} seed={seed} />
+      <WallArt width={width} z={z} seed={seed + 2} east />
     </group>
   );
 }
@@ -147,6 +167,7 @@ export function ReceptionDesk() {
       <Person id="clerk" modelFile={peopleConfig.model} scale={peopleConfig.scale} config={{ from: [clerk.x, 0, clerk.z], rotation: Math.PI, action: "idle", accent: "#2f5b6e" }} ><Bubble id="clerk" height={2.15} /></Person>
       <Plant position={[-plantsX, 0, z]} />
       <Plant position={[plantsX, 0, z]} />
+      <Seasonal position={[plantsX + 1.1, 0, z]} seed={3} />
     </group>
   );
 }
@@ -164,10 +185,14 @@ function Seating({ z, width, bias }) {
   );
 }
 
-function Kitchen({ z }) {
+function Kitchen({ z, width, seed }) {
   const back = z + (z > 0 ? 1.65 : -1.65);
   return (
     <group>
+      <Mug position={[0.35, 0.94, back]} />
+      <Mug position={[0.6, 0.94, back + 0.05]} />
+      <Cups x={0} z={z - Math.sign(z) * 0.45} top={0.62} count={2} spread={0.3} seed={seed} />
+      <WallArt width={width} z={z} seed={seed} />
       <Box size={[2.8, 0.92, 0.62]} position={[0, 0.48, back]} color="#78858a" />
       <FurnitureModel file="kitchenCoffeeMachine" position={[-0.65, 0.92, back]} rotation={z > 0 ? Math.PI : 0} scale={0.8} />
       <FurnitureModel file="trashcan" position={[1.25, 0, back]} scale={0.8} />
@@ -178,10 +203,14 @@ function Kitchen({ z }) {
   );
 }
 
-function WorkRoom({ z, prefix, names = [] }) {
+function WorkRoom({ z, prefix, names = [], width, seed }) {
   const { desks, chairs } = workLayout(z);
+  const sign = Math.sign(z);
   return (
     <group>
+      {decor.rugs.work.map((rug, i) => <Rug key={i} {...rug} z={z + sign * 0.3 + rug.z * 0} />)}
+      <FloorLamp position={[width / 2 - 0.45, 0, z + sign * 2.4]} />
+      <WallArt width={width} z={z} seed={seed} />
       {desks.map((desk, index) => <Desk key={desk.x} position={[desk.x, 0, desk.z]} rotation={desk.rotation} name={names[index]} />)}
       {chairs.map((chair, index) => <SeatChair key={index} seat={prefix ? `${prefix}.${index}` : null} position={[chair.x, 0, chair.z]} rotation={chair.rotation} />)}
     </group>
@@ -213,14 +242,15 @@ function Wc({ z }) {
 export function RoomInterior({ room, floor = 0, x, side, width = 4 }) {
   const z = side * 4.05;
   const prefix = seatPrefix(floor, x, side);
+  const seed = Math.abs(Math.round(floor * 7 + (side > 0 ? 3 : 5) + x * 3)) + 1;
   const layouts = {
-    meeting: <MeetingRoom z={z} prefix={prefix} />,
+    meeting: <MeetingRoom z={z} prefix={prefix} width={width} seed={seed} />,
     lobby: <Seating z={z} width={width} bias={Math.sign(x)} />,
-    lounge: <Lounge z={z} />,
+    lounge: <Lounge z={z} width={width} seed={seed} />,
     storage: <Storage z={z} />,
-    kitchen: <Kitchen z={z} />,
+    kitchen: <Kitchen z={z} width={width} seed={seed} />,
     service: <Wc z={z} />,
-    work: <WorkRoom z={z} prefix={prefix} names={nav.workstations[`${floor}.${room.name}`]} />,
+    work: <WorkRoom z={z} prefix={prefix} names={nav.workstations[`${floor}.${room.name}`]} width={width} seed={seed} />,
   };
   return <group position={[x, CARPET_TOP, 0]}>{layouts[room.type] ?? layouts.work}</group>;
 }

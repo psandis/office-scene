@@ -19,11 +19,28 @@ const lerp = (a, b, t) => a + (b - a) * t;
 
 const length3 = (points) => points.slice(1).reduce((sum, p, i) => sum + Math.hypot(p[0] - points[i][0], p[1] - points[i][1], p[2] - points[i][2]), 0);
 
+// A vehicle gets going and comes to a stop smoothly: with constant acceleration over `ease` seconds at either end that
+// is marked `easeIn` or `easeOut`, instead of sliding off at full speed.
+const ramps = (leg) => (leg.ease ?? 0) * ((leg.easeIn ? 0.5 : 0) + (leg.easeOut ? 0.5 : 0));
+const walkSeconds = (leg) => length3(leg.points) / leg.speed + ramps(leg);
+
+function walkedDistance(leg, local) {
+  const r = leg.ease ?? 0;
+  if (!r || (!leg.easeIn && !leg.easeOut)) return local * leg.speed;
+  const total = walkSeconds(leg);
+  const length = length3(leg.points);
+  const speedUp = (t) => (t < r ? (t * t) / (2 * r) : t - r / 2);
+  const early = leg.easeIn ? leg.speed * speedUp(local) : local * leg.speed;
+  const late = leg.easeOut ? length - leg.speed * speedUp(total - local) : null;
+  if (leg.easeIn && leg.easeOut) return local < total / 2 ? early : late;
+  return leg.easeOut ? late : early;
+}
+
 export function buildTimeline(legs, cycle) {
   let start = 0;
   let heading = 0;
   const out = legs.map((leg) => {
-    const seconds = leg.kind === "walk" ? length3(leg.points) / leg.speed : leg.seconds;
+    const seconds = leg.kind === "walk" ? walkSeconds(leg) : leg.seconds;
     const placed = { ...leg, start, seconds };
     if (leg.kind === "walk") {
       const a = leg.points.at(-2);
@@ -81,6 +98,18 @@ function sitState(leg, local) {
   return { position, heading, mode: stepping ? "walk" : amount > 0.02 ? "sit" : "idle", sit: amount, chairOut: out, hidden: false, leg };
 }
 
+// How much of a person is there while stepping out of a vehicle or into one: 0 to 1 in the first and last half second.
+function fadeOf(timeline, leg, local) {
+  const legs = timeline.legs;
+  const at = legs.indexOf(leg);
+  const before = legs[(at + legs.length - 1) % legs.length];
+  const after = legs[(at + 1) % legs.length];
+  let fade = 1;
+  if (before.kind === "away" && local < 0.5) fade = Math.min(fade, smooth(local / 0.5));
+  if (after.kind === "away" && leg.seconds - local < 0.5) fade = Math.min(fade, smooth((leg.seconds - local) / 0.5));
+  return fade;
+}
+
 export function stateAt(timeline, time) {
   const t = ((time % timeline.period) + timeline.period) % timeline.period;
   const index = timeline.legs.findIndex((leg) => t < leg.start + leg.seconds);
@@ -89,7 +118,7 @@ export function stateAt(timeline, time) {
   const before = timeline.legs[(timeline.legs.indexOf(leg) + timeline.legs.length - 1) % timeline.legs.length];
 
   if (leg.kind === "walk") {
-    const { position, heading } = along(leg.points, Math.min(local * leg.speed, length3(leg.points)));
+    const { position, heading } = along(leg.points, Math.max(0, Math.min(walkedDistance(leg, local), length3(leg.points))));
     // A vehicle backing out looks the way it came from.
     return { position, heading: leg.reverse ? heading + Math.PI : heading, mode: "walk", sit: 0, hidden: false, leg };
   }
@@ -100,7 +129,7 @@ export function stateAt(timeline, time) {
     const progress = moving >= leg.travel ? 1 : 1 - Math.exp(-leg.rate * moving);
     return { position: [leg.at[0], lerp(leg.y0, leg.y1, progress), leg.at[1]], heading: leg.heading, mode: "idle", sit: 0, hidden: false, leg };
   }
-  if (leg.kind === "stay") return { position: leg.at, heading: leg.heading ?? before.endHeading, mode: "idle", sit: 0, hidden: false, leg };
+  if (leg.kind === "stay") return { position: leg.at, heading: leg.heading ?? before.endHeading, mode: "idle", sit: 0, hidden: false, leg, fade: fadeOf(timeline, leg, local) };
   return { position: [0, 0, 0], heading: 0, mode: "idle", sit: 0, hidden: true, leg };
 }
 

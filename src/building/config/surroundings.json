@@ -339,7 +339,9 @@
     "bayZ": -32.1,
     "exitX": -88,
     "cars": "cars",
-    "turnRadius": 3.2
+    "turnRadius": 3.2,
+    "ease": 2.2,
+    "doorPause": 1.1
   },
   "safety": {
     "around": 2.2,
@@ -368,6 +370,7 @@
       "glass": "#1d2a32",
       "sign": "#ffb23c",
       "roof": "#c9ced1"
-    }
+    },
+    "ease": 2.4
   }
 }

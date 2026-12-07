@@ -1,0 +1,25 @@
+{
+  "seasons": { "winter": [11, 0, 1], "spring": [2, 3, 4], "summer": [5, 6, 7], "autumn": [8, 9, 10] },
+  "rugs": {
+    "meeting": [{ "x": 0, "z": 0, "w": 4.6, "d": 3.2, "color": "#6a7f8c" }],
+    "work": [{ "x": 0, "z": 0.2, "w": 3.6, "d": 3.4, "color": "#8a7a68" }],
+    "lounge": [{ "x": 0, "z": -1.0, "w": 3.4, "d": 3.0, "color": "#a56a54" }]
+  },
+  "art": {
+    "palettes": [["#e8a33d", "#2f6f8a", "#f4efe4", "#c4553a"], ["#3f8a5a", "#f2d27a", "#1d2a32", "#e07a8a"], ["#6b4a8a", "#f4efe4", "#2f7f8f", "#e8a33d"], ["#c4553a", "#f4efe4", "#1d2a32", "#8fbac2"]],
+    "frame": "#3a2c22",
+    "perRoom": { "work": 1, "meeting": 1, "lounge": 2, "kitchen": 1 },
+    "size": [1.0, 0.72],
+    "height": 1.7
+  },
+  "cups": { "perTable": 3, "color": "#f6f2ea", "coffee": "#4a2f22", "radius": 0.045, "height": 0.09 },
+  "flipchart": { "board": [0.7, 0.95], "legs": 1.55, "color": "#f6f4ee", "frame": "#3a4248" },
+  "lamp": { "pole": 1.5, "shade": 0.32, "color": "#ffe2a8", "emissive": "#ffd890" },
+  "mug": { "color": "#c4553a", "radius": 0.04, "height": 0.09 },
+  "seasonal": {
+    "winter": { "tree": { "height": 2.1, "colors": ["#e24b3d", "#f2c542", "#f4efe4"], "star": "#ffd54a" } },
+    "spring": { "vase": { "colors": ["#e8473f", "#f5c542", "#ff8fb1"] } },
+    "summer": { "vase": { "colors": ["#4aa3ff", "#ffffff", "#f5c542"] } },
+    "autumn": { "vase": { "colors": ["#d9792b", "#b5442b", "#e8b13d"] } }
+  }
+}
