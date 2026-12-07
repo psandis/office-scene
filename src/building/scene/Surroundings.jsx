@@ -46,7 +46,7 @@ function Road() {
       <Mark x={0} z={road.z[0] - 0.12} w={WIDTH} d={0.12} top={tops.road} />
       {crossing.map(({ z, top }) => <Mark key={z} x={crosswalkX} z={z} w={3.2} d={0.5} top={top} />)}
       {bays.map((x) => <Mark key={x} x={x} z={(lot.bayZ[0] + lot.bayZ[1]) / 2} w={0.1} d={lot.bayZ[1] - lot.bayZ[0]} top={tops.lot} />)}
-      <Mark x={0} z={lot.bayZ[0]} w={lot.bayStep * lot.bays} d={0.1} top={tops.lot} />
+      <Mark x={lot.bayX0 + ((lot.bays - 1) * lot.bayStep) / 2} z={lot.bayZ[0]} w={lot.bayStep * lot.bays} d={0.1} top={tops.lot} />
     </group>
   );
 }
@@ -198,7 +198,8 @@ export default function Surroundings() {
       <Pond />
       <Plants />
       {park.benches.map(([x, z, turn], i) => <Bench key={i} x={x} z={z} turn={turn} />)}
-      {[-60, -36, -12, 12, 36, 60].map((x) => <Lamp key={x} x={x} z={-14.9} />)}
+      {lamps.xs.map((x) => <Lamp key={x} x={x} z={lamps.z} />)}
+      {lamps.extra.map(([x, z, y]) => <Lamp key={`${x}${z}`} x={x} z={z} y={y} />)}
       <BusStop />
       <NearLots />
       <FarCars />

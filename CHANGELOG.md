@@ -4,6 +4,11 @@ Times are the author's local time (Central European Time).
 
 ## 2026-12-07
 
+### 14:20 The lamps of the parking lot are drawn, and its lines match its bays
+
+- The lamps along the street and in the parking lot were in the configuration but the drawing still used an old fixed list of six, so the parking lot had no lamps. The drawing now takes every lamp from `lamps` in `surroundings.json` (five in the lot, behind its bays). Tests check that the lot has lamps spread along it, that every bay is within the reach of a lamp, and that the drawing reads the configuration instead of a list of its own
+- The back line of the parking lot stood over the middle of the map instead of over the bays, so the lines ended in the wrong places at both ends. It is now centred on the bays; a test checks it
+
 ### 14:16 Car lights, turn signals, a street without convoys and waiting for room
 
 - The cars have lights. At dusk, and by the same measure that lights the street lamps, the headlights of a moving car glow and put a pool of light on the road in front of it (a flat soft shape, not a real light, so that many cars cost nothing). The tail lights glow and are brighter when the car brakes. A parked car has its lights off
