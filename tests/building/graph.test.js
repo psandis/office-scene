@@ -108,3 +108,15 @@ describe("the kitchen", () => {
     }
   });
 });
+
+import { blocked } from "../../src/building/brain/safety";
+
+describe("vehicles and people", () => {
+  it("stop for anyone close or in the way ahead, and for no one behind", () => {
+    expect(blocked([{ x: 3, z: 0 }], 0, 0, 1, 0)).toBe(true);
+    expect(blocked([{ x: 1, z: 1 }], 0, 0, 1, 0)).toBe(true);
+    expect(blocked([{ x: -6, z: 0 }], 0, 0, 1, 0)).toBe(false);
+    expect(blocked([{ x: 3, z: 6 }], 0, 0, 1, 0)).toBe(false);
+    expect(blocked([], 0, 0, 1, 0)).toBe(false);
+  });
+});

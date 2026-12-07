@@ -72,11 +72,34 @@ const note = (text, who, at = 0) => (text ? [{ at, kind: "note", who, text }] : 
 const clearance = surroundings.vehicles;
 
 // The way of a car from the edge of the map into its bay, and out of it again.
+// Rounds the corners of a polyline with curves, so that a car turns instead of pivoting.
+export function rounded(points, radius) {
+  if (points.length < 3) return points;
+  const out = [points[0]];
+  for (let i = 1; i < points.length - 1; i++) {
+    const [a, b, c] = [points[i - 1], points[i], points[i + 1]];
+    const back = Math.min(radius, Math.hypot(b[0] - a[0], b[2] - a[2]) / 2);
+    const forward = Math.min(radius, Math.hypot(c[0] - b[0], c[2] - b[2]) / 2);
+    const toward = (from, to, d) => {
+      const length = Math.hypot(to[0] - from[0], to[2] - from[2]) || 1;
+      return [from[0] + ((to[0] - from[0]) / length) * d, from[1], from[2] + ((to[2] - from[2]) / length) * d];
+    };
+    const start = toward(b, a, back);
+    const end = toward(b, c, forward);
+    for (let k = 0; k <= 6; k++) {
+      const t = k / 6;
+      out.push([(1 - t) ** 2 * start[0] + 2 * (1 - t) * t * b[0] + t ** 2 * end[0], b[1], (1 - t) ** 2 * start[2] + 2 * (1 - t) * t * b[2] + t ** 2 * end[2]]);
+    }
+  }
+  out.push(points.at(-1));
+  return out;
+}
+
 export function carWays(person) {
   const { lot } = surroundings;
   const x = lot.bayX0 + person.vehicle.bay * lot.bayStep;
   const y = surroundings.tops.road;
-  const drive = (points, speed, extra = {}) => ({ kind: "walk", points, speed, ...extra });
+  const drive = (points, speed, extra = {}) => ({ kind: "walk", points: rounded(points, clearance.turnRadius), speed, ...extra });
   const [turnX, turnZ] = clearance.turnTo;
   return {
     park: [x, y, clearance.bayZ],

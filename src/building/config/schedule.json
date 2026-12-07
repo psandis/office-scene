@@ -1,5 +1,5 @@
 {
-  "cycle": 380,
+  "cycle": 450,
   "clock": {
     "start": "08:45",
     "secondsPerMinute": 4
@@ -257,6 +257,136 @@
         "model": "taxi",
         "bay": 6
       }
+    },
+    {
+      "id": "otto",
+      "name": "Otto",
+      "accent": "#2f6f8a",
+      "start": "car.D",
+      "delay": 8,
+      "speed": 1.3,
+      "vehicle": {
+        "model": "hatchback-sports",
+        "bay": 7
+      },
+      "errands": [
+        {
+          "go": "B.0",
+          "avoid": "lift",
+          "sit": 190,
+          "notes": {
+            "start": "Otto drives to work and climbs to floor 2",
+            "arrive": "Otto sits down at his desk in Team B",
+            "leave": "Otto leaves for the day"
+          },
+          "say": [
+            {
+              "after": 5,
+              "with": "pekka",
+              "text": "Morning Pekka."
+            },
+            {
+              "after": 8,
+              "who": "pekka",
+              "with": "pekka",
+              "text": "Morning. Long night?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pekka",
+      "name": "Pekka",
+      "accent": "#8a7a2f",
+      "start": "car.E",
+      "delay": 14,
+      "speed": 1.3,
+      "vehicle": {
+        "model": "sedan",
+        "bay": 8
+      },
+      "errands": [
+        {
+          "go": "B.1",
+          "avoid": "lift",
+          "sit": 170,
+          "notes": {
+            "arrive": "Pekka sits down at his desk in Team B",
+            "leave": "Pekka drives home"
+          },
+          "say": [
+            {
+              "after": 12,
+              "who": "otto",
+              "with": "otto",
+              "text": "Did you get the build to pass?"
+            },
+            {
+              "after": 20,
+              "with": "otto",
+              "text": "Almost. One test left."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "liisa",
+      "name": "Liisa",
+      "accent": "#8a2f5d",
+      "start": "car.F",
+      "delay": 2,
+      "speed": 1.3,
+      "vehicle": {
+        "model": "suv-luxury",
+        "bay": 10
+      },
+      "errands": [
+        {
+          "go": "S.0",
+          "avoid": "lift",
+          "sit": 200,
+          "notes": {
+            "start": "Liisa arrives and takes the stairs to floor 3",
+            "arrive": "Liisa sits down in the studio",
+            "leave": "Liisa drives home"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eero",
+      "name": "Eero",
+      "accent": "#3f8a5a",
+      "start": "edgeE",
+      "delay": 12,
+      "speed": 1.3,
+      "errands": [
+        {
+          "go": "S.1",
+          "avoid": "lift",
+          "sit": 180,
+          "notes": {
+            "start": "Eero walks to work and climbs to floor 3",
+            "arrive": "Eero sits down in the studio",
+            "leave": "Eero walks home"
+          },
+          "say": [
+            {
+              "after": 15,
+              "who": "liisa",
+              "with": "liisa",
+              "text": "Coffee later?"
+            },
+            {
+              "after": 22,
+              "with": "liisa",
+              "text": "Sure, at ten."
+            }
+          ]
+        }
+      ]
     }
   ],
   "startAt": 150

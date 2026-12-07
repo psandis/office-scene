@@ -59,7 +59,7 @@ function addSeats(room, chairs, nodes, edges, seats, kind) {
   });
 
   // Two aisle points by the east wall, one at each depth of the seats; every seat is reached along the row.
-  const aisleX = room.doorX + 0.6;
+  const aisleX = room.cx + 2.6;
   const near = reachable.reduce((p, q) => (Math.abs(q.z) < Math.abs(p.z) ? q : p));
   const far = reachable.reduce((p, q) => (Math.abs(q.z) > Math.abs(p.z) ? q : p));
   const aisleNear = `${room.id}.aisleNear`;

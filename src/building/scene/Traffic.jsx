@@ -1,19 +1,12 @@
 import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { positions } from "../brain/registry";
+import { positions, vehiclePositions } from "../brain/registry";
 import surroundings from "../config/surroundings.json";
+import { blocked, blockedByVehicles } from "../brain/safety";
 import { CarModel } from "./Car";
 
 const { road, traffic, tops, crosswalkX, extent } = surroundings;
 const LIMIT = extent.x - 4;
-
-// Cars drive along their lanes, keep their distance and stop for anyone on the crossing.
-function walkerOnCrossing() {
-  for (const p of positions.values()) {
-    if (p.z < road.z[1] + 0.5 && p.z > road.z[0] - 0.5 && Math.abs(p.x - crosswalkX) < 2.4) return true;
-  }
-  return false;
-}
 
 export default function Traffic() {
   const refs = useRef([]);
@@ -24,19 +17,18 @@ export default function Traffic() {
 
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
-    const stopped = walkerOnCrossing();
     cars.forEach((car, i) => {
       const dir = car.east ? 1 : -1;
       // The car in front in the same lane, and the crossing ahead.
       let gap = Infinity;
       for (const other of cars) if (other !== car && other.east === car.east) gap = Math.min(gap, ((other.x - car.x) * dir + 2 * LIMIT) % (2 * LIMIT));
-      const toCrossing = (crosswalkX - car.x) * dir;
       let target = traffic.speed;
       if (gap < traffic.gap) target = Math.max(0, traffic.speed * (gap - 5) / (traffic.gap - 5));
-      if (stopped && toCrossing > 1.6 && toCrossing < 9) target = Math.min(target, Math.max(0, (toCrossing - 2.6) * 1.2));
+      if (blocked(positions.values(), car.x, car.lane, dir, 0) || blockedByVehicles(vehiclePositions, `traffic-${i}`, car.x, car.lane, dir, 0)) target = 0;
       car.speed += (target - car.speed) * Math.min(1, dt * 2.5);
       car.x += dir * car.speed * dt;
       if (car.x * dir > LIMIT) car.x = -dir * LIMIT;
+      vehiclePositions.set(`traffic-${i}`, { x: car.x, z: car.lane });
       const group = refs.current[i];
       if (group) {
         group.position.set(car.x, tops.road, car.lane);

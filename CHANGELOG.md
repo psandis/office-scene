@@ -4,6 +4,16 @@ Times are the author's local time (Central European Time).
 
 ## 2026-12-07
 
+### 01:01 Cars stop for people and for each other, every parked car has an owner, four more workers
+
+- Every car, the ones that drive along the street and the ones that bring people to work, stops while someone is close or in the way ahead, and keeps its distance to other cars. The rule is one function, `blocked` in `src/building/brain/safety.js`, with its distances in `surroundings.json`; a test checks it. Before this the cars of the people who come to work did not look at anyone
+- The cars of the people who come to work turn in curves instead of pivoting at the corners of their route
+- The cars that stood parked with no owner are gone; every car in a parking place now belongs to a person who drives in, walks to work and drives home
+- Four more people work all day: Otto and Pekka in Team B on floor 2 and Liisa and Eero in the studio on floor 3, three of them by car and one on foot. The people are now nine, each with their own errands, desk and lines
+- In every room the way to the seats runs along the side of the chairs, so rooms on the east side of the building are walkable too; tests check that no route goes through a table, a desk or a chair
+- The cycle of the day is 450 seconds
+- The bus stop has a shelter and a sign but no bus yet: the car kit has none
+
 ### 00:56 The day is already under way when the page opens
 
 - The people no longer all start at the edge of the map when the page opens: the story starts 150 seconds into the day, so several are already in the building, in the lobby or at their desks. The setting is `startAt` in `src/building/config/schedule.json`

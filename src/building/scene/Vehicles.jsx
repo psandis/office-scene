@@ -1,6 +1,8 @@
 import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 import { stateAt } from "../brain/itinerary";
+import { positions, vehiclePositions } from "../brain/registry";
+import { blocked, blockedByVehicles } from "../brain/safety";
 import { storyTime, vehicles } from "../brain/story";
 import { CarModel } from "./Car";
 
@@ -14,10 +16,29 @@ const turnToward = (current, target, maxStep) => {
 function Vehicle({ vehicle }) {
   const group = useRef();
   const heading = useRef(null);
+  // How long the car has stood still for someone; its day is that much later.
+  const held = useRef(0);
+  const last = useRef(null);
   useFrame(({ clock }, delta) => {
     const car = group.current;
     if (!car) return;
-    const state = stateAt(vehicle.timeline, storyTime(clock.elapsedTime));
+    const step = Math.min(delta, 0.05);
+    let state = stateAt(vehicle.timeline, storyTime(clock.elapsedTime) - held.current);
+    // Look where the car is going; if someone is close or in the way it stands still.
+    if (!state.hidden && last.current) {
+      const dx = state.position[0] - last.current[0];
+      const dz = state.position[2] - last.current[2];
+      const length = Math.hypot(dx, dz);
+      const ahead = [dx / length, dz / length];
+      if (length > 1e-4 && (blocked(positions.values(), state.position[0], state.position[2], ahead[0], ahead[1]) || blockedByVehicles(vehiclePositions, vehicle.id, state.position[0], state.position[2], ahead[0], ahead[1]))) {
+        held.current += step;
+        state = stateAt(vehicle.timeline, storyTime(clock.elapsedTime) - held.current);
+        state.position = last.current;
+      }
+    }
+    last.current = state.hidden ? null : state.position;
+    if (state.hidden) vehiclePositions.delete(vehicle.id);
+    else vehiclePositions.set(vehicle.id, { x: state.position[0], z: state.position[2] });
     car.visible = !state.hidden;
     if (state.hidden) {
       heading.current = null;

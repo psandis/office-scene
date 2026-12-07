@@ -231,6 +231,21 @@
       4.2,
       -29.4,
       0
+    ],
+    "car.D": [
+      7,
+      -29.4,
+      0
+    ],
+    "car.E": [
+      9.8,
+      -29.4,
+      0
+    ],
+    "car.F": [
+      15.4,
+      -29.4,
+      0
     ]
   },
   "edges": [
@@ -405,6 +420,18 @@
     [
       "cw.far",
       "car.C"
+    ],
+    [
+      "cw.far",
+      "car.D"
+    ],
+    [
+      "cw.far",
+      "car.E"
+    ],
+    [
+      "cw.far",
+      "car.F"
     ]
   ],
   "stairs": [
@@ -481,6 +508,22 @@
       "side": 1,
       "doorX": -11,
       "enterFrom": "f2.corW"
+    },
+    {
+      "id": "B",
+      "floor": 1,
+      "cx": 13,
+      "side": 1,
+      "doorX": 11,
+      "enterFrom": "f1.corE"
+    },
+    {
+      "id": "S",
+      "floor": 2,
+      "cx": 13,
+      "side": 1,
+      "doorX": 11,
+      "enterFrom": "f2.corE"
     }
   ],
   "lobbyRooms": [
