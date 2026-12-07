@@ -4,7 +4,7 @@
 
 **[Open the live demo](https://psandis.github.io/office-scene/)** in your browser.
 
-A living three-storey office building in the browser. Glass walls let one look in: people arrive by car or on foot, take the lift or the stairs, sit down at desks, talk, fetch coffee, wait in the lobby and go home. Around it are a street with a bike lane, a crossing, a parking lot, a bus stop, a park with a lake, and a sky that follows the clock from morning to night. Follow any person with the camera.
+A living three-storey office building in the browser. Glass walls let one look in: people arrive by car or on foot, take the lift or the stairs, sit down at desks with their names on, talk, fetch coffee, wait in the lobby and go home. Around it are a street with a bike lane, a crossing, a parking lot, a bus stop, a park with a lake, and a sky that follows the clock from morning to night. Follow any person with the camera.
 
 ## Live Features
 
@@ -13,7 +13,7 @@ A living three-storey office building in the browser. Glass walls let one look i
 - **Sitting Down** - To sit at a table the person stops beside the chair, pulls it out, steps into its place, sits back onto it and rolls in with it to the table; standing up is the same backward. Hands go to the keyboard, the table or the lap
 - **Story, Bubbles and Chat** - What people say and do shows as speech bubbles that can be switched off, and as a chat log with the time of the world's clock. A line meant for someone is said only when both are seated near each other, or on a phone
 - **Person Camera** - A button for every person makes the camera follow them and shows their floor clearly
-- **Clock and Sky** - The sky, sun, moon, stars, clouds, shadows and fog follow the clock of the world. The clock panel pauses, speeds up or jumps to morning, day, evening or night
+- **Clock and Sky** - The sky, sun, moon, stars, clouds, shadows and fog follow the clock of the world, and the building lights up when it grows dark. The clock panel pauses, speeds up or jumps to morning, day, evening or night
 - **Surroundings** - A street with a bike lane, a crossing where every car stops for walkers and keeps clear of other cars, a parking lot, parking in front of the building, a bus stop, lamps, a park with spruces, birches, bushes, rocks and meadow flowers, and a lake with lilies, reeds, ducks and waves. The edges of the map fade into fog
 - **Dock** - Sound switch that silences the music and every effect
 

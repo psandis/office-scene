@@ -10,7 +10,7 @@ const BUILDING = { x: [-19, 19], z: [-8, 8] };
 
 export const free = (x, z, pad) =>
   z > -9 - pad &&
-  !park.paths.some((r) => inRect(x, z, r, pad)) && !park.ponds.some((p) => inPond(x, z, p, pad)) && !inRect(x, z, BUILDING, pad + 2);
+  !park.paths.some((r) => inRect(x, z, r, pad)) && !park.ponds.some((p) => inPond(x, z, p, pad)) && !inRect(x, z, BUILDING, pad + park.clearOf.building);
 
 function scatter(count, seed, pad, make) {
   const random = seeded(seed);
@@ -25,16 +25,15 @@ function scatter(count, seed, pad, make) {
   return items;
 }
 
-const kinds = { spruce: ["#24502c", "#2f6034", "#1f4a30"], birch: ["#7da23c", "#93ad41", "#6c9438"] };
-const bushColors = ["#40692b", "#567c30", "#35602f"];
 const pick = (list, r) => list[Math.floor(r() * list.length) % list.length];
+const { seeds, clearOf } = park;
 
-export const trees = () => scatter(park.treeCount, 11, 1.6, (x, z, r) => {
-  const birch = r() < 0.32;
-  return { x, z, birch, scale: 0.75 + r() * 0.7, turn: r() * 6.28, color: pick(birch ? kinds.birch : kinds.spruce, r) };
+export const trees = () => scatter(park.treeCount, seeds.trees, clearOf.tree, (x, z, r) => {
+  const birch = r() < park.birchShare;
+  return { x, z, birch, scale: 0.75 + r() * 0.7, turn: r() * 6.28, color: pick(birch ? park.birchColors : park.spruceColors, r) };
 });
-export const bushes = () => scatter(park.bushCount, 23, 0.9, (x, z, r) => ({ x, z, scale: 0.5 + r() * 0.7, turn: r() * 6.28, color: pick(bushColors, r) }));
-export const rocks = () => scatter(14, 29, 0.9, (x, z, r) => ({ x, z, scale: 0.15 + r() ** 3 * 0.9, turn: r() * 6.28, color: "#8d8a82" }));
+export const bushes = () => scatter(park.bushCount, seeds.bushes, clearOf.bush, (x, z, r) => ({ x, z, scale: 0.5 + r() * 0.7, turn: r() * 6.28, color: pick(park.bushColors, r) }));
+export const rocks = () => scatter(park.rockCount, seeds.rocks, clearOf.rock, (x, z, r) => ({ x, z, scale: 0.15 + r() ** 3 * 0.9, turn: r() * 6.28, color: park.rockColor }));
 
 // Flowers grow in patches of one colour, as in the meadow of the landing page.
 export function flowers() {

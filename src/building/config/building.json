@@ -128,5 +128,28 @@
     "rail": "#4a545a",
     "frame": "#536168",
     "facadeGlass": "#6f98a1"
+  },
+  "lights": {
+    "from": 0.25,
+    "full": 0.7,
+    "glow": 5,
+    "lamp": 45,
+    "lampReach": 15,
+    "lampX": [
+      -10,
+      -3,
+      3,
+      10
+    ],
+    "roomZ": 4.05,
+    "barLength": 2.6,
+    "barsX": [
+      -14,
+      -9,
+      -4,
+      4,
+      9,
+      14
+    ]
   }
 }

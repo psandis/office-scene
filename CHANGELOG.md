@@ -4,6 +4,12 @@ Times are the author's local time (Central European Time).
 
 ## 2026-12-07
 
+### 01:04 Lights at night, named desks and the park settings in the configuration
+
+- The building lights up as it grows dark: bars along the ceilings of the corridor and the rooms, and lamps that light the floors, so it glows through its glass at night. When they come on and how strong they are is under `lights` in `building.json`
+- Each desk in the work rooms has a plate with the name of the person who works there, set in `workstations` in `navigation.json`. Where the plate sits on the desk has not been checked close up
+- The colours of the trees, bushes and rocks, the shares and the clearances of the park and the seeds of its scatter moved from the code into `surroundings.json`
+
 ### 01:01 Cars stop for people and for each other, every parked car has an owner, four more workers
 
 - Every car, the ones that drive along the street and the ones that bring people to work, stops while someone is close or in the way ahead, and keeps its distance to other cars. The rule is one function, `blocked` in `src/building/brain/safety.js`, with its distances in `surroundings.json`; a test checks it. Before this the cars of the people who come to work did not look at anyone

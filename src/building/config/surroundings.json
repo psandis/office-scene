@@ -233,6 +233,30 @@
       "rocks": 29,
       "flowers": 37,
       "flowerSpread": 41
+    },
+    "spruceColors": [
+      "#24502c",
+      "#2f6034",
+      "#1f4a30"
+    ],
+    "birchColors": [
+      "#7da23c",
+      "#93ad41",
+      "#6c9438"
+    ],
+    "bushColors": [
+      "#40692b",
+      "#567c30",
+      "#35602f"
+    ],
+    "birchShare": 0.32,
+    "rockCount": 14,
+    "rockColor": "#8d8a82",
+    "clearOf": {
+      "tree": 1.6,
+      "bush": 0.9,
+      "rock": 0.9,
+      "building": 2
     }
   },
   "traffic": {

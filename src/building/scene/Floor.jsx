@@ -6,6 +6,7 @@ import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 import { Box, GlassBox } from "./Primitives";
 import { StairHall } from "./Stairs";
+import NightLights from "./NightLights";
 import { facadePanes, facadePosts, glassBottom, glassTop } from "../facade";
 
 function Door({ x, side, wall }) {
@@ -182,6 +183,7 @@ export function Floor({ index }) {
   const endZ = dimensions.depth / 2 - stairs.halfWidth;
   return (
     <group position={[0, index * dimensions.floorHeight, 0]}>
+      <NightLights />
       {/* The slab, with the stairwell cut out of every floor but the ground floor */}
       {index === 0 ? (
         <Box size={[stairs.innerX * 2, 0.22, dimensions.depth]} position={[0, 0, 0]} color={palette.slab} />

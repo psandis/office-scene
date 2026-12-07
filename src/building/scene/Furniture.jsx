@@ -1,6 +1,7 @@
 import { useGLTF } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
+import * as THREE from "three";
 import nav from "../config/navigation.json";
 import { chairOut } from "../brain/registry";
 import peopleConfig from "../config/people.json";
@@ -60,11 +61,38 @@ function seatPrefix(floor, x, side) {
   return [...nav.meetingRooms, ...nav.workRooms].find((room) => room.floor === floor && room.cx === x && room.side === side)?.id ?? null;
 }
 
-function Desk({ position, rotation = 0 }) {
+// A small plate with the name of whoever works at the desk, on the edge that faces the chair.
+function NamePlate({ name }) {
+  const texture = useMemo(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 256;
+    canvas.height = 64;
+    const context = canvas.getContext("2d");
+    context.fillStyle = "#f4efe4";
+    context.fillRect(0, 0, 256, 64);
+    context.fillStyle = "#1d2a32";
+    context.font = "600 38px Inter, sans-serif";
+    context.textAlign = "center";
+    context.textBaseline = "middle";
+    context.fillText(name, 128, 34);
+    const map = new THREE.CanvasTexture(canvas);
+    map.colorSpace = THREE.SRGBColorSpace;
+    return map;
+  }, [name]);
+  return (
+    <mesh position={[0, 0.79, -0.37]} rotation={[-0.35, Math.PI, 0]}>
+      <planeGeometry args={[0.3, 0.075]} />
+      <meshStandardMaterial map={texture} roughness={0.6} />
+    </mesh>
+  );
+}
+
+function Desk({ position, rotation = 0, name }) {
   return (
     <group position={position} rotation={[0, rotation, 0]}>
       <FurnitureModel file="desk" position={[0, 0, 0]} />
       <FurnitureModel file="computerScreen" position={[0, 0.78, -0.08]} scale={0.78} />
+      {name && <NamePlate name={name} />}
     </group>
   );
 }
@@ -150,11 +178,11 @@ function Kitchen({ z }) {
   );
 }
 
-function WorkRoom({ z, prefix }) {
+function WorkRoom({ z, prefix, names = [] }) {
   const { desks, chairs } = workLayout(z);
   return (
     <group>
-      {desks.map((desk) => <Desk key={desk.x} position={[desk.x, 0, desk.z]} rotation={desk.rotation} />)}
+      {desks.map((desk, index) => <Desk key={desk.x} position={[desk.x, 0, desk.z]} rotation={desk.rotation} name={names[index]} />)}
       {chairs.map((chair, index) => <SeatChair key={index} seat={prefix ? `${prefix}.${index}` : null} position={[chair.x, 0, chair.z]} rotation={chair.rotation} />)}
     </group>
   );
@@ -192,7 +220,7 @@ export function RoomInterior({ room, floor = 0, x, side, width = 4 }) {
     storage: <Storage z={z} />,
     kitchen: <Kitchen z={z} />,
     service: <Wc z={z} />,
-    work: <WorkRoom z={z} prefix={prefix} />,
+    work: <WorkRoom z={z} prefix={prefix} names={nav.workstations[`${floor}.${room.name}`]} />,
   };
   return <group position={[x, CARPET_TOP, 0]}>{layouts[room.type] ?? layouts.work}</group>;
 }
