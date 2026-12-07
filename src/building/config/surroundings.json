@@ -446,7 +446,8 @@
     "doorReach": 4.2,
     "noseMargin": 0.3,
     "arcPoints": 14,
-    "gearPause": 0.5
+    "gearPause": 0.5,
+    "signalSeconds": 4
   },
   "bus": {
     "stopX": -16,

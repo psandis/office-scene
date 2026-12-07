@@ -38,7 +38,9 @@ function Vehicle({ vehicle }) {
       openRef.current = 0;
       return;
     }
-    lightsRef.current.signal = state.leg.signal ?? 0;
+    // The signal is on for the whole of the turn into a bay, and for the first seconds of pulling out into the lane.
+    const since = (((storyTime() % vehicle.timeline.period) + vehicle.timeline.period) % vehicle.timeline.period) - state.leg.start;
+    lightsRef.current.signal = state.leg.signal && (state.leg.signalSeconds === undefined || since < state.leg.signalSeconds) ? state.leg.signal : 0;
     // The lights follow how the vehicle moves: on while it moves, and the brake lights while it slows down.
     if (before.current) {
       const speed = Math.hypot(state.position[0] - before.current[0], state.position[2] - before.current[2]) / Math.max(step, 1e-3);

@@ -16,7 +16,7 @@ A living three-storey office building in the browser. Glass walls let one look i
 - **Interface** - A clock at the top, a rail on the left that opens a drawer for the building and the lift, for the people, or for the chat, and a quick choice of floor on the right. The People drawer shows what each person is doing now and has a button to follow them with the camera. H hides the whole interface. It works on a narrow screen too, where the rail moves to the bottom
 - **Clock and Sky** - The sky, sun, moon, stars, clouds, shadows and fog follow the clock of the world, and the building lights up when it grows dark. The clock runs in real time at 1x and speeds up to 10x, 60x and 300x, with everything, the people included, keeping step; it pauses, has a slider for any time of day and buttons that jump to the arrival of the people, midday, their leaving, evening or night
 - **A Homier Office** - Rugs, paintings, cups of coffee, mugs, flipcharts and standing lamps in the rooms, and something for the time of year, taken from the date: a Christmas tree in winter, a vase of flowers in the other seasons. Add `?season=summer` (spring, autumn or winter) to the address to see another. It is all in `src/building/config/decor.json`
-- **Surroundings** - A street with a bike lane, a crossing where every car stops for walkers and keeps clear of other cars, with traffic that is planned for the whole day from the hour, like the ducks (busy at the start and the end of the working day, almost none at night, right whenever the clock is moved), cars that have lights at night and use their turn signals, and cars that wait for room in the lane, a parking lot, parking in front of the building, a bus stop with a bus that brings and takes people, lamps, a park with spruces, birches, bushes, rocks and meadow flowers, and a lake with lilies, reeds, ducks and waves. The edges of the map fade into fog
+- **Surroundings** - A street with a bike lane, a crossing, a parking lot and parking in front of the building, a bus stop with a bus that brings and takes people, street lamps, a park with spruces, birches, bushes, rocks and meadow flowers, and a lake with lilies, reeds, ducks and waves. The traffic is planned for the whole day from the hour, like the ducks: busy at the start and the end of the working day, almost none at night, and right whenever the clock is moved, run fast or stopped. A car stops before the crossing while someone is on it, cars keep their distance, the cars have lights at night, brake lights and turn signals, and the cars of the people back out of their bays in a curve. The edges of the map fade into fog
 
 ## The Earlier Room
 
@@ -71,7 +71,7 @@ The single room that came first is kept in the source, ready to be moved into th
 | Debug GUI | Leva (shown only with `?debug` in the address) |
 | Tests | Vitest |
 | Build | Vite |
-| 3D Models | Kenney Furniture Kit, Quaternius characters (GLB) |
+| 3D Models | Kenney Furniture Kit, Quaternius characters (GLB); the cars and the bus are built in code |
 
 ## Project Structure
 
@@ -85,14 +85,16 @@ office-scene/
 │   └── video/                        Poster video content
 ├── src/
 │   ├── building/                     The office building
-│   │   ├── brain/                    Route graph, timelines, schedule planning and the story
+│   │   ├── brain/                    Route graph, timelines, schedule planning, the story and the clock of the day
+│   │   ├── traffic/                  The plan of the traffic of the whole day, from the hour, and when the crossing is busy
 │   │   ├── scene/                    Floors, furniture, people, cars, street, park, sky, lift and stairs
 │   │   ├── world/                    Plants, water, sky and clock taken from the landing page
-│   │   └── config/                   Building, floors, navigation, schedule, surroundings, sky and light as data
-│   ├── App.jsx                       Canvas, Leva (debug only), intro overlay, dock
+│   │   └── config/                   Building, floors, navigation, schedule, cars, decor, surroundings, lake, sky and light as data
+│   ├── App.jsx                       Canvas, Leva (debug only), intro overlay, the interface
 │   ├── Experience.jsx                Scene composition with Leva controls
 │   ├── AudioManager.jsx              Background music manager
-│   ├── hud/                          The interface: clock, rail, drawers, floor choice
+│   ├── hud/                          The interface: clock, rail, drawers (building, people, chat, settings), floor choice
+│   ├── data/quality.json             The picture quality levels, Light and Full
 │   ├── Clock.jsx, TimePanel.jsx      The time of day on screen, and its controls
 │   ├── data/time.json                Day length, sun and moon paths, light by the hour
 │   ├── sound.js                      Every sound effect, with one master mute
@@ -145,7 +147,7 @@ office-scene/
 │       └── Particles.jsx            Floating particles
 ├── tools/
 │   └── convert-furniture.mjs        Turns furniture kit OBJ models into GLB
-├── tests/                            Camera view, sound, flight, light, time, the layout, the stairs, the walkable network, the schedule and the furniture
+├── tests/                            Camera view, sound, flight, light, time, the layout, the stairs, the walkable network, the schedule and the day by the clock, sitting, the cars and the traffic, the lamps and the decoration
 ├── CHANGELOG.md                      What changed, with dates and times
 ├── package.json
 └── vite.config.js

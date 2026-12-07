@@ -4,6 +4,17 @@ Times are the author's local time (Central European Time).
 
 ## 2026-12-07
 
+### 14:41 The page shows what the project is now, and the build on GitHub passes again
+
+- The deployment to GitHub Pages of the last push failed, so the site still showed an older version: on the build machine one test of a whole day went past its limit of five seconds. That test now looks at every half second, and the tests have a limit of a minute (`test.testTimeout` in `vite.config.js`)
+- The title and the description of the page tell what it is now (a living office building), and a link shared elsewhere shows a title, a description and the picture (`og:` and `twitter:` tags in `index.html`; the picture is `public/screenshot.png`)
+- The picture of the README and of the page was taken again, with the new interface
+- The turn signal of a car goes off after pulling out of its bay, and the README describes the traffic and the structure of the project as they are now
+
+### 14:39 The turn signal goes off after pulling out of the bay
+
+- A car that pulled out of its bay kept its turn signal blinking for the whole of its way along the street. The signal now blinks while the car waits and for the first four seconds of pulling out into the lane (`vehicles.signalSeconds`), and then goes off; a test checks it
+
 ### 14:37 Much lighter to run, and a picture quality setting (Light by default, Full)
 
 - The page was slow. Measured in the browser, there was no leak (the memory stayed at 120 to 145 MB for minutes) but the picture was heavy: 42 real point lights that every pixel had to count (the lamps of the rooms and of the streets), about 1 700 draws a frame, about 2 000 things casting shadows, and a soft shadow of 18 samples. It ran at 11 frames a second. Now it runs at about 40 to 46

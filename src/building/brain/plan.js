@@ -130,7 +130,7 @@ export function carWays(person) {
     out: [
       { kind: "walk", points: back.points, speed: clearance.lotSpeed, reverse: true, easeIn: true, easeOut: true, ease: clearance.ease },
       { kind: "stay", at: back.end, seconds: clearance.gearPause, heading: turned, gear: true, signal: -1 },
-      { kind: "walk", points: [back.end, [clearance.exitX, y, clearance.lane]], speed: clearance.laneSpeed, easeIn: true, ease: clearance.ease, signal: -1 },
+      { kind: "walk", points: [back.end, [clearance.exitX, y, clearance.lane]], speed: clearance.laneSpeed, easeIn: true, ease: clearance.ease, signal: -1, signalSeconds: clearance.signalSeconds },
     ],
     back,
   };

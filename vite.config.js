@@ -8,4 +8,8 @@ export default defineConfig(({ command }) => ({
   server: {
     port: 4444,
   },
+  // The tests of whole days walk through every second of them; a slower machine needs more time.
+  test: {
+    testTimeout: 60000,
+  },
 }))

@@ -21,11 +21,11 @@ describe("the day of every person", () => {
       const present = day.legs.filter((l) => l.kind !== "away");
       const from = present[0].start;
       const to = present.at(-1).start + present.at(-1).seconds;
-      for (let t = from; t < to; t += 0.25) {
+      for (let t = from; t < to; t += 0.5) {
         const s = stateAt(day, t);
         if (!s.hidden && last && !last.hidden && s.leg.kind !== "ride" && last.leg.kind !== "ride") {
           const jump = Math.hypot(s.position[0] - last.position[0], s.position[1] - last.position[1], s.position[2] - last.position[2]);
-          expect(jump / 0.25, `${person.id} at ${t.toFixed(1)}`).toBeLessThan(2.4);
+          expect(jump / 0.5, `${person.id} at ${t.toFixed(1)}`).toBeLessThan(2.4);
         }
         last = s;
       }

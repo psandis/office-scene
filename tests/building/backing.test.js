@@ -88,3 +88,17 @@ describe("a car backing out of its bay", () => {
     }
   });
 });
+
+describe("the turn signal of a car pulling out", () => {
+  it("blinks while it waits and merges, and is off again once it is driving along the lane", () => {
+    for (const { vehicle } of cars) {
+      const tl = vehicle.timeline;
+      const gear = tl.legs.find((l) => l.kind === "stay" && l.gear);
+      const forward = tl.legs[tl.legs.indexOf(gear) + 1];
+      expect(gear.signal, "signals while it waits").toBe(-1);
+      expect(forward.signal, "and as it pulls out").toBe(-1);
+      expect(forward.signalSeconds, "but only for a few seconds").toBeGreaterThan(0);
+      expect(forward.signalSeconds).toBeLessThan(forward.seconds / 2);
+    }
+  });
+});
